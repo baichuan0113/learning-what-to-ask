@@ -19,7 +19,6 @@ Documents:
 | file | what it is |
 |---|---|
 | [`BASELINES.md`](BASELINES.md) | the catalog — candidate models/LLMs from the literature, grouped by family, with citations, how each maps onto mt_puzzles, and why it's a fair comparison |
-| [`PLAN.md`](PLAN.md) | the evaluation protocol — shared harness, metrics, experiment grid, pre-registered hypotheses, cost accounting, milestones |
 | [`result.md`](result.md) | **results** of the first run — ours vs official PABBO / PEBOL / Logistic MAP / Mean-of-liked on 100 mt_puzzles users, with charts, tables, and honest caveats |
 | [`PABBO_OFFICIAL_HOWTO.md`](PABBO_OFFICIAL_HOWTO.md) | how the **official** PABBO ([xinyuzc/PABBO](https://github.com/xinyuzc/PABBO), AGPL-3.0) was cloned, CPU-patched, trained, and evaluated in an isolated env — its code kept out of this repo |
 | [`pabbo_hpc/`](pabbo_hpc) | self-contained bundle to **train the official PABBO on an HPC GPU** (SLURM script, requirements, eval adapter, step-by-step instructions) |
@@ -49,4 +48,4 @@ Its AGPL-3.0 source is **not** committed here; only its `pabbo_official.json`
 results and the HPC bundle are.
 
 The frontier-LLM head-to-head (Family A) remains a follow-up — it needs API
-budget (see [`PLAN.md`](PLAN.md) §7).
+budget.

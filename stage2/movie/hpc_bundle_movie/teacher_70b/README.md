@@ -1,7 +1,6 @@
 # Strong 70B teacher → 8B distillation (Stage 2, Movie Recommendation)
 
-Port of `stage2/circuit/hpc_bundle/teacher_70b/` (plan `../../stepbystep/stage2_movie_recommendation_full_pipeline_plan.md`,
-section 16).  The fifth teacher of the study: `meta-llama/Llama-3.1-70B-Instruct` rolled out on the SAME frozen
+Port of `stage2/circuit/hpc_bundle/teacher_70b/`.  The fifth teacher of the study: `meta-llama/Llama-3.1-70B-Instruct` rolled out on the SAME frozen
 `episode_bank_main` train / val / synthetic_test rows as the four Bayesian teachers, under the same D1 environment and the
 same student prompt, then compiled into the same Action-only SFT format and distilled into an 8B student with the frozen
 Job M-D recipe (config `../training/configs/llama31_70b_instruct_llama31_8b_lora_seed0.yaml`).

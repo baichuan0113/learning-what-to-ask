@@ -16,9 +16,8 @@ stage2/circuit/
 │   ├── data/circuit_decoding/   official_test_manifest.json (300 rows), episode banks, master_traces*, sft/, frozen/
 │   ├── outputs/stage2_circuit/  trained adapters (4 students) + official-300 evaluation runs (immutable once complete)
 │   ├── logs/              Slurm logs of the pre-Job-D, D1/D2/D3 and E1 jobs
-│   ├── docs/              stage1_circuit_summary.md, pre-Job-D report/plan copies, 70B report symlinks
+│   ├── docs/              stage1_circuit_summary.md, pre-Job-D report, 70B report symlinks
 │   └── tests/             CPU test-suite (pytest, env mtp_circuit_train)
-├── stepbystep/            all plan documents (environment bank, pre-Job-D, D1, E1, official-300 evaluation, 70B pipeline)
 ├── scripts/               the sbatch files of every job (originals; ~/paper_distilliation/scripts/ holds same-named symlinks for sbatch)
 ├── legacy_pre_bundle/     pre-bundle Step 1–5 originals (generator, evaluator, bank scripts, tests, data copy) — superseded by hpc_bundle/, archival
 ├── env/                   conda environment creation logs (mtp_circuit, mtp_circuit_train)

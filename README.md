@@ -93,7 +93,7 @@ under one directory, and every job is launched from that directory.
 | `teacher_tiebreak.py`, `backbones.py` | the deterministic (lowest-index) tie-break Exact-Bayes teacher; backbone registry for Qwen3-8B / Llama-3.2-3B |
 | `data/circuit_decoding/` | `official_test_manifest.json` (the frozen 300 official rows) and `frozen/` (sha256 lists + manifests of every frozen dataset version). The generated banks, traces and SFT files are **not** shipped — see "What is not in this repository" |
 | `tests/` | CPU test-suite (pytest): generator, evaluator, leakage, trace pairing, SFT causality / fidelity, v2 belief format, training setup |
-| `docs/` | Stage-1 summary, pre-Job-D report, 70B-teacher reports, the Stage-2 plan |
+| `docs/` | Stage-1 summary, pre-Job-D report, 70B-teacher reports |
 
 ## Pipeline, job by job
 
@@ -209,9 +209,9 @@ Kept out on purpose to keep the repository small (14 MB instead of 28 GB) and co
 | trained LoRA adapters and every evaluation run (`*/outputs/`) | ~20 GB | Jobs D and E; per-episode JSON, `results_table.md` and `evaluation_report.md` are summarised in `*/docs/` and `stage2/rebuttal/results/` |
 | generated data: episode banks, master traces, SFT jsonl, 70B traces, Stage-3 subsets and ranking banks (`*/data/**` except manifests) | ~2.5 GB | the pre-Job-D pipelines regenerate them deterministically; hashes in `frozen/` |
 | Slurm logs (`*/logs/`), Stage-1 raw result files (`*/results/`), hand-off tarballs, `.bak*` / `*superseded*` copies, figures | | |
-| paper sources and PDFs, reviews, planning documents (`stepbystep/`), the pre-bundle legacy code, the pre-paper movie experiment | | the paper is the reference; the bundle READMEs still mention these paths |
+| paper sources and PDFs, reviews, internal planning documents, the pre-bundle legacy code, the pre-paper movie experiment | | the paper is the reference |
 
-Because of this, a few references inside the bundle READMEs and docs (to `summary.md`, `stepbystep/`, `legacy_pre_bundle/`,
+Because of this, a few references inside the bundle READMEs and docs (to `summary.md`, `legacy_pre_bundle/`,
 `outputs/...`, Slurm job ids) point to material that is not shipped; they are kept as the record of what was run.
 
 ## License

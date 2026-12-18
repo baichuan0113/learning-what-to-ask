@@ -16,11 +16,11 @@ collab/                   job1_elbo_eig_first100.sbatch, job2_all_students_offic
                           make_tasks.py, collect_results.py, check_env.py, download_model.sh, README.md
 env/                      requirements + setup_env.sh (+ the full reference freeze)
 tests/, training/tests/, evaluation/official/tests/   CPU tests (run the three suites separately)
-docs/                     plan (stage2_word_guess_distillation_plan.md), Stage-1 report, W-A readiness / regression reports, W-C2 v2 compile report
+docs/                     Stage-1 report, W-A readiness / regression reports, W-C2 v2 compile report
 outputs/stage2_word/      adapters + evaluations (created by the jobs); results_to_send/  what goes back to the author
 ```
 
-Plan and decisions: `docs/stage2_word_guess_distillation_plan.md` (revision 2, approved 2026-09-14).  Key protocol facts:
+Key protocol facts:
 official instruction verbatim for every condition (no scratchpad instruction; base and students see identical prompts);
 assistant turn (v2, shipped; 2026-09-14) = `<feedback>` (the previous guess's letters paired with the colours) + `<check>` (every previously listed
 candidate with its elimination reason or `ok`) + `<candidates>` spelled letter by letter (the exact consistent set, D5) + `<attempt>WORD</attempt>`,

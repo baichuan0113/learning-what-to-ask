@@ -46,7 +46,7 @@ reproduces `results/results_mtp_tau.json` for the three ELBO rows (the oracle
 rows come from `results_mtp.json`; add `oracle` to `--models` to re-run it,
 about an hour on 8 cores).
 
-## Stage 2 (distillation pipeline, added 2026-09-12; plan `../stepbystep/stage2_movie_recommendation_full_pipeline_plan.md`)
+## Stage 2 (distillation pipeline, added 2026-09-12)
 
 Mirrors `stage2/circuit/hpc_bundle/` job for job.  Job M-A (pre-Job-D, CPU, Slurm 523396) runs `run_pre_job_d_pipeline.sh` phases A–K:
 

@@ -1,8 +1,6 @@
 # Stage 3b — cross-task transfer of the EIG criterion (ranking)
 
-Plan: `stage3/stepbystep/stage3b_eig_criterion_transfer_implementation_plan.md` + six amendments (2026-09-17): zero-training conditions
-(Track C / Track N / Stage-2 in-domain adapters on the ranking banks), an ELBO-teacher bridge arm, low-contrast exclusion, a small pilot,
-Track C history rendering, explicit limits.  Execution log + deviations: `docs/implementation_report.md`; audit: `docs/repo_audit.md`.
+Execution log + deviations: `docs/implementation_report.md`; audit: `docs/repo_audit.md`.
 
 Question: after learning to rank 8 legal next actions by reference EIG on two source tasks, does the student zero-shot rank actions on a
 held-out task?  Conditions: Base, Shuffled-EIG (same compute, permuted targets), Hard-EIG, Soft-EIG (primary), ELBO-teacher action

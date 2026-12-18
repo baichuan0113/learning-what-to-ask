@@ -1,8 +1,6 @@
 # Strong 70B teacher → 8B distillation (Stage 2, Circuit Decoding)
 
-Everything for the strong-teacher baseline lives in this folder (also reachable as
-`stage2/circuit/strong_teacher_70b` → symlink). Plan followed step by step:
-`stage2/circuit/stepbystep/stage2_circuit_llama31_70b_instruct_teacher_to_8b_full_pipeline_plan.md`.
+Everything for the strong-teacher baseline lives in this folder.
 
 ```text
 Llama-3.1-70B-Instruct teacher  →  matched synthetic trajectories (same frozen episode_bank_main train/val rows

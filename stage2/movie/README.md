@@ -3,7 +3,6 @@
 ```text
 stage2/movie/
 ├── README.md                     this index
-├── stepbystep/                   plans — stage2_movie_recommendation_full_pipeline_plan.md (2026-09-12; decisions confirmed, implementation in progress, agent may sbatch)
 ├── data/movie_recommendation/    official_test_manifest.json — the frozen 1 000 official rows (Step 1 done)
 ├── official_test_manifest_movie.py   builder of that manifest (needs internet once; already run)
 ├── build_hpc_bundle_movie.py     builder of hpc_bundle_movie/ from the research repo — do NOT re-run (deletes and recreates the bundle)

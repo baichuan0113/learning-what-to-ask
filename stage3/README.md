@@ -1,7 +1,7 @@
 # Stage 3 — leave-one-task-out cross-task generalization (Track N -> TRACK C since 2026-09-16)
 
-**Gate G0 FAILED on the P0 pilot (`docs/p0_report.md`; word student native-action parse 0.772 on circuit, 0.289 on movie) -> the plan's rule
-switches Stage 3 to Track C, the canonical outer interface (plan rev 2, Appendix A; rev 1 sections 5-7).  Specification + execution record:
+**Gate G0 FAILED on the P0 pilot (`docs/p0_report.md`; word student native-action parse 0.772 on circuit, 0.289 on movie) -> the pre-registered rule
+switches Stage 3 to Track C, the canonical outer interface.  Specification + execution record:
 `docs/track_c_spec.md`.  Track C additions: `evaluation/c_protocol/` (the envelope: SFT mapping, evaluation adapters, wrapper; unit tests),
 `canonical/` (`make_prompts_c.py`, `canonicalize.py`), `prompts_c/` (Track C prompt files + manifest + template hashes), `data/canonical/`
 (+ `data/manifests/<task>_1800_seed0_c.json`), `evaluation/apply_c_patches.py` (protocol `c` in the three evaluators), `evaluation/preflight_c.py`,
@@ -11,14 +11,12 @@ switches Stage 3 to Track C, the canonical outer interface (plan rev 2, Appendix
 
 ## Track N build (kept; the s3 results are the evidence for the switch)
 
-Plan: `stepbystep/stage3_cross_task_generalization_plan.md` (revision 2; decisions D1–D11 confirmed by the user 2026-09-16).
 Everything below was built on the SMU SuperPOD (conda env `mtp_circuit_train`); the human submits every `sbatch`.
 
 ## Layout
 
 ```text
 stage3/
-├── stepbystep/                 plan (rev 2) + rev-1 backup
 ├── evaluation/
 │   ├── s3_protocol/            s3_protocol.py = REFERENCE copy of the additive evaluation protocol (+ unit tests)
 │   ├── s3_regression.py        replays every stored Stage-2 output through the s3 parsers (must be an identity): docs/s3_regression.md
