@@ -1,0 +1,19 @@
+{
+ "frozen_name": "word_pre_job_d_v1_action_only",
+ "created_utc": "2026-09-19T16:57:15+00:00",
+ "n_files": 12,
+ "sha256_list": "data/word_guess_stage2/frozen/word_pre_job_d_v1_action_only_sha256.txt",
+ "prompt_template_sha256": "ce8f759a6e7b8309d2458489edc65970b64ab680bb896757b3e5924db75e0ed6",
+ "instruction_file_sha256": "b4bbdfa4ef0aaeeedb0785f91efd86f15f40e377b52ca0fc44592c94ab441e1d",
+ "sft_schema": "word_sft_v1",
+ "compiler_version": "compile_sft_v1",
+ "master_trace_schema": "word_guess_master_trace_v1",
+ "v1_frozen_manifest_sha256": "dfbb349939517942fbcb9f052093443d305186ce8a5417c6fc4f04df04bce979",
+ "v1_frozen_files_verified": 47,
+ "datasets": [
+  "elbo_random_action_only",
+  "exact_eig_action_only"
+ ],
+ "variant": "action_only",
+ "qc_status": "PASS"
+}

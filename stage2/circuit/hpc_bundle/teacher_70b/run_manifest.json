@@ -1,0 +1,49 @@
+{
+ "submissions": [
+  {
+   "submitted_utc": "2026-09-10T23:01:42Z",
+   "from": "t70",
+   "jobs": {
+    "T70": "519293",
+    "S70": "519294",
+    "E70": "519295"
+   },
+   "commands": {
+    "T70": "sbatch --parsable teacher_70b/scripts/stage2_circuit_70b_teacher_data.sbatch",
+    "S70": "sbatch --parsable --dependency=afterok:519293 teacher_70b/scripts/stage2_circuit_train_70b_distilled_8b.sbatch",
+    "E70": "sbatch --parsable --dependency=afterok:519294 teacher_70b/scripts/stage2_circuit_eval_70b_distilled_official300.sbatch"
+   },
+   "submitted_from": "slogin-02"
+  },
+  {
+   "submitted_utc": "2026-09-11T01:32:42Z",
+   "from": "t70",
+   "jobs": {
+    "T70": "519540",
+    "S70": "519541",
+    "E70": "519542"
+   },
+   "commands": {
+    "T70": "sbatch --parsable teacher_70b/scripts/stage2_circuit_70b_teacher_data.sbatch",
+    "S70": "sbatch --parsable --dependency=afterok:519540 teacher_70b/scripts/stage2_circuit_train_70b_distilled_8b.sbatch",
+    "E70": "sbatch --parsable --dependency=afterok:519541 teacher_70b/scripts/stage2_circuit_eval_70b_distilled_official300.sbatch"
+   },
+   "submitted_from": "slogin-02"
+  },
+  {
+   "submitted_utc": "2026-09-11T03:18:22Z",
+   "from": "t70",
+   "jobs": {
+    "T70": "519559",
+    "S70": "519560",
+    "E70": "519561"
+   },
+   "commands": {
+    "T70": "sbatch --parsable teacher_70b/scripts/stage2_circuit_70b_teacher_data.sbatch",
+    "S70": "sbatch --parsable --dependency=afterok:519559 teacher_70b/scripts/stage2_circuit_train_70b_distilled_8b.sbatch",
+    "E70": "sbatch --parsable --dependency=afterok:519560 teacher_70b/scripts/stage2_circuit_eval_70b_distilled_official300.sbatch"
+   },
+   "submitted_from": "slogin-02"
+  }
+ ]
+}

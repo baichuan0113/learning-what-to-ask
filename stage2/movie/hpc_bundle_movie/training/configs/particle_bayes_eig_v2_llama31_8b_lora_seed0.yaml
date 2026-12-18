@@ -1,0 +1,71 @@
+# Job M-D2 -- v2 (belief-scratchpad) particle_bayes_eig student (from the ELBO+EIG v2 config; only experiment_name / teacher / files / output_dir differ) (v2 plan D6).  Same recipe as v1; differs from the
+# v1 anchor only in protocol / data / frozen lists / max_seq_length (6144, v2 dialogues ~4.5k tokens) / post-training budgets.
+# Other v2 teacher configs must change ONLY experiment_name / teacher / train_file / val_file / output_dir.
+experiment_name: movie_particle_bayes_eig_v2_llama31_8b_lora_seed0
+protocol: v2                    # belief scratchpad every turn + scores line before the recommendation (sft_format_v2)
+teacher: particle_bayes_eig
+
+train_file: data/movie_recommendation/sft/movie_sft_v2/particle_bayes_eig/train.jsonl
+val_file: data/movie_recommendation/sft/movie_sft_v2/particle_bayes_eig/val.jsonl
+frozen_manifest: data/movie_recommendation/frozen/movie_v2_sft_manifest.json
+frozen_sha256: data/movie_recommendation/frozen/movie_v2_sft_sha256.txt
+expected_train_rows: 3600
+expected_val_rows: 400
+
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+output_dir: outputs/stage2_movie/particle_bayes_eig_v2_llama31_8b_lora_seed0
+
+training_seed: 0
+data_seed: 0
+inventory_rebalancing: false    # circuit key kept for recipe identity (no analogue in this task)
+packing: false
+
+# sequence / chat formatting
+max_seq_length: 6144            # v2 D6: ~3.6k + 11 beliefs (~45 tokens each) + 40-movie scores line (~400) -> ~4.5k; 0 truncation asserted
+chat_template: model_default    # Llama-3.1 template; fixed date_string "26 Jul 2024" inside the template
+pad_token: "<|finetune_right_pad_id|>"
+supervise_eot: true             # assistant content + <|eot_id|> supervised; everything else -100
+assistant_only_loss: deterministic_per_message_mask   # training/assistant_masking.py (no {% generation %} tags in template)
+
+method: lora
+dtype: bfloat16
+attn_implementation: auto       # flash_attention_2 if importable+verified, else sdpa (recorded at runtime)
+gradient_checkpointing: true
+expected_num_gpus: 2
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+optimizer: adamw_torch_fused     # torch.optim.AdamW(fused=True), betas (0.9, 0.999), eps 1e-8
+
+training:
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 2     # OOM fallback (plan sec 17): 1 with gradient_accumulation_steps 8, applied to ALL five configs
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4     # 2 GPUs x 2 x 4 = 16 dialogues / update
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  dataloader_num_workers: 4
+  bf16: true
+  tf32: true
+  fp16: false
+
+post_training:
+  smoke_val_rows: 8               # fixed first rows of val.jsonl (synthetic val only; the benchmark test set is never used)
+  max_new_tokens_question: 96     # v2 D5: <belief> (~45 tokens) + <question>
+  max_new_tokens_recommend: 640   # v2 D5: <belief> + 40-movie <scores> + <recommend>

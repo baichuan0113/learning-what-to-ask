@@ -1,0 +1,60 @@
+# Strong-teacher baseline (plan stage2_circuit_llama31_70b_instruct_teacher_to_8b_full_pipeline_plan.md):
+# meta-llama/Llama-3.1-70B-Instruct rolled out on the SAME frozen episode_bank_main train/val rows that
+# produced the ELBO+EIG Master Traces.  Paths are relative to hpc_bundle/.  Frozen once the SFT is hashed.
+teacher_name: llama31_70b_instruct
+teacher_model: meta-llama/Llama-3.1-70B-Instruct
+teacher_revision: 1605565b47bb9346c5515c34102e054115b4f98b     # HF commit of the exact requested checkpoint
+teacher_seed: 0
+schema_version: circuit_70b_teacher_master_trace_v1
+
+bank: data/circuit_decoding/episode_bank_main
+expected_bank_manifest_sha256: 23f63645c6928ef4857279e9a33d235e5642f2f7b4c283f6ca9afa37be8ba94a
+reference_traces_dir: data/circuit_decoding/master_traces        # ELBO+EIG traces = episode-pairing reference
+reference_teacher: elbo_eig
+reference_sft_dir: data/circuit_decoding/sft/circuit_sft_v1
+prompt_dir: prompts
+expected_prompt_template_sha256: a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7
+official_manifest: data/circuit_decoding/official_test_manifest.json
+frozen_sha256_list: data/circuit_decoding/frozen/circuit_pre_job_d_v1_sha256.txt
+
+traces_dir: data/circuit_decoding/master_traces_70b
+sft_dir: data/circuit_decoding/sft/circuit_sft_70b_v1
+frozen_dir: data/circuit_decoding/frozen
+frozen_version: circuit_70b_teacher_sft_v1
+splits: [train, val]
+query_budget: 18
+
+engine:
+  backend: vllm
+  tensor_parallel_size: 4
+  dtype: bfloat16                 # full BF16 -- never quantized (plan sec 5.1)
+  max_model_len: 2048             # every dialogue is 949 Llama-3.1 tokens
+  gpu_memory_utilization: 0.90
+  max_num_seqs: 256
+  enable_prefix_caching: true
+  enforce_eager: false
+  constraint_engine: trie_logits_processor   # exact token-trie / bit-automaton mask (teacher_70b/legal_logits_processor.py);
+                                             # 'xgrammar' = vLLM structured outputs (found over-permissive for choice grammars, see README)
+  structured_outputs_backend: xgrammar         # only used when constraint_engine == xgrammar
+  local_files_only: true
+
+decoding:
+  do_sample: false
+  temperature: 0.0                # greedy / highest-scoring legal completion (plan sec 12)
+  seed: 0
+  query_max_tokens: 24
+  final_max_tokens: 40
+  query_constraint: choice        # choice = remaining legal <query>...</query> strings; none = greedy + strict parser
+  final_constraint: regex         # regex = <guess>[01]{24}</guess>; none = greedy + strict parser
+  chat_template: model_default    # Llama-3.1 template rendered by the HF tokenizer (as in Job D1 / the evaluator)
+  add_generation_prompt: true
+
+rollout:
+  episodes_per_wave: 256          # one atomic part file per wave; turn-wise batching inside a wave
+
+smoke:
+  episodes_per_inventory: 8       # 24 train episodes covering all three inventories
+  wave_sizes: [8, 24]             # concurrency settings benchmarked in the smoke run
+  max_invalid_rate: 0.0
+  max_repeat_rate: 0.0
+  report: teacher_70b/docs/stage2_circuit_70b_teacher_smoke_report.md

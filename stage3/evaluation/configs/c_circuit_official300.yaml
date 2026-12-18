@@ -1,0 +1,76 @@
+# Stage 3 TRACK C (plan rev 2, Appendix A; G0 FAILED 2026-09-16): every condition under the canonical envelope protocol c
+# (<state>/<action>; the frozen strict parser judges the mapped native action; budgets 256 / 128) with the Track C circuit prompt
+# (stage3/prompts_c/circuit: wrapper + <action> rewrites, sha256-pinned).  Held-out result: s3a_c_student (movie + word sources) vs the
+# base; source-task manipulation checks: s3b_c_student and s3c_c_student (circuit is one of their sources) vs the Stage-2 in-domain
+# student on the same rows (cross-run pairing, labelled cross-protocol).  Relative paths resolve against stage2/circuit/hpc_bundle/.
+experiment_name: stage3_c_circuit_official300_seed0
+track: C
+official_manifest: data/circuit_decoding/official_test_manifest.json
+expected_official_rows: 300
+expected_manifest_file_sha256: a4852bcb6c8fc1461e86a358cea5f433d304d15a0558fd63f50ba20713f9fef8
+prompt_dir: /path/to/REPO_ROOT/stage3/prompts_c/circuit
+expected_prompt_template_sha256: c6434549be1828258e959b93d01732bc10e1842be16ccc5b40c1b1f620441a5e
+frozen_sha256_list: data/circuit_decoding/frozen/circuit_pre_job_d_v1_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+base_display: Base Llama-3.1-8B-Instruct (c protocol, canonical prompt)
+local_files_only: true
+conditions:
+  - base
+  - s3a_c_student
+  - s3b_c_student
+  - s3c_c_student
+condition_protocols:
+  base: c
+  s3a_c_student: c
+  s3b_c_student: c
+  s3c_c_student: c
+students:
+  s3a_c_student:
+    teacher: elbo_eig
+    display: "8B <- Movie + Word ELBO+EIG, canonical envelope (S3A-c; circuit is HELD-OUT)"
+    teacher_source: "Stage-3 Track C run S3A: 1,800 movie + word ELBO+EIG dialogues recompiled into the canonical <state>/<action> envelope, balanced paired objective; never trained on circuit"
+    adapter: /path/to/REPO_ROOT/stage3/outputs/train_S3A_c_movie_word_to_circuit_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage3/outputs/train_S3A_c_movie_word_to_circuit_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage3/outputs/train_S3A_c_movie_word_to_circuit_seed0/tokenizer
+  s3b_c_student:
+    teacher: elbo_eig
+    display: "8B <- Movie + Circuit ELBO+EIG, canonical envelope (S3B-c; circuit is a SOURCE: manipulation check)"
+    teacher_source: "Stage-3 Track C run S3B: 1,800 movie + circuit ELBO+EIG dialogues recompiled into the canonical <state>/<action> envelope, balanced paired objective; circuit is one of its two sources"
+    adapter: /path/to/REPO_ROOT/stage3/outputs/train_S3B_c_movie_circuit_to_word_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage3/outputs/train_S3B_c_movie_circuit_to_word_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage3/outputs/train_S3B_c_movie_circuit_to_word_seed0/tokenizer
+  s3c_c_student:
+    teacher: elbo_eig
+    display: "8B <- Circuit + Word ELBO+EIG, canonical envelope (S3C-c; circuit is a SOURCE: manipulation check)"
+    teacher_source: "Stage-3 Track C run S3C: 1,800 circuit + word ELBO+EIG dialogues recompiled into the canonical <state>/<action> envelope, balanced paired objective; circuit is one of its two sources"
+    adapter: /path/to/REPO_ROOT/stage3/outputs/train_S3C_c_circuit_word_to_movie_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage3/outputs/train_S3C_c_circuit_word_to_movie_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage3/outputs/train_S3C_c_circuit_word_to_movie_seed0/tokenizer
+query_budget: 18
+decoding:
+  do_sample: false
+  num_beams: 1
+  query_max_new_tokens: 32       # frozen v1 budgets (no v1 condition in this config; kept for the frozen code path)
+  final_max_new_tokens: 64
+  budgets:
+    c:
+      query_max_new_tokens: 256  # c: an optional <state> block may precede the action
+      final_max_new_tokens: 128
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: "<|finetune_right_pad_id|>"
+  batch_size: 1
+  seed: 0
+smoke:
+  rows_per_condition: 4
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+runtime:
+  assumed_seconds_per_episode: 40.0
+  wall_limit_hours: 12.0
+  projection_safety_factor: 0.9
+output_dir: /path/to/REPO_ROOT/stage3/outputs/c_circuit_official300_seed0

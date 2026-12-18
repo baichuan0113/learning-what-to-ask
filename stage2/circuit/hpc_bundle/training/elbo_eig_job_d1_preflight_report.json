@@ -1,0 +1,274 @@
+{
+ "ready": true,
+ "checks": [
+  [
+   "Frozen input hashes",
+   true,
+   "43 files verified"
+  ],
+  [
+   "Dataset paths exist",
+   true,
+   "data/circuit_decoding/sft/circuit_sft_v1/elbo_eig/train.jsonl, data/circuit_decoding/sft/circuit_sft_v1/elbo_eig/val.jsonl"
+  ],
+  [
+   "Config uses the configured teacher only",
+   true,
+   "teacher=elbo_eig"
+  ],
+  [
+   "inventory_rebalancing is false",
+   true,
+   "False"
+  ],
+  [
+   "packing is false",
+   true,
+   "False"
+  ],
+  [
+   "training seed = 0",
+   true,
+   "seed=0 data_seed=0"
+  ],
+  [
+   "Train rows",
+   true,
+   "3397 (expected 3397)"
+  ],
+  [
+   "Val rows",
+   true,
+   "435 (expected 435)"
+  ],
+  [
+   "Model checkpoint locally accessible",
+   true,
+   "meta-llama/Llama-3.1-8B-Instruct: 4 safetensors shards cached"
+  ],
+  [
+   "Tokenizer",
+   true,
+   "PreTrainedTokenizerFast, vocab 128256, pad=<|finetune_right_pad_id|> (id 128004), eos=<|eot_id|> (id 128009)"
+  ],
+  [
+   "Sequence-length scan",
+   true,
+   "train min/mean/p50/p90/p95/p99/max = 949/949.0/949/949/949/949/949; val max = 949"
+  ],
+  [
+   "Chosen max_seq_length",
+   true,
+   "2048"
+  ],
+  [
+   "Examples truncated",
+   true,
+   "0"
+  ],
+  [
+   "Assistant-only masking",
+   true,
+   "any_supervised=True, supervised_spans_equal_assistant_messages=True, no_system_tokens_supervised=True, no_user_tokens_supervised=True, assistant_query_content_supervised=True, assistant_final_guess_supervised=True, no_environment_answer_supervised=True, no_user_message_text_supervised=True, header_not_supervised=True"
+  ],
+  [
+   "LoRA target modules validated",
+   true,
+   "{'q_proj': 32, 'k_proj': 32, 'v_proj': 32, 'o_proj': 32, 'gate_proj': 32, 'up_proj': 32, 'down_proj': 32} (layers=32)"
+  ],
+  [
+   "Training config saved",
+   true,
+   "training/configs/elbo_eig_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "Slurm script saved",
+   true,
+   "/path/to/REPO_ROOT/scripts/stage2_circuit_train_elbo_eig_llama31_8b.sbatch"
+  ],
+  [
+   "Slurm script requests 2 GPUs",
+   true,
+   "--gres=gpu:2"
+  ],
+  [
+   "Slurm script has no official evaluation",
+   true,
+   "no official-test references"
+  ],
+  [
+   "Output directory is unique (no completed run)",
+   true,
+   "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0"
+  ],
+  [
+   "Training packages import",
+   true,
+   "torch 2.8.0+cu128 (cuda 12.8), transformers 4.57.1, peft 0.17.1, accelerate 1.10.1"
+  ]
+ ],
+ "info": {
+  "prompt_template_sha256": "a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7",
+  "train_rows": 3397,
+  "val_rows": 435,
+  "model_type": "llama",
+  "train_len": {
+   "n": 3397,
+   "min": 949,
+   "mean": 949.0,
+   "p50": 949.0,
+   "p90": 949.0,
+   "p95": 949.0,
+   "p99": 949.0,
+   "max": 949,
+   "supervised_tokens_total": 845853,
+   "supervised_tokens_mean": 249.0
+  },
+  "val_len": {
+   "n": 435,
+   "min": 949,
+   "mean": 949.0,
+   "p50": 949.0,
+   "p90": 949.0,
+   "p95": 949.0,
+   "p99": 949.0,
+   "max": 949,
+   "supervised_tokens_total": 108315,
+   "supervised_tokens_mean": 249.0
+  },
+  "mask_examples": [
+   {
+    "episode_id": "circuit_syn_03000001",
+    "n_tokens": 949,
+    "n_supervised": 249,
+    "supervised_spans": [
+     "<query>C(0,0,1)</query><|eot_id|>",
+     "<query>C(1,0,1)</query><|eot_id|>",
+     "<query>C(0,1,0)</query><|eot_id|>",
+     "<query>B(0,1,1)</query><|eot_id|>",
+     "<query>B(0,1,0)</query><|eot_id|>",
+     "<query>B(1,1,0)</query><|eot_id|>",
+     "<query>B(1,0,0)</query><|eot_id|>",
+     "<query>B(1,0,1)</query><|eot_id|>",
+     "<query>A(1,1,0)</query><|eot_id|>",
+     "<query>A(0,0,1)</query><|eot_id|>",
+     "<query>A(1,0,1)</query><|eot_id|>",
+     "<query>A(0,1,0)</query><|eot_id|>",
+     "<query>B(0,0,1)</query><|eot_id|>",
+     "<query>A(1,0,0)</query><|eot_id|>",
+     "<query>A(0,1,1)</query><|eot_id|>",
+     "<query>C(1,0,0)</query><|eot_id|>",
+     "<query>C(0,1,1)</query><|eot_id|>",
+     "<query>C(1,1,0)</query><|eot_id|>",
+     "<guess>001101110001001100110111</guess><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "circuit_syn_03000002",
+    "n_tokens": 949,
+    "n_supervised": 249,
+    "supervised_spans": [
+     "<query>C(0,0,1)</query><|eot_id|>",
+     "<query>C(1,0,1)</query><|eot_id|>",
+     "<query>A(0,0,1)</query><|eot_id|>",
+     "<query>B(1,0,0)</query><|eot_id|>",
+     "<query>B(0,1,0)</query><|eot_id|>",
+     "<query>A(0,1,1)</query><|eot_id|>",
+     "<query>A(1,1,0)</query><|eot_id|>",
+     "<query>A(1,0,0)</query><|eot_id|>",
+     "<query>A(1,0,1)</query><|eot_id|>",
+     "<query>A(0,1,0)</query><|eot_id|>",
+     "<query>B(0,0,1)</query><|eot_id|>",
+     "<query>C(1,1,0)</query><|eot_id|>",
+     "<query>C(0,1,1)</query><|eot_id|>",
+     "<query>B(1,1,0)</query><|eot_id|>",
+     "<query>B(0,1,1)</query><|eot_id|>",
+     "<query>B(1,0,1)</query><|eot_id|>",
+     "<query>C(1,0,0)</query><|eot_id|>",
+     "<query>C(0,1,0)</query><|eot_id|>",
+     "<guess>001101110111111100000001</guess><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "circuit_syn_03000004",
+    "n_tokens": 949,
+    "n_supervised": 249,
+    "supervised_spans": [
+     "<query>C(1,0,1)</query><|eot_id|>",
+     "<query>C(0,0,1)</query><|eot_id|>",
+     "<query>C(1,1,0)</query><|eot_id|>",
+     "<query>C(1,0,0)</query><|eot_id|>",
+     "<query>C(0,1,1)</query><|eot_id|>",
+     "<query>A(0,1,1)</query><|eot_id|>",
+     "<query>A(1,0,0)</query><|eot_id|>",
+     "<query>A(1,0,1)</query><|eot_id|>",
+     "<query>A(0,1,0)</query><|eot_id|>",
+     "<query>A(1,1,0)</query><|eot_id|>",
+     "<query>B(0,0,1)</query><|eot_id|>",
+     "<query>B(1,0,1)</query><|eot_id|>",
+     "<query>B(0,1,0)</query><|eot_id|>",
+     "<query>B(0,1,1)</query><|eot_id|>",
+     "<query>B(1,0,0)</query><|eot_id|>",
+     "<query>C(0,1,0)</query><|eot_id|>",
+     "<query>A(0,0,1)</query><|eot_id|>",
+     "<query>B(1,1,0)</query><|eot_id|>",
+     "<guess>000101010001111100110111</guess><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "circuit_syn_03000015",
+    "n_tokens": 949,
+    "n_supervised": 249,
+    "supervised_spans": [
+     "<query>C(0,0,1)</query><|eot_id|>",
+     "<query>C(1,0,1)</query><|eot_id|>",
+     "<query>A(0,0,1)</query><|eot_id|>",
+     "<query>C(1,1,0)</query><|eot_id|>",
+     "<query>B(0,1,0)</query><|eot_id|>",
+     "<query>B(1,0,1)</query><|eot_id|>",
+     "<query>B(0,0,1)</query><|eot_id|>",
+     "<query>A(0,1,0)</query><|eot_id|>",
+     "<query>B(1,0,0)</query><|eot_id|>",
+     "<query>B(1,1,0)</query><|eot_id|>",
+     "<query>B(0,1,1)</query><|eot_id|>",
+     "<query>A(1,0,0)</query><|eot_id|>",
+     "<query>C(0,1,1)</query><|eot_id|>",
+     "<query>A(1,1,0)</query><|eot_id|>",
+     "<query>A(0,1,1)</query><|eot_id|>",
+     "<query>A(1,0,1)</query><|eot_id|>",
+     "<query>C(0,1,0)</query><|eot_id|>",
+     "<query>C(1,0,0)</query><|eot_id|>",
+     "<guess>011111110101011100000001</guess><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "circuit_syn_03000023",
+    "n_tokens": 949,
+    "n_supervised": 249,
+    "supervised_spans": [
+     "<query>C(0,0,1)</query><|eot_id|>",
+     "<query>C(1,0,1)</query><|eot_id|>",
+     "<query>C(1,0,0)</query><|eot_id|>",
+     "<query>C(0,1,1)</query><|eot_id|>",
+     "<query>C(0,1,0)</query><|eot_id|>",
+     "<query>A(1,1,0)</query><|eot_id|>",
+     "<query>A(0,1,0)</query><|eot_id|>",
+     "<query>A(0,1,1)</query><|eot_id|>",
+     "<query>A(1,0,0)</query><|eot_id|>",
+     "<query>A(1,0,1)</query><|eot_id|>",
+     "<query>B(0,1,0)</query><|eot_id|>",
+     "<query>B(1,0,1)</query><|eot_id|>",
+     "<query>A(0,0,1)</query><|eot_id|>",
+     "<query>C(1,1,0)</query><|eot_id|>",
+     "<query>B(0,1,1)</query><|eot_id|>",
+     "<query>B(1,1,0)</query><|eot_id|>",
+     "<query>B(0,0,1)</query><|eot_id|>",
+     "<query>B(1,0,0)</query><|eot_id|>",
+     "<guess>000100110001001100110111</guess><|eot_id|>"
+    ]
+   }
+  ],
+  "total_params_meta": 8030261248,
+  "gpu_visible_now": 0
+ }
+}

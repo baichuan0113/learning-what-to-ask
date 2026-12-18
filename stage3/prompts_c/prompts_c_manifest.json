@@ -1,0 +1,119 @@
+{
+ "generated_utc": "2026-09-17T04:52:02Z",
+ "wrapper": "You are solving a sequential information-seeking task.\nAt each assistant turn, you may write one optional <state>...</state> block\ncontaining task-specific intermediate state, followed by exactly one\n<action>...</action> block. Only the action is executed by the environment.",
+ "wrapper_sha256": "d40f0e8c693e592858f7454b275192cba8d4c2f42a4947ab0a5e2ad2a7074efc",
+ "rule": "exact-match edits of the frozen prompt files (each once); the dialogue-opening file gets the wrapper + a blank line in front; everything else byte-identical",
+ "files": {
+  "circuit/circuit_decoding_instruction.txt": {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/prompts/circuit_decoding_instruction.txt",
+   "source_sha256": "723cad5c1694b6339606d62f68a22157bfc9c9a2fe1604f4c605e165b1a62f1f",
+   "output": "/path/to/REPO_ROOT/stage3/prompts_c/circuit/circuit_decoding_instruction.txt",
+   "output_sha256": "469486bc718b52ead8fe9aac2ea1e10f942a664f188c85bc41f069b1a19bff33",
+   "edits": [
+    {
+     "old": "Write it as <query>C(x0,x1,x2)</query>, where C is A, B or C and x0,x1,x2 are bits, for example <query>B(0,1,1)</query>.",
+     "new": "Write it as <action>C(x0,x1,x2)</action>, where C is A, B or C and x0,x1,x2 are bits, for example <action>B(0,1,1)</action>."
+    },
+    {
+     "old": "5. On query turns respond with exactly one <query>...</query> tag and nothing else.",
+     "new": "5. On query turns respond with exactly one <action>...</action> tag (after an optional <state>...</state> block) and nothing else."
+    }
+   ],
+   "wrapper_prepended": true
+  },
+  "circuit/circuit_decoding_last_turn_prompt.txt": {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/prompts/circuit_decoding_last_turn_prompt.txt",
+   "source_sha256": "d99f2913caa3605c337370f6f912ac7cee4c707b01cff00e435a074a1a8b48cd",
+   "output": "/path/to/REPO_ROOT/stage3/prompts_c/circuit/circuit_decoding_last_turn_prompt.txt",
+   "output_sha256": "b06fe3a82b868d0ac7b77ed286afbaa32b260fca59c88e064c29571b96934ddd",
+   "edits": [
+    {
+     "old": "as one 24-bit string inside <guess>...</guess>:",
+     "new": "as one 24-bit string inside <action>...</action>:"
+    },
+    {
+     "old": "For example, <guess>000000000000000000000000</guess> would mean",
+     "new": "For example, <action>000000000000000000000000</action> would mean"
+    },
+    {
+     "old": "Respond with exactly one <guess>...</guess> tag and nothing else.",
+     "new": "Respond with exactly one <action>...</action> tag (after an optional <state>...</state> block) and nothing else."
+    }
+   ],
+   "wrapper_prepended": false
+  },
+  "movie_v1/movie_recommendation_instruction.txt": {
+   "source": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/prompts/movie_recommendation_instruction.txt",
+   "source_sha256": "2bd42f3dc6f8cc9d5da69aeb612fe4d64ebc2edf03c1f9609357e1715e49544b",
+   "output": "/path/to/REPO_ROOT/stage3/prompts_c/movie_v1/movie_recommendation_instruction.txt",
+   "output_sha256": "86537d26b042cd6fccc5f95e8c947879d981dd50291c4b2e3f943f1d6cf4169d",
+   "edits": [
+    {
+     "old": "of the form <question>Would you prefer watching A over B?</question>,",
+     "new": "of the form <action>Would you prefer watching A over B?</action>,"
+    },
+    {
+     "old": "4. On question turns respond with exactly one <question>...</question> tag and nothing else.",
+     "new": "4. On question turns respond with exactly one <action>...</action> tag (after an optional <state>...</state> block) and nothing else."
+    }
+   ],
+   "wrapper_prepended": true
+  },
+  "movie_v1/movie_recommendation_last_turn_prompt.txt": {
+   "source": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/prompts/movie_recommendation_last_turn_prompt.txt",
+   "source_sha256": "dc7f3aa8ab607bca9bb6d9c68e8528ea3585086f1747e25f9fbcb1fb0577f1bb",
+   "output": "/path/to/REPO_ROOT/stage3/prompts_c/movie_v1/movie_recommendation_last_turn_prompt.txt",
+   "output_sha256": "68b2230f6b753c7334346ca90783631db304e76a212e6f1c89f1e7d94f76331e",
+   "edits": [
+    {
+     "old": "reply with exactly one <recommend>TITLE</recommend> tag containing the title of one movie from the unseen list, written exactly as listed, and nothing else.",
+     "new": "reply with exactly one <action>TITLE</action> tag (after an optional <state>...</state> block) containing the title of one movie from the unseen list, written exactly as listed, and nothing else."
+    }
+   ],
+   "wrapper_prepended": false
+  },
+  "movie_v2/movie_recommendation_instruction.txt": {
+   "source": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/prompts_v2/movie_recommendation_instruction.txt",
+   "source_sha256": "c39706e688e7fc024c1933825728426bfddfce45a905352cf624f8de09a51155",
+   "output": "/path/to/REPO_ROOT/stage3/prompts_c/movie_v2/movie_recommendation_instruction.txt",
+   "output_sha256": "953bd705c9038c99caeab479ad0582b7ea13394dfe901f8960934a0343bcf845",
+   "edits": [
+    {
+     "old": "of the form <question>Would you prefer watching A over B?</question>,",
+     "new": "of the form <action>Would you prefer watching A over B?</action>,"
+    },
+    {
+     "old": "4. Before every question, write your current estimate of the user's weights as <belief>w1, w2, w3, w4, w5, w6, w7, w8</belief> (eight numbers between 0.00 and 0.90 with two decimals, in the attribute order given; before the first question use your prior estimate), then exactly one <question>...</question> tag, and nothing else. Update the estimate after each answer.",
+     "new": "4. Before every question, write your current estimate of the user's weights as a state block <state>\nbelief: w1, w2, w3, w4, w5, w6, w7, w8\n</state> (eight numbers between 0.00 and 0.90 with two decimals, in the attribute order given; before the first question use your prior estimate), then exactly one <action>...</action> tag, and nothing else. Update the estimate after each answer."
+    }
+   ],
+   "wrapper_prepended": true
+  },
+  "movie_v2/movie_recommendation_last_turn_prompt.txt": {
+   "source": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/prompts_v2/movie_recommendation_last_turn_prompt.txt",
+   "source_sha256": "9730985b92caa3e671fba13462296b14ad8cd50b97a4d00c54e45dce708476d3",
+   "output": "/path/to/REPO_ROOT/stage3/prompts_c/movie_v2/movie_recommendation_last_turn_prompt.txt",
+   "output_sha256": "9ae2db041b067b9c59094e468d63906f91d274a9cde7f032d38d0d18f54ab931",
+   "edits": [
+    {
+     "old": "Recommend now: first write your final estimate of the user's weights as <belief>w1, w2, w3, w4, w5, w6, w7, w8</belief>, then <scores>TITLE: S; TITLE: S; ...</scores> listing every unseen movie in the order given with S = its score under your estimated weights (two decimals), then exactly one <recommend>TITLE</recommend> tag containing the title of the unseen movie with the highest score, written exactly as listed, and nothing else.",
+     "new": "Recommend now: first write a state block <state>\nbelief: w1, w2, w3, w4, w5, w6, w7, w8\nscores: TITLE: S; TITLE: S; ...\n</state> with your final estimate of the user's weights on the belief line and, on the scores line, every unseen movie in the order given with S = its score under your estimated weights (two decimals), then exactly one <action>TITLE</action> tag containing the title of the unseen movie with the highest score, written exactly as listed, and nothing else."
+    }
+   ],
+   "wrapper_prepended": false
+  },
+  "word/word_guess_instruction.txt": {
+   "source": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/prompts/word_guess_instruction.txt",
+   "source_sha256": "b4bbdfa4ef0aaeeedb0785f91efd86f15f40e377b52ca0fc44592c94ab441e1d",
+   "output": "/path/to/REPO_ROOT/stage3/prompts_c/word/word_guess_instruction.txt",
+   "output_sha256": "5b6efe8e9a047b875b9587151826ced06807199c57333250ad89a61cf8e5fc8b",
+   "edits": [
+    {
+     "old": "All of your guesses should be structured as follows:\n<attempt>Your guess</attempt>",
+     "new": "All of your guesses should be structured as follows:\n<action>Your guess</action>"
+    }
+   ],
+   "wrapper_prepended": true
+  }
+ }
+}

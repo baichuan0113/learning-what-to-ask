@@ -1,0 +1,65 @@
+# Stage 3b pilot evaluation (plan phase 6 + amendment 1): every condition on the SAME frozen circuit ranking bank (official rows 0-99 for
+# the preliminary result; the full 300 later) + the two SOURCE validation banks (manipulation check, plan section 20).  Zero-training
+# conditions: the Track C S3A-c student, the Track N S3A student and the Stage-2 in-domain circuit student.  Shortcut variants for base + Soft-EIG.
+experiment_name: stage3b_circuit_pilot_rows100
+task: circuit
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+seed: 0
+batch_size: 8
+banks:
+  heldout_circuit:
+    path: data/eval/circuit_official300/bank.jsonl
+    rows: 100
+    task: circuit
+    primary: true
+  source_movie_val:
+    path: data/source/movie/val.jsonl
+    task: movie
+  source_word_val:
+    path: data/source/word/val.jsonl
+    task: word
+  source_movie_val_teacher:
+    path: data/source/movie/val_teacher.jsonl
+    task: movie
+  source_word_val_teacher:
+    path: data/source/word/val_teacher.jsonl
+    task: word
+conditions:
+  base:
+    adapter: null
+    display: Base Llama-3.1-8B-Instruct
+  shuffled_eig:
+    adapter: outputs/train/MW_to_C_shuffled/adapter_final
+    display: Shuffled-EIG (MW -> C; same compute, permuted targets)
+  hard_eig:
+    adapter: outputs/train/MW_to_C_hard/adapter_final
+    display: Hard-EIG (MW -> C)
+  soft_eig:
+    adapter: outputs/train/MW_to_C_soft/adapter_final
+    display: Soft-EIG (MW -> C; primary)
+  teacher_action:
+    adapter: outputs/train/MW_to_C_teacher/adapter_final
+    display: ELBO-teacher action (MW -> C; bridge to Stage 2)
+  trackc_s3a:
+    adapter: /path/to/REPO_ROOT/stage3/outputs/train_S3A_c_movie_word_to_circuit_seed0/adapter_final
+    display: Track C S3A-c student (no ranking training)
+  trackn_s3a:
+    adapter: /path/to/REPO_ROOT/stage3/outputs/train_S3A_movie_word_to_circuit_seed0/adapter_final
+    display: Track N S3A student (no ranking training)
+  indomain_circuit:
+    adapter: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/adapter_final
+    display: Stage-2 in-domain circuit ELBO+EIG student (ceiling reference)
+contrasts:
+- [soft_eig, base]
+- [soft_eig, shuffled_eig]
+- [soft_eig, hard_eig]
+- [hard_eig, base]
+- [shuffled_eig, base]
+- [teacher_action, base]
+- [teacher_action, soft_eig]
+- [trackc_s3a, base]
+- [trackn_s3a, base]
+- [indomain_circuit, base]
+variants: [none, permuted, no_task_name, no_history, anon_payload]
+variant_conditions: [base, soft_eig]
+output_dir: outputs/eval/circuit_pilot_rows100

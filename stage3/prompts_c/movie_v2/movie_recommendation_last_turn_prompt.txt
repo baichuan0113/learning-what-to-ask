@@ -1,0 +1,4 @@
+Your question budget is exhausted. Recommend now: first write a state block <state>
+belief: w1, w2, w3, w4, w5, w6, w7, w8
+scores: TITLE: S; TITLE: S; ...
+</state> with your final estimate of the user's weights on the belief line and, on the scores line, every unseen movie in the order given with S = its score under your estimated weights (two decimals), then exactly one <action>TITLE</action> tag containing the title of the unseen movie with the highest score, written exactly as listed, and nothing else.

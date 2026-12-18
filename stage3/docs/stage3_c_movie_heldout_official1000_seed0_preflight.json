@@ -1,0 +1,94 @@
+{
+ "c_protocol.py copy identical to the reference": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/evaluation/official_v2/c_protocol.py"
+ },
+ "c unit tests": {
+  "status": "PASS",
+  "detail": "11 passed in 0.03s"
+ },
+ "Canonical data QC (100 % round trip) recorded": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage3/docs/canonical_qc.md"
+ },
+ "Track C prompt files equal prompts_c_manifest.json (sources unchanged, outputs unchanged)": {
+  "status": "PASS",
+  "detail": "7 files verified"
+ },
+ "Evaluator imports (interactive_environment, s3_protocol, model_loader)": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/evaluation/official_v2"
+ },
+ "Rows resolve (expected 1000)": {
+  "status": "PASS",
+  "detail": "1000 rows"
+ },
+ "Official manifest file hash pinned": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/official_test_manifest.json"
+ },
+ "Prompt template hash pinned (Track C movie prompt dir under prompts_c)": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage3/prompts_c/movie_v1 ff28a1122fe26e1b"
+ },
+ "Prompt starts with the task-agnostic wrapper and mentions no native tag": {
+  "status": "PASS",
+  "detail": ""
+ },
+ "Frozen list verifies: data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt": {
+  "status": "PASS",
+  "detail": "all files match"
+ },
+ "Frozen list verifies: data/movie_recommendation/frozen/movie_v2_sft_sha256.txt": {
+  "status": "PASS",
+  "detail": "all files match"
+ },
+ "Conditions declared, every condition under protocol c": {
+  "status": "PASS",
+  "detail": "{'base_c': 'c', 's3c_c_student': 'c'}"
+ },
+ "c decoding budgets = c_protocol.BUDGETS ({'question_max_new_tokens': 256, 'final_max_new_tokens': 640})": {
+  "status": "PASS",
+  "detail": "{'question_max_new_tokens': 256, 'final_max_new_tokens': 640}"
+ },
+ "One greedy decoding config (do_sample false, 1 beam, batch 1, bf16, sdpa, seed 0)": {
+  "status": "PASS",
+  "detail": ""
+ },
+ "s3c_c_student: adapter present": {
+  "status": "WARN",
+  "detail": "/path/to/REPO_ROOT/stage3/outputs/train_S3C_c_circuit_word_to_movie_seed0/adapter_final (expected from the chained training job)"
+ },
+ "Distinct adapters per student": {
+  "status": "PASS",
+  "detail": "{}"
+ },
+ "Same tokenizer for every condition (base == every student's training tokenizer)": {
+  "status": "PASS",
+  "detail": "vocab d88413ace7cb; 0 training tokenizers"
+ },
+ "Pad token as in training": {
+  "status": "PASS",
+  "detail": "</finetune_right_pad_id/>"
+ },
+ "Base checkpoint available locally": {
+  "status": "PASS",
+  "detail": "/path/to/home/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659"
+ },
+ "Output directory unique": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage3/outputs/c_movie_heldout_official1000_seed0"
+ },
+ "Evaluator pytest (evaluation/official_v2/tests)": {
+  "status": "PASS",
+  "detail": "11 passed in 49.85s"
+ },
+ "Slurm script (batch partition, account, gpu count, offline env, no sbatch inside, driver call)": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage3/scripts/stage3_c_movie_heldout.sbatch (gpu:8)"
+ },
+ "sbatch NOT executed by this preflight": {
+  "status": "PASS",
+  "detail": "the human submits"
+ }
+}

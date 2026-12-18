@@ -1,0 +1,21 @@
+{
+ "started_utc": "2026-09-14T18:20:58+00:00",
+ "phases": {
+  "A": "ok",
+  "B": "ok",
+  "C": "ok",
+  "D": "ok",
+  "E": "ok",
+  "F": "ok",
+  "G": "ok"
+ },
+ "workers": 16,
+ "checks": {
+  "Stage-1 regression exact on all 400 official rows": true,
+  "Master-trace QC PASS": true,
+  "SFT QC PASS": true,
+  "Frozen v1 verifies": true
+ },
+ "ready": true,
+ "wall_time_s": 806.4675395488739
+}

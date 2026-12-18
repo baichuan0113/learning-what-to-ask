@@ -1,0 +1,34 @@
+{
+ "Frozen official manifest: 400 rows, 10 vocabularies x 40 secrets, rule-based simulator on every row": {
+  "status": "PASS",
+  "detail": "revision 66940b9bd9b4, rows sha256 bbbe41cabe9b, num_tries {3: 400}"
+ },
+ "Official instruction example SPARK/PROOF": {
+  "status": "PASS",
+  "detail": ""
+ },
+ "Pytest suite (feedback / belief / EIG / leakage / end-to-end smoke)": {
+  "status": "PASS",
+  "detail": "19 passed in 22.92s"
+ },
+ "Sbatch (batch, CPU-only, tests -> 3 methods x 5 seeds -> aggregate -> plots -> tex -> manifest, no sbatch inside)": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/word/scripts/stage2_word_stage1_eval.sbatch"
+ },
+ "Sbatch symlinked from ~/paper_distilliation/scripts/": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/scripts/stage2_word_stage1_eval.sbatch"
+ },
+ "Output directory fresh (no summary yet)": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/results/word_guess"
+ },
+ "Packages (numpy / scipy / torch / matplotlib)": {
+  "status": "PASS",
+  "detail": "2.2.6 / 1.15.3 / 2.8.0+cu128 / 3.10.9"
+ },
+ "sbatch NOT executed by this preflight": {
+  "status": "PASS",
+  "detail": "submission is a separate, explicit step"
+ }
+}

@@ -1,0 +1,32 @@
+experiment_name: stage3b_overfit_smoke
+task: circuit
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+seed: 0
+batch_size: 8
+banks:
+  movie_train32:
+    path: data/source/movie/train.jsonl
+    task: movie
+    primary: true
+  word_val:
+    path: data/source/word/val.jsonl
+    task: word
+conditions:
+  base:
+    adapter: null
+    display: Base
+  overfit_soft:
+    adapter: outputs/smoke/overfit_soft/adapter_final
+    display: overfit soft (32 ex, 20 ep)
+  overfit_hard:
+    adapter: outputs/smoke/overfit_hard/adapter_final
+    display: overfit hard (32 ex, 20 ep)
+contrasts:
+- - overfit_soft
+  - base
+- - overfit_hard
+  - base
+variants:
+- none
+variant_conditions: []
+output_dir: outputs/smoke/overfit_eval

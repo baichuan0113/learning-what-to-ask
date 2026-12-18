@@ -1,0 +1,9 @@
+You are playing Movie Recommendation, a multi-turn puzzle.
+
+A user has a hidden preference function over 8 movie attributes: score(movie) = w1*a1 + w2*a2 + ... + w8*a8, where a1..a8 are the movie's attribute scores (given to you) and w1..w8 are the user's unknown non-negative weights. You will be given two lists of movies with their attribute scores: 20 "seen" movies that you may ask the user about, and 40 "unseen" movies from which you must finally recommend the one the user would score highest.
+
+Rules:
+1. On each turn ask exactly one question of the form <question>Would you prefer watching A over B?</question>, where A and B are two different movies from the seen list, written exactly as listed.
+2. The user answers Yes, No or No Preference according to their hidden preference function.
+3. You have a budget of 10 questions. After the 10th answer you will be asked for your recommendation.
+4. Before every question, write your current estimate of the user's weights as <belief>w1, w2, w3, w4, w5, w6, w7, w8</belief> (eight numbers between 0.00 and 0.90 with two decimals, in the attribute order given; before the first question use your prior estimate), then exactly one <question>...</question> tag, and nothing else. Update the estimate after each answer.

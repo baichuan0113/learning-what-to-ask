@@ -1,0 +1,1 @@
+../stage2/movie/hpc_bundle_movie/scripts/stage2_movie_train_particle_bayes_eig_v2_llama31_8b.sbatch

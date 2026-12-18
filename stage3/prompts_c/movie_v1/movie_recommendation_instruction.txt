@@ -1,0 +1,14 @@
+You are solving a sequential information-seeking task.
+At each assistant turn, you may write one optional <state>...</state> block
+containing task-specific intermediate state, followed by exactly one
+<action>...</action> block. Only the action is executed by the environment.
+
+You are playing Movie Recommendation, a multi-turn puzzle.
+
+A user has a hidden preference function over 8 movie attributes: score(movie) = w1*a1 + w2*a2 + ... + w8*a8, where a1..a8 are the movie's attribute scores (given to you) and w1..w8 are the user's unknown non-negative weights. You will be given two lists of movies with their attribute scores: 20 "seen" movies that you may ask the user about, and 40 "unseen" movies from which you must finally recommend the one the user would score highest.
+
+Rules:
+1. On each turn ask exactly one question of the form <action>Would you prefer watching A over B?</action>, where A and B are two different movies from the seen list, written exactly as listed.
+2. The user answers Yes, No or No Preference according to their hidden preference function.
+3. You have a budget of 10 questions. After the 10th answer you will be asked for your recommendation.
+4. On question turns respond with exactly one <action>...</action> tag (after an optional <state>...</state> block) and nothing else.

@@ -1,0 +1,107 @@
+# v2 gate, stage 1 (v2 plan D10; user 2026-09-14: ELBO+EIG first): 200 synthetic_test rows (held out from training and
+# from any model selection; never official rows), three conditions under ONE evaluator with per-condition protocols:
+#   base_v2               Llama-3.1-8B-Instruct, no adapter, v2 prompt
+#   elbo_eig_student_v2   Job M-D2-1 adapter (belief-scratchpad distillation of the ELBO+EIG teacher), v2 prompt
+#   elbo_eig_student      Job M-D1 adapter (v1 action-only), v1 prompt -- the paired reference of the gate rule
+# Nothing here may change after results are observed.
+experiment_name: movie_v2_gate1_synthetic200_seed0
+package: evaluation/official_v2
+rows:
+  source: synthetic_test
+  bank_dir: data/movie_recommendation/episode_bank_main
+  limit: 200
+expected_rows: 200
+official_manifest: data/movie_recommendation/official_test_manifest.json
+expected_manifest_file_sha256: 41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b
+prompt_dirs:
+  v1: prompts
+  v2: prompts_v2
+expected_prompt_template_sha256:
+  v1: 6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68
+  v2: d2e2469071e477e5300e9f405b38b79930d415a3a1487f9537b8b1c5d4736cc8
+frozen_sha256_lists:
+  - data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt
+  - data/movie_recommendation/frozen/movie_v2_sft_sha256.txt
+
+base_model: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+base_display: Base Llama-3.1-8B-Instruct
+base_displays:
+  base_v2: "Base Llama-3.1-8B-Instruct (v2 prompt)"
+
+conditions:
+  - base_v2
+  - elbo_eig_student_v2
+  - elbo_eig_student
+condition_protocols:
+  base_v2: v2
+  elbo_eig_student_v2: v2
+  elbo_eig_student: v1
+
+students:
+  elbo_eig_student_v2:
+    teacher: elbo_eig
+    display: "8B ← ELBO+EIG (v2 belief scratchpad)"
+    teacher_source: "ELBO+EIG Bayesian teacher, belief + scores distilled (movie_sft_v2)"
+    adapter: outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/tokenizer
+  elbo_eig_student:
+    teacher: elbo_eig
+    display: "8B ← ELBO+EIG (v1 action-only)"
+    teacher_source: "ELBO+EIG Bayesian teacher, action-only (movie_sft_v1)"
+    adapter: outputs/stage2_movie/elbo_eig_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/elbo_eig_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/elbo_eig_llama31_8b_lora_seed0/tokenizer
+
+key_contrasts:
+  - [elbo_eig_student_v2, base_v2, "v2 distillation vs base (both under the v2 prompt)"]
+  - [elbo_eig_student_v2, elbo_eig_student, "v2 belief scratchpad vs v1 action-only, same teacher, same rows"]
+  - [elbo_eig_student, base_v2, "v1 student vs base under the v2 prompt (reference)"]
+
+gate:
+  reference_pairs:
+    - [elbo_eig_student_v2, elbo_eig_student]
+  min_success_gain: 0.10
+  min_scores_consistency: 0.8
+
+# protocol (D1, D3, D5, D9, D10) -- identical to the frozen v1 evaluator except the per-protocol budgets
+question_budget: 10
+user_model: deterministic
+no_preference_eps: 0.0
+
+decoding:
+  do_sample: false
+  num_beams: 1
+  budgets:
+    v1: {question_max_new_tokens: 48, final_max_new_tokens: 32}
+    v2: {question_max_new_tokens: 96, final_max_new_tokens: 640}
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: "<|finetune_right_pad_id|>"
+  batch_size: 1
+  seed: 0
+
+smoke:
+  rows_per_condition: 4
+
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+
+diagnostics:
+  n_particles: 200000
+  seed: 0
+  tau: 0.1
+  belief_tracking: true
+
+runtime:
+  assumed_seconds_per_episode: {v1: 26.0, v2: 60.0}
+  gpus_per_condition: 2                 # rows split by parity between two shard processes (--shard k/2), then --mode finalize
+  wall_limit_hours: 6.0
+  projection_safety_factor: 0.9
+
+output_dir: outputs/stage2_movie/v2_gate1_synthetic200_seed0

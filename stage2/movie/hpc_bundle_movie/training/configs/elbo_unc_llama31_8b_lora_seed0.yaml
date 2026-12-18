@@ -1,0 +1,69 @@
+# Job M-D3 -- ELBO+Uncertainty student, identical to the frozen M-D1 configuration (Stage 2 Movie Recommendation).
+# Differs from elbo_eig_llama31_8b_lora_seed0.yaml ONLY in experiment_name / teacher / train_file / val_file / output_dir.
+experiment_name: movie_elbo_unc_llama31_8b_lora_seed0
+teacher: elbo_unc
+
+train_file: data/movie_recommendation/sft/movie_sft_v1/elbo_unc/train.jsonl
+val_file: data/movie_recommendation/sft/movie_sft_v1/elbo_unc/val.jsonl
+frozen_manifest: data/movie_recommendation/frozen/movie_pre_job_d_v1_manifest.json
+frozen_sha256: data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt
+expected_train_rows: 3600
+expected_val_rows: 400
+
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+output_dir: outputs/stage2_movie/elbo_unc_llama31_8b_lora_seed0
+
+training_seed: 0
+data_seed: 0
+inventory_rebalancing: false    # circuit key kept for recipe identity (no analogue in this task)
+packing: false
+
+# sequence / chat formatting
+max_seq_length: 4096            # D8: dialogues are ~3.3-3.5k Llama-3.1 tokens (60 movies x 8 scores + 10 turns); 0 truncation asserted
+chat_template: model_default    # Llama-3.1 template; fixed date_string "26 Jul 2024" inside the template
+pad_token: "<|finetune_right_pad_id|>"
+supervise_eot: true             # assistant content + <|eot_id|> supervised; everything else -100
+assistant_only_loss: deterministic_per_message_mask   # training/assistant_masking.py (no {% generation %} tags in template)
+
+method: lora
+dtype: bfloat16
+attn_implementation: auto       # flash_attention_2 if importable+verified, else sdpa (recorded at runtime)
+gradient_checkpointing: true
+expected_num_gpus: 2
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+optimizer: adamw_torch_fused     # torch.optim.AdamW(fused=True), betas (0.9, 0.999), eps 1e-8
+
+training:
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 2     # OOM fallback (plan sec 17): 1 with gradient_accumulation_steps 8, applied to ALL five configs
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4     # 2 GPUs x 2 x 4 = 16 dialogues / update
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  dataloader_num_workers: 4
+  bf16: true
+  tf32: true
+  fp16: false
+
+post_training:
+  smoke_val_rows: 8               # fixed first rows of val.jsonl (synthetic val only; the benchmark test set is never used)
+  max_new_tokens_question: 48     # D9: <question> turns
+  max_new_tokens_recommend: 32    # D9: the final <recommend> turn

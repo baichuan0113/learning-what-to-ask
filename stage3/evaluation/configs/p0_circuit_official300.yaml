@@ -1,0 +1,63 @@
+# Stage 3 pilot P0 (plan rev 2, section 4, decision D1): the Stage-2 ELBO+EIG students of the OTHER two tasks zero-shot on the
+# 300 official Circuit Decoding rows, plus the base, all under the s3 protocol (foreign scratchpad tags stripped, then the frozen
+# strict parser; budgets 256 / 128; prompt = the frozen Stage-2 system prompt; decisions D3-D5).  Relative paths resolve
+# against stage2/circuit/hpc_bundle/; adapters of the other bundles are absolute.  Nothing here may change after results.
+experiment_name: stage3_p0_circuit_official300_seed0
+official_manifest: data/circuit_decoding/official_test_manifest.json
+expected_official_rows: 300
+expected_manifest_file_sha256: a4852bcb6c8fc1461e86a358cea5f433d304d15a0558fd63f50ba20713f9fef8
+prompt_dir: prompts
+expected_prompt_template_sha256: a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7
+frozen_sha256_list: data/circuit_decoding/frozen/circuit_pre_job_d_v1_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+base_display: Base Llama-3.1-8B-Instruct (s3 protocol)
+local_files_only: true
+conditions:
+  - base
+  - movie_elbo_eig_v2_student
+  - word_elbo_eig_v2_student
+condition_protocols:
+  base: s3
+  movie_elbo_eig_v2_student: s3
+  word_elbo_eig_v2_student: s3
+students:
+  movie_elbo_eig_v2_student:
+    display: "8B <- Movie ELBO+EIG v2 (zero-shot on Circuit)"
+    teacher_source: "Stage-2 movie student: ELBO+EIG teacher, belief + scores scratchpad (movie_sft_v2); never trained on circuit"
+    adapter: /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/tokenizer
+  word_elbo_eig_v2_student:
+    display: "8B <- Word ELBO+EIG v2 (zero-shot on Circuit)"
+    teacher_source: "Stage-2 word student: ELBO+EIG teacher, letter-level scratchpad (word_sft_v2); never trained on circuit"
+    adapter: /path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/tokenizer
+query_budget: 18
+decoding:
+  do_sample: false
+  num_beams: 1
+  query_max_new_tokens: 32       # frozen v1 budgets (no v1 condition in this config; kept for the frozen code path)
+  final_max_new_tokens: 64
+  budgets:
+    s3:
+      query_max_new_tokens: 256  # s3: a foreign state (movie belief ~45 tokens, word check up to ~450) may precede the query
+      final_max_new_tokens: 128
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: "<|finetune_right_pad_id|>"
+  batch_size: 1
+  seed: 0
+smoke:
+  rows_per_condition: 4
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+runtime:
+  assumed_seconds_per_episode: 40.0
+  wall_limit_hours: 10.0
+  projection_safety_factor: 0.9
+output_dir: /path/to/REPO_ROOT/stage3/outputs/p0_circuit_official300_seed0

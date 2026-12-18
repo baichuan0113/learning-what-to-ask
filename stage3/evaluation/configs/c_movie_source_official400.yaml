@@ -1,0 +1,99 @@
+# Stage 3 TRACK C (plan rev 2, section 12 + Appendix A): SOURCE-TASK manipulation checks on movie, official rows 0-399, canonical
+# envelope protocol c with the Track C movie v2 prompt (stage3/prompts_c/movie_v2: wrapper + state-block belief rule): s3a_c_student and
+# s3b_c_student (movie is one of their sources) + the base, compared on the same rows with the Stage-2 in-domain v2 student
+# (cross-run pairing, labelled cross-protocol).  Relative paths resolve against stage2/movie/hpc_bundle_movie/.
+experiment_name: stage3_c_movie_source_official400_seed0
+track: C
+package: evaluation/official_v2
+rows:
+  source: official
+  limit: 400
+expected_rows: 400
+official_manifest: data/movie_recommendation/official_test_manifest.json
+expected_manifest_file_sha256: 41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b
+prompt_dirs:
+  v1: prompts
+  v2: prompts_v2
+  c: /path/to/REPO_ROOT/stage3/prompts_c/movie_v2
+expected_prompt_template_sha256:
+  v1: 6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68
+  v2: d2e2469071e477e5300e9f405b38b79930d415a3a1487f9537b8b1c5d4736cc8
+  c: 9d367a1b3e86c0b9795fe63759c4cf7698ef44b607faad4f667e204232dd4253
+frozen_sha256_lists:
+- data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt
+- data/movie_recommendation/frozen/movie_v2_sft_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+base_display: Base Llama-3.1-8B-Instruct
+base_displays:
+  base_c: Base Llama-3.1-8B-Instruct (c protocol, canonical v2 prompt)
+conditions:
+- base_c
+- s3a_c_student
+- s3b_c_student
+condition_protocols:
+  base_c: c
+  s3a_c_student: c
+  s3b_c_student: c
+students:
+  s3a_c_student:
+    teacher: elbo_eig
+    display: "8B <- Movie + Word ELBO+EIG, canonical envelope (S3A-c; movie is a SOURCE: manipulation check)"
+    teacher_source: "Stage-3 Track C run S3A: 1,800 movie + word ELBO+EIG dialogues recompiled into the canonical <state>/<action> envelope, balanced paired objective; movie is one of its two sources"
+    adapter: /path/to/REPO_ROOT/stage3/outputs/train_S3A_c_movie_word_to_circuit_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage3/outputs/train_S3A_c_movie_word_to_circuit_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage3/outputs/train_S3A_c_movie_word_to_circuit_seed0/tokenizer
+  s3b_c_student:
+    teacher: elbo_eig
+    display: "8B <- Movie + Circuit ELBO+EIG, canonical envelope (S3B-c; movie is a SOURCE: manipulation check)"
+    teacher_source: "Stage-3 Track C run S3B: 1,800 movie + circuit ELBO+EIG dialogues recompiled into the canonical <state>/<action> envelope, balanced paired objective; movie is one of its two sources"
+    adapter: /path/to/REPO_ROOT/stage3/outputs/train_S3B_c_movie_circuit_to_word_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage3/outputs/train_S3B_c_movie_circuit_to_word_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage3/outputs/train_S3B_c_movie_circuit_to_word_seed0/tokenizer
+key_contrasts:
+- [s3a_c_student, base_c, "Track C source check: S3A-c (movie is a source) vs base (c protocol, canonical v2 prompt, same 400 rows)"]
+- [s3b_c_student, base_c, "Track C source check: S3B-c (movie is a source) vs base (c protocol, canonical v2 prompt, same 400 rows)"]
+question_budget: 10
+user_model: deterministic
+no_preference_eps: 0.0
+decoding:
+  do_sample: false
+  num_beams: 1
+  budgets:
+    v1:
+      question_max_new_tokens: 48
+      final_max_new_tokens: 32
+    v2:
+      question_max_new_tokens: 96
+      final_max_new_tokens: 640
+    c:
+      question_max_new_tokens: 256
+      final_max_new_tokens: 640
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: <|finetune_right_pad_id|>
+  batch_size: 1
+  seed: 0
+smoke:
+  rows_per_condition: 4
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+diagnostics:
+  n_particles: 200000
+  seed: 0
+  tau: 0.1
+  belief_tracking: true
+runtime:
+  assumed_seconds_per_episode:
+    v1: 30.0
+    v2: 125.0
+    c: 125.0
+  gpus_per_condition: 4
+  wall_limit_hours: 12.0
+  projection_safety_factor: 0.9
+output_dir: /path/to/REPO_ROOT/stage3/outputs/c_movie_source_official400_seed0
+require_base_first: true

@@ -1,0 +1,69 @@
+# Job S70 -- 8B student distilled from the Llama-3.1-70B-Instruct teacher (70B plan sections 22-26).
+# IDENTICAL to the frozen D1 recipe (training/configs/elbo_eig_llama31_8b_lora_seed0.yaml); differs ONLY in
+# experiment_name / teacher / train_file / val_file / frozen_manifest / frozen_sha256 / output_dir.
+experiment_name: circuit_llama31_70b_instruct_teacher_llama31_8b_lora_seed0
+teacher: llama31_70b_instruct
+
+train_file: data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/train.jsonl
+val_file: data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/val.jsonl
+frozen_manifest: data/circuit_decoding/frozen/circuit_70b_teacher_sft_v1_manifest.json
+frozen_sha256: data/circuit_decoding/frozen/circuit_70b_teacher_sft_v1_sha256.txt
+expected_train_rows: 3397
+expected_val_rows: 435
+
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+output_dir: outputs/stage2_circuit/llama31_70b_instruct_teacher_llama31_8b_lora_seed0
+
+training_seed: 0
+data_seed: 0
+inventory_rebalancing: false
+packing: false
+
+# sequence / chat formatting
+max_seq_length: 2048            # measured: every dialogue is 949 Llama-3.1 tokens (0 truncated)
+chat_template: model_default    # Llama-3.1 template; fixed date_string "26 Jul 2024" inside the template
+pad_token: "<|finetune_right_pad_id|>"
+supervise_eot: true             # assistant content + <|eot_id|> supervised; everything else -100
+assistant_only_loss: deterministic_per_message_mask   # training/assistant_masking.py (no {% generation %} tags in template)
+
+method: lora
+dtype: bfloat16
+attn_implementation: auto       # flash_attention_2 if importable+verified, else sdpa (recorded at runtime)
+gradient_checkpointing: true
+expected_num_gpus: 2
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+optimizer: adamw_torch_fused     # torch.optim.AdamW(fused=True), betas (0.9, 0.999), eps 1e-8
+
+training:
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4     # 2 GPUs x 2 x 4 = 16 dialogues / update
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  dataloader_num_workers: 4
+  bf16: true
+  tf32: true
+  fp16: false
+
+post_training:
+  smoke_val_rows: 8               # fixed first rows of val.jsonl (synthetic val only; the benchmark test set is never used)
+  max_new_tokens: 48

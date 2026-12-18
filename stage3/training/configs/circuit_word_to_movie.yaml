@@ -1,0 +1,85 @@
+# Stage 3 run S3C (plan rev 2, sections 6-8): ELBO+EIG students of circuit + word (1,800 frozen dialogues each), held-out task movie.
+# Recipe = the Stage-2 LoRA recipe (D9); objective = 0.5 L_circuit + 0.5 L_word on paired microbatches (D8); start = untouched base (D10).
+# Relative paths resolve against stage3/.  Nothing of the held-out task is read.  Nothing here may change after results.
+experiment_name: stage3_circuit_word_to_movie_llama31_8b_lora_seed0
+run: S3C
+held_out_task: movie
+sources:
+  a:
+    task: circuit
+    train_file: data/subsets/circuit_1800_seed0.jsonl
+    subset_manifest: data/manifests/circuit_1800_seed0.json
+    val_file: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_v1/elbo_eig/val.jsonl
+    source_frozen_rel: data/circuit_decoding/sft/circuit_sft_v1/elbo_eig/train.jsonl
+    prompt_template_sha256: a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7
+    expected_train_rows: 1800
+    expected_val_rows: 435
+  b:
+    task: word
+    train_file: data/subsets/word_1800_seed0.jsonl
+    subset_manifest: data/manifests/word_1800_seed0.json
+    val_file: /path/to/REPO_ROOT/stage2/word/hpc_bundle_word/data/word_guess_stage2/sft/word_sft_v2/elbo_eig/val.jsonl
+    source_frozen_rel: data/word_guess_stage2/sft/word_sft_v2/elbo_eig/train.jsonl
+    prompt_template_sha256: ce8f759a6e7b8309d2458489edc65970b64ab680bb896757b3e5924db75e0ed6
+    expected_train_rows: 1800
+    expected_val_rows: 400
+
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct   # overridable with MTP_BASE_MODEL
+local_files_only: true
+output_dir: outputs/train_S3C_circuit_word_to_movie_seed0
+
+training_seed: 0
+data_seed: 0
+packing: false
+
+max_seq_length: 6144            # movie v2 dialogues reach 4,709 tokens; 0 truncation asserted (D9)
+chat_template: model_default    # Llama-3.1 template; fixed date_string inside the template
+pad_token: "<|finetune_right_pad_id|>"
+supervise_eot: true             # assistant content + <|eot_id|> supervised; everything else -100
+assistant_only_loss: deterministic_per_message_mask   # training/assistant_masking.py
+
+method: lora
+dtype: bfloat16
+attn_implementation: auto       # flash_attention_2 if importable, else sdpa (recorded at runtime)
+gradient_checkpointing: true
+expected_num_gpus: 2
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+optimizer: adamw_torch_fused     # torch.optim.AdamW(fused=True), betas (0.9, 0.999), eps 1e-8
+
+balanced_loss:
+  task_weights: {a: 0.5, b: 0.5}
+  normalisation: token_mean_per_task_per_microbatch   # BalancedTrainer.compute_loss: 0.5 tokmean(A part) + 0.5 tokmean(B part)
+  unit: pair                                          # one training item = one A dialogue + one B dialogue (PairedDataset)
+
+training:
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 1     # one PAIR (= 2 dialogues) per device per microbatch
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4     # 2 GPUs x 1 pair x 4 = 8 pairs = 16 dialogues / update (Stage-2 global batch); 225 updates / epoch
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss   # = 0.5 eval_a_loss + 0.5 eval_b_loss (BalancedTrainer.evaluate; both components logged)
+  greater_is_better: false
+  dataloader_num_workers: 0          # features are in memory; the per-epoch re-pairing must not be frozen inside forked workers
+  bf16: true
+  tf32: true
+  fp16: false
+
+post_training:
+  smoke_val_rows: 4                  # per source: forward loss + format smoke on the first / a middle / the final assistant turn
+  max_new_tokens: {circuit: 48, movie: 640, word: 1024}

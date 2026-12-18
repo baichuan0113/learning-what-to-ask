@@ -1,0 +1,228 @@
+{
+ "status": "READY FOR SBATCH",
+ "checks": [
+  {
+   "check": "teacher = meta-llama/Llama-3.1-70B-Instruct @ pinned revision, seed 0",
+   "ok": true,
+   "detail": "meta-llama/Llama-3.1-70B-Instruct @ 1605565b47bb9346c5515c34102e054115b4f98b",
+   "hard": true
+  },
+  {
+   "check": "greedy decoding, legal-string 'choice' constraints, exact trie engine, BF16, TP=4",
+   "ok": true,
+   "detail": "{\"temperature\": 0.0, \"question_constraint\": \"choice\", \"final_constraint\": \"choice\", \"question_max_tokens\": 48, \"final_max_tokens\": 32}",
+   "hard": true
+  },
+  {
+   "check": "protocol: deterministic user (D1), 10 questions, eps 0, splits train/val/synthetic_test, SFT from train/val only",
+   "ok": true,
+   "detail": "[\"train\", \"val\", \"synthetic_test\"]",
+   "hard": true
+  },
+  {
+   "check": "episode_bank_main present with the pinned manifest hash",
+   "ok": true,
+   "detail": "{\"bank\": \"data/movie_recommendation/episode_bank_main\", \"hash\": \"2fbd73ca081c5c61...\", \"splits\": {\"train\": 3600, \"val\": 400, \"synthetic_test\": 400}}",
+   "hard": true
+  },
+  {
+   "check": "prompt template hash == expected",
+   "ok": true,
+   "detail": "6a81e1a97d19e80c...",
+   "hard": true
+  },
+  {
+   "check": "frozen pre-Job-D v1 hash list verifies (sha256sum -c)",
+   "ok": true,
+   "detail": "72 files OK",
+   "hard": true
+  },
+  {
+   "check": "pre-Job-D readiness report: READY",
+   "ok": true,
+   "detail": "docs/stage2_movie_pre_job_d_report.md",
+   "hard": true
+  },
+  {
+   "check": "Bayesian reference Master Traces present for every split / teacher, paired with the bank",
+   "ok": true,
+   "detail": "{\"train/elbo_eig\": \"3600 rows, ids == bank\", \"train/elbo_random\": \"3600 rows\", \"train/elbo_unc\": \"3600 rows\", \"train/particle_bayes_eig\": \"3600 rows\", \"val/elbo_eig\": \"400 rows, ids == bank\", \"val/elbo_random\": \"400 rows\", \"val/elbo_unc\": \"400 rows\", \"val/particle_bayes_eig\": \"400 rows\", \"synthetic_test/elbo_eig\": \"400 rows, ids == bank\", \"synthetic_test/elbo_random\": \"400 rows\", \"synthetic_test/elbo_unc\": \"400 rows\", \"synthetic_test/particle_bayes_eig\": \"400 rows\"}",
+   "hard": true
+  },
+  {
+   "check": "Bayesian reference SFT (elbo_eig) present with the bank row counts",
+   "ok": true,
+   "detail": "{\"train\": \"3600 rows\", \"val\": \"400 rows\"}",
+   "hard": true
+  },
+  {
+   "check": "70B checkpoint cached at the pinned revision with every safetensors shard",
+   "ok": true,
+   "detail": "{\"snapshot\": \"/path/to/home/.cache/huggingface/hub/models--meta-llama--Llama-3.1-70B-Instruct/snapshots/1605565b47bb9346c5515c34102e054115b4f98b\", \"shards\": 30, \"missing\": [], \"GiB\": 131}",
+   "hard": true
+  },
+  {
+   "check": "checkpoint has config / generation_config / tokenizer files",
+   "ok": true,
+   "detail": "[\"config.json\", \"generation_config.json\", \"tokenizer.json\", \"tokenizer_config.json\"]",
+   "hard": true
+  },
+  {
+   "check": "checkpoint location (scratch purge)",
+   "ok": true,
+   "detail": "/lustre/smuexa01/client/path/to/home/hf_cache/hub/models--meta-llama--Llama-3.1-70B-Instruct/snapshots/1605565b47bb9346c5515c34102e054115b4f98b -- on_scratch=False; $SCRATCH is purged after 60 days (checkpoint downloaded 2026-09-10 -> re-download needed after ~2026-11-09)",
+   "hard": false
+  },
+  {
+   "check": "70B tokenizer == 8B student tokenizer (vocab + chat template fingerprint)",
+   "ok": true,
+   "detail": "{\"vocab\": \"d88413ace7cb\", \"chat_template\": \"e10ca381b1cc\", \"eos\": \"<|eot_id|>\"}",
+   "hard": true
+  },
+  {
+   "check": "chat template ends the generation prompt with the assistant header",
+   "ok": true,
+   "detail": "'\\n\\nx<|eot_id|><|start_header_id|>assistant<|end_header_id|>\\n\\n'",
+   "hard": true
+  },
+  {
+   "check": "legal strings tokenise identically in context (25200 strings, 60 rows)",
+   "ok": true,
+   "detail": "{\"mismatches\": 0}",
+   "hard": true
+  },
+  {
+   "check": "longest legal string + stop token fits max_tokens (question / final)",
+   "ok": true,
+   "detail": "{\"question_tokens_max\": 25, \"question_max_tokens\": 48, \"final_tokens_max\": 13, \"final_max_tokens\": 32}",
+   "hard": true
+  },
+  {
+   "check": "worst-case final prompt + final_max_tokens <= max_model_len",
+   "ok": true,
+   "detail": "{\"worst_final_prompt_tokens\": 3601, \"worst_full_dialogue_tokens\": 3615, \"max_model_len\": 5120}",
+   "hard": true
+  },
+  {
+   "check": "worst-case full dialogue <= 4096 (student max_seq_length, D8)",
+   "ok": true,
+   "detail": "{\"worst_full_dialogue_tokens\": 3615}",
+   "hard": true
+  },
+  {
+   "check": "mtp_circuit_train python exists",
+   "ok": true,
+   "detail": "/path/to/conda/envs/mtp_circuit_train/bin/python",
+   "hard": true
+  },
+  {
+   "check": "vLLM + torch(cuda) importable; legal_logits_processor binds to vLLM's LogitsProcessor",
+   "ok": true,
+   "detail": "torch 2.8.0+cu128 cuda 12.8 vllm 0.11.0 transformers 4.57.1 trie_binds_vllm True",
+   "hard": true
+  },
+  {
+   "check": "frozen 70B SFT version 'movie_70b_teacher_sft_v1' does not exist yet (else bump the version)",
+   "ok": true,
+   "detail": "data/movie_recommendation/frozen/movie_70b_teacher_sft_v1_sha256.txt",
+   "hard": true
+  },
+  {
+   "check": "existing 70B parts (resume) were produced under the identical teacher condition",
+   "ok": true,
+   "detail": "{\"train\": {\"parts\": 0, \"complete_same_condition\": 0, \"merged\": false}, \"val\": {\"parts\": 0, \"complete_same_condition\": 0, \"merged\": false}, \"synthetic_test\": {\"parts\": 0, \"complete_same_condition\": 0, \"merged\": false}}",
+   "hard": true
+  },
+  {
+   "check": "no unfrozen 70B SFT files present (compile_70b_sft refuses to overwrite without --force)",
+   "ok": true,
+   "detail": "{\"train\": false, \"val\": false}",
+   "hard": false
+  },
+  {
+   "check": "T70 sbatch directives (partition=batch, gres=gpu:4, cpus-per-task=32, mem=256G, time=04:00:00, account, logs under the bundle)",
+   "ok": true,
+   "detail": "{\"job-name\": \"s2_movie_t70_teacher_data\", \"partition\": \"batch\", \"account\": \"YOUR_SLURM_ACCOUNT\", \"nodes\": \"1\", \"ntasks\": \"1\", \"gres\": \"gpu:4\", \"cpus-per-task\": \"32\", \"mem\": \"256G\", \"time\": \"04:00:00\", \"output\": \"/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/logs/slurm_%x_%j.out\", \"error\": \"/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/logs/slurm_%x_%j.err\"}",
+   "hard": true
+  },
+  {
+   "check": "T70 symlink in ~/paper_distilliation/scripts resolves to the bundle script",
+   "ok": true,
+   "detail": "/path/to/REPO_ROOT/scripts/stage2_movie_70b_teacher_data.sbatch",
+   "hard": true
+  },
+  {
+   "check": "T70 sbatch --test-only accepted",
+   "ok": true,
+   "detail": "sbatch: Job 523863 to start at 2026-09-13T01:54:36 using 32 processors on nodes bcm-dgxa100-0002 in partition batch",
+   "hard": false
+  },
+  {
+   "check": "S70 sbatch directives (partition=batch, gres=gpu:1, time=01:00:00, account, logs under the bundle)",
+   "ok": true,
+   "detail": "{\"job-name\": \"s2_movie_s70_sft_compile\", \"partition\": \"batch\", \"account\": \"YOUR_SLURM_ACCOUNT\", \"nodes\": \"1\", \"ntasks\": \"1\", \"gres\": \"gpu:1\", \"cpus-per-task\": \"8\", \"mem\": \"64G\", \"time\": \"01:00:00\", \"output\": \"/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/logs/slurm_%x_%j.out\", \"error\": \"/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/logs/slurm_%x_%j.err\"}",
+   "hard": true
+  },
+  {
+   "check": "S70 symlink in ~/paper_distilliation/scripts resolves to the bundle script",
+   "ok": true,
+   "detail": "/path/to/REPO_ROOT/scripts/stage2_movie_70b_sft_compile.sbatch",
+   "hard": true
+  },
+  {
+   "check": "S70 sbatch --test-only accepted",
+   "ok": true,
+   "detail": "sbatch: Job 523864 to start at 2026-09-13T00:24:24 using 8 processors on nodes bcm-dgxa100-0002 in partition batch",
+   "hard": false
+  },
+  {
+   "check": "D5 student training script + config present (used by the S70 student preflight)",
+   "ok": true,
+   "detail": "{\"sbatch\": \"scripts/stage2_movie_train_llama31_70b_instruct_llama31_8b.sbatch\", \"config\": \"training/configs/llama31_70b_instruct_llama31_8b_lora_seed0.yaml\"}",
+   "hard": true
+  },
+  {
+   "check": "70B unit tests pass (rollout / SFT pipeline / legal logits processor)",
+   "ok": true,
+   "detail": "19 passed in 27.58s (31 s)",
+   "hard": true
+  },
+  {
+   "check": "runtime estimate vs the 4 h T70 limit (informational; the smoke benchmark measures it)",
+   "ok": true,
+   "detail": "{\"episodes\": 4400, \"generations\": 48400, \"hours_no_prefix_cache_upper_bound\": 10.94, \"hours_with_prefix_cache\": 1.7, \"resumable\": \"yes (atomic waves; re-submit on timeout)\"}",
+   "hard": false
+  },
+  {
+   "check": "batch partition state (nodes by state)",
+   "ok": true,
+   "detail": "18 mix",
+   "hard": false
+  }
+ ],
+ "info": {
+  "generated_utc": "2026-09-13T05:23:54+00:00",
+  "host": "slogin-02",
+  "python": "/path/to/conda/envs/mtp_circuit_train/bin/python",
+  "config": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/teacher_70b/configs/llama31_70b_instruct_teacher.yaml",
+  "config_sha256": "d7f3decf5c7bd7307d40faab67af7ef7dd520a9a2fe89c2508864154f26811b5",
+  "checkpoint": {
+   "snapshot": "/path/to/home/.cache/huggingface/hub/models--meta-llama--Llama-3.1-70B-Instruct/snapshots/1605565b47bb9346c5515c34102e054115b4f98b",
+   "shards": {
+    "n_shards": 30,
+    "missing": [],
+    "bytes": 141107497872,
+    "realpath": "/lustre/smuexa01/client/path/to/home/hf_cache/hub/models--meta-llama--Llama-3.1-70B-Instruct/snapshots/1605565b47bb9346c5515c34102e054115b4f98b",
+    "on_scratch": false
+   }
+  },
+  "tokens": {
+   "question_tokens_max": 25,
+   "final_tokens_max": 13,
+   "worst_final_prompt_tokens": 3601,
+   "worst_full_dialogue_tokens": 3615
+  },
+  "gpu_env": "torch 2.8.0+cu128 cuda 12.8 vllm 0.11.0 transformers 4.57.1 trie_binds_vllm True"
+ },
+ "elapsed_s": 60.460710287094116
+}

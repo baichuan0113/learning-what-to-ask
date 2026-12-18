@@ -1,0 +1,389 @@
+{
+ "stage": 3,
+ "plan": "stepbystep/stage3_cross_task_generalization_plan.md (revision 2, 2026-09-15; D1-D11 confirmed by the user 2026-09-16 ~00:10 CDT)",
+ "track": "C since 2026-09-16 ~22:40 CDT (user decision after gate G0 FAILED): canonical outer interface (plan rev 2 Appendix A / rev 1 sections 5-7); Track N (s3) results kept as the evidence for the switch; spec docs/track_c_spec.md",
+ "implementation": {
+  "2026-09-16T05:30Z": "s3 protocol module written (stage3/evaluation/s3_protocol/s3_protocol.py, 6 unit tests) and copied byte-identically into the circuit, movie and word evaluator dirs; additive patches applied to circuit + movie evaluate_official_*.py / model_loader.py (backups *.bak_pre_s3_20260916; frozen interactive_environment.py untouched; the circuit 70B frozen list still verifies); word patch staged (apply_s3_patches.py word) but NOT applied while Slurm 530901 runs the word evaluator; existing evaluator test suites pass (circuit 32, movie 11); s3 regression on the stored Stage-2 outputs: circuit 2,100 records / 37,800 turns, movie 11,000 / 110,000, word 2,423 / 30,146 -> 0 mismatches (docs/s3_regression.md); end-to-end mock tests of the s3 paths pass (circuit, movie; word pending the patch)",
+  "2026-09-16T06:00Z": "P0 configs (p0_circuit_official300, p0_movie_official400 [official rows 0-399; the movie load_config guard relaxed additively to allow a declared official subset], p0_word_official400), make_eval_tasks.py (+ runtime projection), preflight_s3.py, run_tasks.py, stage3_eval_driver.sh, stage3_p0_{circuit,word,movie}.sbatch; preflights READY FOR SBATCH for circuit (gpu:3, 10 h) and movie (gpu:8, 12 h); word waits for the evaluator patch",
+  "2026-09-16T06:20Z": "frozen subsets built (make_subsets.py, seed 0): circuit 1,800 rows = 128/840/832 per inventory with 1,794 distinct truth tables (3/3/0 has 122 distinct -> 6 second episodes), movie 180 tables x 10 users, word 90 vocabularies x 20 secrets; manifests + docs/stage3_subsets_report.md",
+  "2026-09-16T06:35Z": "training package: assistant_masking.py, dataset.py (PairedDataset re-paired per epoch), balanced_trainer.py (0.5/0.5 per microbatch, model_accepts_loss_kwargs=False so the HF Trainer divides by the accumulation steps; balanced eval_loss), train_stage3.py, validate_training_setup.py, post_train_checks.py, write_training_report.py, configs S3A/S3B/S3C, 5 unit tests pass (balanced loss exact, gradient = mean of single-task gradients, pairing, collator, trainer smoke, real-tokenizer mask); stage3_train_driver.sh + stage3_train_S3{A,B,C}.sbatch (gpu:2)",
+  "2026-09-16T07:15Z": "oracle_metrics.py (Level-1 per-episode metrics + retention + cross-run table) validated on the Stage-2 runs; the movie identified_at_10 at the 0.9 threshold is 0.000 for every condition -> ref_p_best_at_10 is the movie oracle read-out (plan section 10 amended). Word official-400 results of Slurm 530901 (official phase done 01:43 CDT) recorded in summary.md and copied into the plan's section 2.3 and the P0 word config's reference_lines.",
+  "2026-09-16T16:50Z": "First preliminary held-out result (S3A on circuit rows 0-99) = negative transfer on both levels (see jobs 531433/531435); interpretation grid section 17: C1 no, C2 no; format diagnostics exclude a serialisation cause for the queries.",
+  "2026-09-16T19:00Z": "Slurm 530901 (word job 2) COMPLETED 12:35 CDT -> word evaluator s3 patch APPLIED (apply_s3_patches.py word: 8 edits, idempotent re-run 0 pending; backups stage2/word/hpc_bundle_word/evaluation/official/{model_loader.py,evaluate_official_word.py}.bak_pre_s3_20260916; s3_protocol.py copy byte-identical to the reference); word evaluator suite 10 passed; test_s3_end_to_end.py 3 passed (word case no longer skipped); preflight_s3 --task word READY FOR SBATCH (docs/stage3_p0_word_official400_seed0_preflight.md: regression 2,423 records / 30,146 turns / 0 mismatches, frozen lists verify, adapters + tokenizers verified, gpu:8 12 h). P0 word job NOT submitted (the user submits stage3/scripts/stage3_p0_word.sbatch).",
+  "2026-09-17T01:50Z": "P0 circuit (531434) COMPLETED 18:40 CDT. New evaluation/p0_report.py (plan section 4 deliverable): gate G0 per pair from the P0 episode files (native parse rate after s3 stripping + truncated/foreign/other-tag breakdown + reachable bound for incomplete pairs), foreign-state behaviour, Table C single-source transfer matrix with the Stage-2 in-domain runs as the diagonal (circuit eval_official300_4cond_seed0:elbo_eig_student; movie eval_official1000_v2_seed0:elbo_eig_student_v2 rows 0-399; word eval_official400_5cond_seed0:elbo_eig_student_v2) and paired statistics vs the base of each run -> docs/p0_report.md + .json. GATE G0 = FAIL (pre-registered 0.90 rule): word->circuit 0.772 (300/300 rows; 22.8 % of turns end in an invented <answer>/<submit> tag after the letter scratchpad, 0 truncated), word->movie 0.300 (303/400 rows, <= 0.470 reachable; 45.8 % truncated at the 256-token budget, 24.2 % more without a <question>); movie->circuit 1.000, circuit->movie 0.946, circuit->word 1.000, movie->word 1.000 PASS. docs/s3a_prelim_circuit100.{md,json} refreshed with the P0 word student's complete rows 0-99 (was 77/100). Recorded in summary.md (Stage 3 section). Decision on Track C vs an amendment left to the user; nothing submitted.",
+  "2026-09-17T03:15Z": "P0 movie (531427) and word (531518) COMPLETED 21:58 / 22:04 CDT; docs/p0_report.{md,json} regenerated on all rows (G0 FAIL final; Table C final: no single Stage-2 source transfers its information-seeking policy to any other task under Track N -> the negative S3A prelim is explained by its sources). Recorded in summary.md (Stage 3 entry finalized). Nothing queued; user decision on Track C vs an amendment pending.",
+  "2026-09-17T05:10Z": "TRACK C implemented (login node, 22:45 -> 00:10 CDT): evaluation/c_protocol/c_protocol.py (canonical envelope: SFT mapping + evaluation adapters + wrapper; 11 unit tests) copied byte-identically into the three evaluator dirs; canonical/make_prompts_c.py -> prompts_c/{circuit,movie_v1,movie_v2,word} + prompts_c_manifest.json + template_hashes.json; canonical/canonicalize.py -> data/canonical/<task>_1800_seed0_c.jsonl + <task>_val_c.jsonl + data/manifests/<task>_1800_seed0_c.json (round trip 100 %: circuit 34,200+8,265, movie 19,800+4,400, word 4,167+923 assistant turns; docs/canonical_qc.md); evaluation/apply_c_patches.py applied (circuit 9 / movie 8 / word 7 edits, backups *.bak_pre_c_20260916; evaluator suites 32/11/10 + s3 e2e 3 PASS after; evaluation/tests/test_c_end_to_end.py 4 PASS); training: dataset.py SCHEMAS_C, train_stage3.py verify_canonical_source, post_train_checks.py canonical_judge, validate_training_setup.py; configs training/configs/*_c.yaml (3, all READY: docs/stage3_c_*_train_preflight.md); evaluation/configs/c_{circuit_official300,word_official400,movie_heldout_official1000,movie_source_official400}.yaml; evaluation/preflight_c.py (READY x4 with --allow-missing-adapters); scripts/stage3_eval_driver.sh picks the preflight by track and smokes only conditions without a report; evaluation/make_eval_tasks.py smoke skip; 8 sbatch wrappers scripts/stage3_train_S3{A,B,C}_c.sbatch, stage3_c_prelim_circuit100.sbatch, stage3_c_{circuit,word,movie_heldout,movie_source}.sbatch.",
+  "2026-09-17T11:20Z": "Track C training x3 COMPLETE; prelim 531719 COMPLETE (negative transfer on circuit, no format confound); movie held-out 531722 COMPLETE (no transfer). evaluation/prelim_table.py: run-specific labels (--label '<dir>:<cond>=<display>'); docs/c_prelim_circuit100.md regenerated with distinct base labels; docs/c_movie_heldout_level1.md; docs/c_word_peek.md (job 531721 running). Base-under-canonical-prompt budget artefact recorded (final truncation circuit 30 %, movie 16 %); no budget change made. Recorded in summary.md.",
+  "2026-09-17T19:00Z": "TRACK C COMPLETE: final tables written (prelim_table.py on all rows); summary.md 'TRACK C FINAL' section; verdict: no zero-shot policy transfer under the canonical interface either; sources learned. Stage 3b started (see eig_criterion_transfer/docs/implementation_report.md)."
+ },
+ "jobs": [
+  {
+   "job": "P0 pilot, circuit (base + Movie ELBO+EIG v2 + Word ELBO+EIG v2 students, s3 protocol, 300 official rows)",
+   "slurm_job_id": 531426,
+   "script": "scripts/stage3_p0_circuit.sbatch",
+   "config": "evaluation/configs/p0_circuit_official300.yaml",
+   "partition": "batch",
+   "gres": "gpu:3",
+   "time_limit": "10:00:00",
+   "submitted_utc": "2026-09-16T13:41:45Z",
+   "submitted_by": "agent at the user's request ('can we just submit the first 2 p0 sbatch job?')",
+   "outcome": "FAILED exit 6 after 8 min 49 s by design: the in-job runtime projection (word student 123.3 s/episode x 300 rows = 10.3 h on one GPU) exceeded the 10 h limit; smoke PASS for all three conditions (base 19.9 s, movie student 26.1 s, word student 123.3 s per episode; the word student's first episode: 18/18 valid queries, well-formed guess). Smoke kept; resubmitted as 531434 with 16 h after making the projection a warning for per-episode-resumable runs (make_eval_tasks --strict off) and taking the wall limit from Slurm.",
+   "output_dir": "outputs/p0_circuit_official300_seed0",
+   "log": "logs/stage3_p0_circuit_531426.out"
+  },
+  {
+   "job": "P0 pilot, movie (base_s3 + Circuit ELBO+EIG + Word ELBO+EIG v2 students, s3 protocol, official rows 0-399, v1 prompt)",
+   "slurm_job_id": 531427,
+   "script": "scripts/stage3_p0_movie.sbatch",
+   "config": "evaluation/configs/p0_movie_official400.yaml",
+   "partition": "batch",
+   "gres": "gpu:8",
+   "time_limit": "12:00:00",
+   "submitted_utc": "2026-09-16T13:41:50Z",
+   "submitted_by": "agent at the user's request",
+   "outcome": "COMPLETED exit 0 (6 h 09 min 55 s on bcm-dgxa100-0015, 15:48 -> 21:58 CDT): base_s3 400/400 (10.1 s/episode), circuit_elbo_eig_student 400/400 (27.0 s), word_elbo_eig_v2_student 400/400 (157.2 s). Success@10 0.028 / 0.040 / 0.050; norm rank 0.471 / 0.473 / 0.457; ref-EIG regret 0.556 / 0.253 / 0.446; ref p_best@10 0.072 / 0.209 / 0.112; valid question 0.000 / 0.946 / 0.289; repeat 0.000 / 0.063 / 0.004; identified@10 0 everywhere. Paired vs base: circuit student Success@10 +0.013 [-0.005, +0.030] (McNemar 0.27), regret -0.304; word student +0.022 [+0.003, +0.043] (McNemar 0.049), regret -0.110 -> no policy transfer (validity effects against a base with 0 valid questions), headline unchanged. G0: circuit->movie 0.946 PASS, word->movie 0.289 FAIL (45.5 % truncated at 256 tokens).",
+   "output_dir": "outputs/p0_movie_official400_seed0",
+   "log": "logs/stage3_p0_movie_531427.out",
+   "result": "outputs/p0_movie_official400_seed0/{results_table.md, evaluation_report.md}; docs/p0_report.md"
+  },
+  {
+   "job": "P0 pilot, circuit -- RESUBMISSION (16 h; smoke reused)",
+   "slurm_job_id": 531434,
+   "script": "scripts/stage3_p0_circuit.sbatch",
+   "gres": "gpu:3",
+   "time_limit": "16:00:00",
+   "submitted_utc": "2026-09-16T13:55:00Z",
+   "outcome": "COMPLETED exit 0 (9 h 45 min 33 s on bcm-dgxa100-0019, 08:55 -> 18:40 CDT): base 300/300 (19.0 s/episode), movie_elbo_eig_v2_student 300/300 (25.4 s), word_elbo_eig_v2_student 300/300 (117.0 s). Success@18 0.000 / 0.000 / 0.000; bit accuracy 0.511 / 0.456 / 0.292; EIG regret 0.355 / 0.431 / 0.580; identified@18 0.360 / 0.160 / 0.053; valid-new 0.902 / 0.778 / 0.546; repeats 0.002 / 0.222 / 0.226; final parse 0.887 / 0.843 / 0.587. Paired vs base: movie student regret +0.076 [+0.060, +0.093], identified@18 -0.200 [-0.263, -0.137] (McNemar 5.5e-9); word student regret +0.226 [+0.204, +0.247], identified@18 -0.307 [-0.367, -0.247] (2.4e-21) -> negative transfer at p < 0.01 for both single-source students. G0 values: movie->circuit native parse 1.000 PASS, word->circuit 0.772 FAIL.",
+   "output_dir": "outputs/p0_circuit_official300_seed0",
+   "log": "logs/stage3_p0_circuit_531434.out",
+   "result": "outputs/p0_circuit_official300_seed0/{results_table.md, evaluation_report.md}; docs/p0_report.md"
+  },
+  {
+   "job": "S3A TRAINING (movie 1,800 + word 1,800 -> held-out circuit) -- started before the formal G0 decision at the user's request for a preliminary result (the circuit P0 smoke already shows the foreign students emitting valid circuit actions)",
+   "slurm_job_id": 531433,
+   "script": "scripts/stage3_train_S3A.sbatch",
+   "config": "training/configs/movie_word_to_circuit.yaml",
+   "gres": "gpu:2",
+   "time_limit": "06:00:00",
+   "submitted_utc": "2026-09-16T13:53:30Z",
+   "outcome": "COMPLETED exit 0 (2 h 03 min on bcm-dgxa100-0019; training 109.1 min, 675 updates): balanced eval loss 0.111 / 0.098 / 0.088 at epochs 1/2/3 (movie 0.210 / 0.180 / 0.159; word 0.013 / 0.015 / 0.017) -> best = epoch 3; post-training: movie forward loss 0.157, format smoke 12/12, teacher agreement 5/12; word forward loss 0.030, format smoke 9/9, agreement 4/9; format smoke-test = PASS; adapter_final + adapter_final_sha256.txt written",
+   "output_dir": "outputs/train_S3A_movie_word_to_circuit_seed0",
+   "log": "logs/stage3_train_S3A_531433.out"
+  },
+  {
+   "job": "S3A PRELIMINARY held-out circuit result: S3A student on official rows 0-99 (full mode --limit 100 into the final held-out dir, resumable) + paired table vs the P0 base and single-source students on the same rows",
+   "slurm_job_id": 531435,
+   "script": "scripts/stage3_s3a_prelim_circuit100.sbatch",
+   "config": "evaluation/configs/s3a_heldout_circuit_official300.yaml",
+   "gres": "gpu:1",
+   "time_limit": "05:00:00",
+   "dependency": "afterok:531433",
+   "submitted_utc": "2026-09-16T13:58:00Z",
+   "outcome": "COMPLETED exit 0 (45 min 52 s on bcm-dgxa100-0016): smoke PASS 26.7 s/episode; 100 rows of the S3A student in outputs/s3a_heldout_circuit_official300_seed0/s3a_student/episodes (resumable towards 300); table docs/s3a_prelim_circuit100.md. PRELIMINARY RESULT = NEGATIVE TRANSFER on circuit: S3A vs base (s3, same 100 rows) Success@18 0.000 vs 0.000; bit accuracy 0.019 vs 0.485; EIG regret 0.467 vs 0.306 (+0.162 [+0.136, +0.187], Wilcoxon 1e-15); EIG-optimal 0.120 vs 0.234; identified@18 0.100 vs 0.450 (7 cond-only / 42 base-only, McNemar 3.6e-7); valid-new 0.762 vs 0.884; repeat 0.238 vs 0.002. Diagnosis: 0 invalid, 0 foreign-tag turns (the s3 protocol is not the cause); 23.8 % of turns repeat an earlier (not the previous) query, 13.7 distinct queries per episode vs 15.9 for the base, valid-new rate collapses after turn 8; final guess parses in 4/100 because the student writes 22-bit strings (read-out length error). The P0 single-source movie student shows the same pattern (regret 0.405, identified 0.200, repeat 0.237, final parse 74/100 but bit accuracy 0.383 = chance); the P0 word student (77/100 rows so far) is worse still (regret 0.563, identified 0.052, valid 0.618, writes its scratchpad on 100 % of turns).",
+   "output_dir": "outputs/s3a_heldout_circuit_official300_seed0",
+   "result": "docs/s3a_prelim_circuit100.md (+ .json); re-run prelim_table.py on the login node if the P0 rows 0-99 were not yet complete at job time"
+  },
+  {
+   "job": "P0 pilot, word (base_s3 + Circuit ELBO+EIG + Movie ELBO+EIG v2 students, s3 protocol, 400 official rows)",
+   "slurm_job_id": 531518,
+   "script": "scripts/stage3_p0_word.sbatch",
+   "config": "evaluation/configs/p0_word_official400.yaml",
+   "partition": "batch",
+   "gres": "gpu:8",
+   "time_limit": "12:00:00",
+   "submitted_utc": "2026-09-16T19:17Z",
+   "submitted_by": "the user (after the word evaluator s3 patch + preflight READY, docs/stage3_p0_word_official400_seed0_preflight.md)",
+   "outcome": "COMPLETED exit 0 (5 h 55 min 04 s on bcm-dgxa100-0002, 16:09 -> 22:04 CDT; started ~10 h before the Slurm estimate): circuit_elbo_eig_student 400/400 (26.0 s/episode), movie_elbo_eig_v2_student 400/400 (78.8 s), base 400/400 (95.8 s). Mean attempts 31.247 / 27.070 / 33.367 (base / circuit / movie student); S@3 0.062 / 0.060 / 0.083; S@40 0.285 / 0.475 / 0.190; invalid 0.182 / 0.191 / 0.000; repeat 0.567 / 0.296 / 0.799; per-episode exact-EIG regret 0.182 / 0.125 / 0.133; isolated-by-3 0.800 / 0.802 / 0.945. Paired vs base: circuit student attempts -4.178 [-5.640, -2.737] (Wilcoxon 3.4e-8) with S@3 -0.003 (p = 1) and isolated-by-3 +0.003 -> fewer repeats, no information seeking; movie student attempts +2.120 [+0.598, +3.643], isolated-by-3 +0.145 (McNemar 9.7e-12) under 0.799 repeats. G0: circuit->word 1.000, movie->word 1.000 PASS.",
+   "expected": "smoke 2 rows/condition -> projection -> full: 3 conditions on 8 GPUs (students first, even shard split), ~90 s/episode assumed; per-episode resumable; ends 'STAGE3 EVAL COMPLETE task=word'",
+   "fallback": "on TIMEOUT resubmit the same wrapper (resumes)",
+   "output_dir": "outputs/p0_word_official400_seed0",
+   "log": "logs/stage3_p0_word_531518.out",
+   "result": "outputs/p0_word_official400_seed0/{results_table.md, evaluation_report.md}; docs/p0_report.md"
+  },
+  {
+   "job": "TRACK C training S3A-c (movie + word canonical -> held out circuit)",
+   "slurm_job_id": 531716,
+   "script": "scripts/stage3_train_S3A_c.sbatch",
+   "config": "training/configs/movie_word_to_circuit_c.yaml",
+   "gres": "gpu:2",
+   "time_limit": "06:00:00",
+   "submitted_utc": "2026-09-17T05:12Z",
+   "submitted_by": "agent at the user's request ('run the sbatch job')",
+   "outcome": "COMPLETED exit 0 (2 h 04 min 56 s, bcm-dgxa100-0007; training 110.9 min, 675 updates): balanced eval loss 0.1116 / 0.0946 / 0.0856 (movie 0.154 / word 0.017 at epoch 3); format smoke PASS (movie 12/12, word 9/9); teacher agreement movie 4/12, word 4/9; TRAINING COMPLETE",
+   "output_dir": "outputs/train_S3A_c_movie_word_to_circuit_seed0",
+   "log": "logs/stage3_train_S3A_c_531716.out"
+  },
+  {
+   "job": "TRACK C training S3B-c (movie + circuit canonical -> held out word)",
+   "slurm_job_id": 531717,
+   "script": "scripts/stage3_train_S3B_c.sbatch",
+   "config": "training/configs/movie_circuit_to_word_c.yaml",
+   "gres": "gpu:2",
+   "time_limit": "06:00:00",
+   "submitted_utc": "2026-09-17T05:12Z",
+   "submitted_by": "agent at the user's request",
+   "outcome": "COMPLETED exit 0 (2 h 00 min 33 s, bcm-dgxa100-0007; training 110.8 min): balanced eval loss 0.1624 / 0.1328 / 0.1198 (movie 0.159 / circuit 0.080); format smoke PASS (12/12, 12/12); agreement movie 5/12, circuit 8/12; TRAINING COMPLETE",
+   "output_dir": "outputs/train_S3B_c_movie_circuit_to_word_seed0",
+   "log": "logs/stage3_train_S3B_c_531717.out"
+  },
+  {
+   "job": "TRACK C training S3C-c (circuit + word canonical -> held out movie)",
+   "slurm_job_id": 531718,
+   "script": "scripts/stage3_train_S3C_c.sbatch",
+   "config": "training/configs/circuit_word_to_movie_c.yaml",
+   "gres": "gpu:2",
+   "time_limit": "05:00:00",
+   "submitted_utc": "2026-09-17T05:12Z",
+   "submitted_by": "agent at the user's request",
+   "outcome": "COMPLETED exit 0 (1 h 07 min 02 s, bcm-dgxa100-0009; training 51.3 min): balanced eval loss 0.0670 / 0.0522 / 0.0486 (circuit 0.081 / word 0.016); format smoke PASS (12/12, 9/9); agreement circuit 7/12, word 4/9; TRAINING COMPLETE",
+   "output_dir": "outputs/train_S3C_c_circuit_word_to_movie_seed0",
+   "log": "logs/stage3_train_S3C_c_531718.out"
+  },
+  {
+   "job": "TRACK C PRELIMINARY held-out circuit result: base + S3A-c on official rows 0-99 under protocol c (into the final circuit output dir) + paired table vs Track N S3A (s3), P0 base / single-source students (s3), Stage-2 in-domain (v1)",
+   "slurm_job_id": 531719,
+   "script": "scripts/stage3_c_prelim_circuit100.sbatch",
+   "config": "evaluation/configs/c_circuit_official300.yaml",
+   "gres": "gpu:2",
+   "time_limit": "05:00:00",
+   "dependency": "afterok:531716",
+   "submitted_utc": "2026-09-17T05:12Z",
+   "submitted_by": "agent at the user's request ('run 1 of the 3 on first 100 row first')",
+   "outcome": "COMPLETED exit 0 (3 h 41 min, bcm-dgxa100-0003, 02:17 -> 05:59 CDT; the base under the canonical prompt writes a prose <state> block on 93 % of turns and takes 126 s/episode). PRELIMINARY RESULT rows 0-99 (docs/c_prelim_circuit100.md): S3A-c vs base-c Success@18 0/0; EIG regret 0.558 vs 0.279 (+0.279 [+0.247, +0.311], Wilcoxon 2e-17); identified@18 0.020 vs 0.600 (2/60 discordant, McNemar 8.5e-16); EIG-optimal 0.084 vs 0.373; valid-new 0.594 vs 0.951; repeats 0.404 vs 0.004; bit accuracy 0.330 vs 0.259. NEGATIVE TRANSFER without any format confound (S3A-c: <action> found 99.8 %, well-formed <state> 94 %, word-dialect keys candidates/check, 0 truncation). Base artefact: final guess truncated at the 128-token final budget in 30 % of episodes (final parse 0.48) -> bit accuracy 0.259; policy metrics unaffected.",
+   "output_dir": "outputs/c_circuit_official300_seed0",
+   "result": "docs/c_prelim_circuit100.md (+ .json)",
+   "log": "logs/stage3_c_prelim_circuit100_531719.out"
+  },
+  {
+   "job": "TRACK C circuit: base + S3A-c HELD-OUT (resumes the prelim rows) + S3B-c / S3C-c source checks, 300 rows, protocol c",
+   "slurm_job_id": 531720,
+   "script": "scripts/stage3_c_circuit.sbatch",
+   "config": "evaluation/configs/c_circuit_official300.yaml",
+   "gres": "gpu:4",
+   "time_limit": "12:00:00",
+   "dependency": "afterok:531719:531717:531718",
+   "submitted_utc": "2026-09-17T05:12Z",
+   "outcome": "COMPLETED exit 0 (7 h 24 min 52 s, bcm-dgxa100-0003, 05:59 -> 13:24 CDT; base 131 s/episode = the long pole). HELD-OUT S3A-c vs base-c (300 rows): Success@18 0/0; EIG regret 0.540 vs 0.325 (+0.215 [+0.196, +0.235], Wilcoxon 1.5e-42); identified@18 0.047 vs 0.457 (7/130, McNemar 1.9e-30); valid-new 0.587 vs 0.936; repeats 0.393 vs 0.002; bit accuracy 0.397 vs 0.194 (base final truncated 48.7 % at 128 tokens). SOURCE checks: S3B-c 0.797 / regret 0.028 / identified 0.993, S3C-c 0.747 / 0.036 / 0.990 (in-domain 0.920 / 0.014 / 0.997). C1 no, C2 no. docs/c_circuit_final_level1.md",
+   "output_dir": "outputs/c_circuit_official300_seed0",
+   "log": "logs/stage3_c_circuit_531720.out"
+  },
+  {
+   "job": "TRACK C word: base + S3B-c HELD-OUT + S3A-c / S3C-c source checks, 400 rows, protocol c",
+   "slurm_job_id": 531721,
+   "script": "scripts/stage3_c_word.sbatch",
+   "config": "evaluation/configs/c_word_official400.yaml",
+   "gres": "gpu:8",
+   "time_limit": "12:00:00",
+   "dependency": "afterok:531716:531717:531718",
+   "submitted_utc": "2026-09-17T05:12Z",
+   "outcome": "COMPLETED exit 0 (8 h 15 min 04 s, bcm-dgxa100-0006, 02:17 -> 10:33 CDT). HELD-OUT S3B-c vs base-c (400 rows): mean attempts 29.96 vs 30.55 (-0.59 [-2.13, +0.93], p 0.51); S@3 0.075 vs 0.092 (p 0.38); exact-EIG regret 0.118 vs 0.104 (+0.013, p 4.5e-5, worse); isolated-by-3 0.938 vs 0.853 (+0.085, p 2.4e-5); valid 0.992; repeats 0.502 vs 0.425. SOURCE checks: S3A-c 2.868 attempts / S@3 0.897 / isolated-by-3 1.000; S3C-c 4.482 / 0.810 / 0.922 (in-domain 3.373 / 0.917 / 0.995). C1 no, C2 no. docs/c_word_final_level1.md",
+   "output_dir": "outputs/c_word_official400_seed0",
+   "log": "logs/stage3_c_word_531721.out"
+  },
+  {
+   "job": "TRACK C movie HELD-OUT: base + S3C-c, 1,000 official rows, protocol c with the canonical v1 prompt",
+   "slurm_job_id": 531722,
+   "script": "scripts/stage3_c_movie_heldout.sbatch",
+   "config": "evaluation/configs/c_movie_heldout_official1000.yaml",
+   "gres": "gpu:8",
+   "time_limit": "12:00:00",
+   "dependency": "afterok:531718",
+   "submitted_utc": "2026-09-17T05:12Z",
+   "outcome": "COMPLETED exit 0 (3 h 15 min 38 s, 01:20 -> 04:35 CDT): base_c 1000/1000 (45.5 s/episode), s3c_c_student 1000/1000 (26.9 s). Success@10 0.022 vs 0.028 (McNemar 0.42); norm rank 0.595 vs 0.518 (-0.078, driven by the base's 22.5 % final-parse failures: prose state + 16.4 % final truncation at 640); ref-EIG regret 0.248 vs 0.240 (-0.008 [-0.013, -0.004], p 1e-3); p_best@10 0.227 vs 0.229 (p 0.73); valid 0.906 vs 0.983; repeats 0.023 vs 0.062. C1 no, C2 no. docs/c_movie_heldout_level1.md",
+   "output_dir": "outputs/c_movie_heldout_official1000_seed0",
+   "log": "logs/stage3_c_movie_heldout_531722.out"
+  },
+  {
+   "job": "TRACK C movie SOURCE checks: base + S3A-c + S3B-c, official rows 0-399, protocol c with the canonical v2 prompt",
+   "slurm_job_id": 531723,
+   "script": "scripts/stage3_c_movie_source.sbatch",
+   "config": "evaluation/configs/c_movie_source_official400.yaml",
+   "gres": "gpu:8",
+   "time_limit": "10:00:00",
+   "dependency": "afterok:531716:531717",
+   "submitted_utc": "2026-09-17T05:12Z",
+   "outcome": "COMPLETED exit 0 (4 h 49 min 36 s, bcm-dgxa100-0007, 02:17 -> 07:07 CDT). SOURCE checks on movie rows 0-399 (canonical v2 prompt): S3A-c Success@10 0.307 / norm rank 0.097 / ref-EIG regret 0.168; S3B-c 0.292 / 0.111 / 0.174; in-domain v2 0.330 / 0.086 / 0.148; base-c 0.028 / 0.742 / 0.212 (valid 0.998, final parse 0.490). docs/c_movie_source_level1.md",
+   "output_dir": "outputs/c_movie_source_official400_seed0",
+   "log": "logs/stage3_c_movie_source_531723.out"
+  }
+ ],
+ "pending": [],
+ "pending_resolved": {
+  "checked": "2026-09-18 15:50 CDT",
+  "note": "Nothing pending. Both former items were resolved on 2026-09-16: P0 word 531518 COMPLETED, gate G0 = FAIL -> Track C (see gate_G0, track_c_final); Stage 3b complete 2026-09-18 (see stage3b).",
+  "former_items": [
+   "G0 decision from P0 -> training jobs S3A/S3B/S3C; held-out + source-check evaluation configs",
+   "P0 word = Slurm 531518 (submitted by the user 2026-09-16 14:17 CDT, queued) -> P0 reports of 531434 / 531427 / 531518 -> gate G0"
+  ]
+ },
+ "gate_G0": {
+  "rule": "plan rev 2 section 4: every Stage-2 student on every foreign task must emit a parseable native action on >= 0.90 of turns after s3 stripping; fixed before P0",
+  "values_2026-09-16T20:45CDT": {
+   "movie->circuit": 1.0,
+   "word->circuit": 0.772,
+   "circuit->movie": 0.946,
+   "word->movie": "0.300 on 303/400 rows (<= 0.470 reachable)",
+   "circuit->word": 1.0,
+   "movie->word": 1.0
+  },
+  "verdict": "FAIL (word->circuit 0.772, word->movie 0.289); final on all rows",
+  "consequence_per_plan": "Track C (Appendix A) for all of Stage 3, the failing pairs being the evidence; the user decides whether to follow the rule or record an amendment",
+  "report": "docs/p0_report.md (+ .json), evaluation/p0_report.py",
+  "values_final_2026-09-16T22:10CDT": {
+   "movie->circuit": 1.0,
+   "word->circuit": 0.772,
+   "circuit->movie": 0.946,
+   "word->movie": 0.289,
+   "circuit->word": 1.0,
+   "movie->word": 1.0
+  }
+ },
+ "track_c_final": {
+  "recorded": "2026-09-17 14:00 CDT",
+  "verdicts": {
+   "circuit (S3A-c)": "C1 no, C2 no (negative transfer)",
+   "word (S3B-c)": "C1 no, C2 no",
+   "movie (S3C-c)": "C1 no, C2 no"
+  },
+  "retention_regret": {
+   "circuit": -0.69,
+   "movie": 0.09,
+   "word": "undefined (in-domain regret > base regret)"
+  },
+  "source_checks": "all three students within 3-17 points of the in-domain student on both sources",
+  "base_artefact": "base under the canonical prompts truncates its final answer (circuit 48.7 % at 128 tokens, movie v1 16.4 % at 640, movie v2 final parse 0.49); policy metrics unaffected; no budget changed",
+  "tables": [
+   "docs/c_circuit_final_level1.md",
+   "docs/c_word_final_level1.md",
+   "docs/c_movie_heldout_level1.md",
+   "docs/c_movie_source_level1.md"
+  ],
+  "follow_up": "Stage 3b EIG-criterion ranking transfer (stage3/eig_criterion_transfer/)"
+ },
+ "stage3b": {
+  "plan": "stepbystep/stage3b_eig_criterion_transfer_implementation_plan.md + 6 amendments (2026-09-17); option 1 joint policy + ranking = deviation 10 (user decision 2026-09-17 17:00 CDT)",
+  "package": "eig_criterion_transfer/ (README; docs/implementation_report.md = deviations + execution log; docs/final_stage3b_report.md via evaluation/final_report.py)",
+  "build": {
+   "slurm_job_id": 532060,
+   "banks": {
+    "circuit_official300": {
+     "n_examples": 4800,
+     "sha256_prefix": "13363ecce4e8"
+    },
+    "word_official400": {
+     "n_examples": 6138
+    },
+    "movie_official1000": {
+     "n_examples": 16000
+    }
+   }
+  },
+  "letter_only_pilot": {
+   "jobs": {
+    "train": [
+     532069,
+     532070,
+     532071,
+     532072
+    ],
+    "lr_probe": 532105,
+    "eval": [
+     532077,
+     532088,
+     532073,
+     532129
+    ]
+   },
+   "verdict": "Case E (source ranking not learned; all arms at the content-blind marginal)",
+   "reports": [
+    "docs/pilot_report.md",
+    "docs/pilot_report_epoch1.md",
+    "docs/pilot_report_lrprobe.md",
+    "docs/pilot_report_zero_training.md"
+   ]
+  },
+  "option1_joint": {
+   "MW_to_C": {
+    "train": {
+     "soft": 532120,
+     "shuffled": 532121,
+     "hard": 532122
+    },
+    "eval_rows100": 532123,
+    "eval_rows300": 532257,
+    "result_rows100": "Case D with NEGATIVE transfer: joint Soft regret 0.619 / Top-1 0.132 / pairwise 0.324 vs base 0.529 / 0.184 / 0.442 (delta regret +0.090 [+0.060,+0.119]) and vs joint Shuffled 0.414 (+0.205); source val movie 0.227/0.453, word 0.141/0.454; anon_payload -> chance; recorded 2026-09-17 22:20 CDT",
+    "report": "docs/pilot_report_joint.md",
+    "result_rows300": "Case D with NEGATIVE transfer CONFIRMED (532257, 2026-09-17 23:51 CDT): joint Soft regret 0.509 / Top-1 0.289 / pairwise 0.471 vs base 0.457 / 0.336 / 0.486 (delta regret +0.052 [+0.033,+0.071]) vs joint Shuffled 0.418 (+0.091 [+0.068,+0.114]); joint Hard 0.410; Track C S3A-c 0.500 (+0.043 vs base); in-domain 0.337; anon_payload -> chance; loss concentrated at turn 0 (dense-input preference)",
+    "reports": [
+     "docs/pilot_report_joint.md",
+     "docs/report_circuit_joint_full.md",
+     "docs/circuit_choice_analysis_rows100.md",
+     "docs/circuit_choice_analysis_rows300.md"
+    ]
+   },
+   "MC_to_W": {
+    "train": {
+     "soft": 532251,
+     "shuffled": 532252
+    },
+    "eval_rows400": 532485,
+    "report": "docs/report_word_joint.md",
+    "status": "COMPLETE 2026-09-18 10:31 CDT (532485)",
+    "train_status": "soft 532251 COMPLETE 00:26 CDT; shuffled 532252 FAILED at the final save (HOME disk quota) after 675/675 updates -> adapter_final rebuilt from checkpoint-675 (training/finalize_from_checkpoint.py)",
+    "eval_rows400_cancelled": 532255,
+    "result_rows400": "Case D null: joint Soft regret 0.400 / Top-1 0.177 vs base 0.385 / 0.191 (delta +0.014 [-0.005,+0.033] p 0.13); vs joint Shuffled 0.450 (-0.050 [-0.072,-0.029]); Shuffled - base +0.065; Track C S3B-c 0.398; in-domain word v2 0.421 (+0.036 vs base); source val movie 0.235/0.453, circuit 0.003/0.856"
+   },
+   "CW_to_M": {
+    "train": {
+     "soft": 532253,
+     "shuffled": 532254
+    },
+    "eval": {
+     "base": [
+      532298,
+      532299,
+      532300,
+      532301,
+      532302
+     ],
+     "joint_soft": [
+      532303,
+      532304,
+      532305,
+      532306,
+      532307
+     ],
+     "joint_shuffled": 532272,
+     "trackc_s3c": 532274,
+     "indomain_movie": 532275,
+     "summary_report": 532308,
+     "cancelled_before_start": [
+      532271,
+      532273,
+      532276
+     ]
+    },
+    "report": "docs/report_movie_joint.md",
+    "status": "COMPLETE 2026-09-18 00:53 CDT (532308)",
+    "train_status": "COMPLETE 2026-09-17 22:48 CDT (joint Soft val rank Top-1 circuit 0.361 / word 0.412; Shuffled 0.250 / 0.147)",
+    "result_rows1000": "Case D null: joint Soft regret 0.458 / Top-1 0.112 vs base 0.457 / 0.115 (delta +0.002 [-0.005,+0.009] p 0.67); vs joint Shuffled 0.448 (+0.011 [+0.003,+0.018]); Track C S3C-c 0.445; in-domain movie 0.437 (-0.020 vs base; low-sensitivity cell); source val circuit 0.001/0.934, word 0.144/0.473"
+   }
+  },
+  "submitted_by": "agent (the user asked the agent to submit the Stage 3b sbatch jobs)",
+  "pending": [],
+  "incident_quota": {
+   "when": "2026-09-18 00:27 CDT",
+   "what": "OSError 122 Disk quota exceeded on HOME during 532252's final save",
+   "recovery": "optimizer/scheduler/rng states of all stage3b checkpoints (124 files, 19 GiB) + outputs/smoke moved to $SCRATCH/paper_distilliation_offload/stage3b (nothing deleted); adapter_final rebuilt from checkpoint-675",
+   "note": "$SCRATCH purges after 60 days; offloaded files are only needed to resume training"
+  },
+  "final": {
+   "recorded": "2026-09-18 10:35 CDT",
+   "report": "eig_criterion_transfer/docs/final_stage3b_report.md",
+   "verdict": "0 of 3 directions Case A -> no zero-shot transfer of the EIG criterion (section 19); circuit Case D NEGATIVE (Soft - base +0.052, Soft - Shuffled +0.091), word Case D null (+0.014 n.s.; Soft < Shuffled by 0.050 but Shuffled < base by 0.065), movie Case D null (+0.002 n.s.; +0.011 vs Shuffled)",
+   "source_checks": "PASS in all three directions",
+   "letter_only": "Case E (appendix A of the final report)",
+   "summary_md": "Stage 3b section (H2 after TRACK C FINAL), H3 entry with H4 parts per result + STAGE 3b FINAL"
+  }
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "task": "circuit",
+ "rows": 100,
+ "summary": {
+  "/path/to/REPO_ROOT/stage3/outputs/c_circuit_official300_seed0:base": {
+   "n": 100,
+   "success_at_18": 0.0,
+   "bit_accuracy": 0.25916666666666666,
+   "eig_regret": 0.2788479716222416,
+   "eig_optimal_rate": 0.37333333333333335,
+   "identified_at_18": 0.6,
+   "valid_rate": 0.9505555555555556,
+   "repeat_rate": 0.0038888888888888883,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/c_circuit_official300_seed0:s3a_c_student": {
+   "n": 100,
+   "success_at_18": 0.0,
+   "bit_accuracy": 0.3295833333333333,
+   "eig_regret": 0.5580370311446257,
+   "eig_optimal_rate": 0.08388888888888887,
+   "identified_at_18": 0.02,
+   "valid_rate": 0.5938888888888889,
+   "repeat_rate": 0.40388888888888885,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/s3a_heldout_circuit_official300_seed0:s3a_student": {
+   "n": 100,
+   "success_at_18": 0.0,
+   "bit_accuracy": 0.019166666666666665,
+   "eig_regret": 0.46743414822248575,
+   "eig_optimal_rate": 0.12,
+   "identified_at_18": 0.1,
+   "valid_rate": 0.7622222222222221,
+   "repeat_rate": 0.23777777777777778,
+   "foreign_rate": 0.0
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_circuit_official300_seed0:base": {
+   "n": 100,
+   "success_at_18": 0.0,
+   "bit_accuracy": 0.485,
+   "eig_regret": 0.30578838409163783,
+   "eig_optimal_rate": 0.23388888888888887,
+   "identified_at_18": 0.45,
+   "valid_rate": 0.8838888888888887,
+   "repeat_rate": 0.0022222222222222222,
+   "foreign_rate": 0.0
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_circuit_official300_seed0:movie_elbo_eig_v2_student": {
+   "n": 100,
+   "success_at_18": 0.0,
+   "bit_accuracy": 0.38333333333333336,
+   "eig_regret": 0.40518571300045325,
+   "eig_optimal_rate": 0.11055555555555557,
+   "identified_at_18": 0.2,
+   "valid_rate": 0.7627777777777776,
+   "repeat_rate": 0.23722222222222225,
+   "foreign_rate": 0.0
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_circuit_official300_seed0:word_elbo_eig_v2_student": {
+   "n": 100,
+   "success_at_18": 0.0,
+   "bit_accuracy": 0.17666666666666667,
+   "eig_regret": 0.5674807637595535,
+   "eig_optimal_rate": 0.054444444444444455,
+   "identified_at_18": 0.05,
+   "valid_rate": 0.6133333333333334,
+   "repeat_rate": 0.3,
+   "foreign_rate": 1.0
+  },
+  "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_official300_4cond_seed0:elbo_eig_student": {
+   "n": 100,
+   "success_at_18": 0.92,
+   "bit_accuracy": 0.9958333333333335,
+   "eig_regret": 0.01810642643239259,
+   "eig_optimal_rate": 0.9388888888888887,
+   "identified_at_18": 0.99,
+   "valid_rate": 1.0,
+   "repeat_rate": 0.0,
+   "foreign_rate": null
+  }
+ },
+ "paired": {
+  "/path/to/REPO_ROOT/stage3/outputs/c_circuit_official300_seed0:s3a_c_student": {
+   "paired_rows": 100,
+   "success_at_18": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "test": "McNemar exact p = 1.00e+00 (0 cond only / 0 base only)"
+   },
+   "bit_accuracy": {
+    "diff": 0.07041666666666667,
+    "ci": [
+     0.0029166666666666607,
+     0.13625
+    ],
+    "test": "Wilcoxon p = 6.17e-02"
+   },
+   "eig_regret": {
+    "diff": 0.2791890595223842,
+    "ci": [
+     0.24740641892412982,
+     0.31111852819141456
+    ],
+    "test": "Wilcoxon p = 1.96e-17"
+   },
+   "eig_optimal_rate": {
+    "diff": -0.2894444444444445,
+    "ci": [
+     -0.32166666666666666,
+     -0.2577777777777778
+    ],
+    "test": "Wilcoxon p = 1.93e-17"
+   },
+   "identified_at_18": {
+    "diff": -0.58,
+    "ci": [
+     -0.69,
+     -0.47
+    ],
+    "test": "McNemar exact p = 8.47e-16 (2 cond only / 60 base only)"
+   },
+   "valid_rate": {
+    "diff": -0.3566666666666666,
+    "ci": [
+     -0.37611111111111106,
+     -0.33611111111111114
+    ],
+    "test": "Wilcoxon p = 6.68e-18"
+   },
+   "repeat_rate": {
+    "diff": 0.4,
+    "ci": [
+     0.38388888888888884,
+     0.4155555555555556
+    ],
+    "test": "Wilcoxon p = 2.71e-18"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/s3a_heldout_circuit_official300_seed0:s3a_student": {
+   "paired_rows": 100,
+   "success_at_18": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "test": "McNemar exact p = 1.00e+00 (0 cond only / 0 base only)"
+   },
+   "bit_accuracy": {
+    "diff": -0.24,
+    "ci": [
+     -0.29624999999999996,
+     -0.18541666666666667
+    ],
+    "test": "Wilcoxon p = 3.03e-09"
+   },
+   "eig_regret": {
+    "diff": 0.1885861766002443,
+    "ci": [
+     0.15598834171972994,
+     0.22094976644207145
+    ],
+    "test": "Wilcoxon p = 3.42e-14"
+   },
+   "eig_optimal_rate": {
+    "diff": -0.25333333333333335,
+    "ci": [
+     -0.2822222222222222,
+     -0.22444444444444442
+    ],
+    "test": "Wilcoxon p = 2.86e-17"
+   },
+   "identified_at_18": {
+    "diff": -0.5,
+    "ci": [
+     -0.61,
+     -0.39
+    ],
+    "test": "McNemar exact p = 3.17e-12 (4 cond only / 54 base only)"
+   },
+   "valid_rate": {
+    "diff": -0.18833333333333332,
+    "ci": [
+     -0.2122222222222222,
+     -0.16277777777777774
+    ],
+    "test": "Wilcoxon p = 4.18e-15"
+   },
+   "repeat_rate": {
+    "diff": 0.2338888888888889,
+    "ci": [
+     0.21666666666666667,
+     0.2505555555555556
+    ],
+    "test": "Wilcoxon p = 2.74e-18"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_circuit_official300_seed0:base": {
+   "paired_rows": 100,
+   "success_at_18": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "test": "McNemar exact p = 1.00e+00 (0 cond only / 0 base only)"
+   },
+   "bit_accuracy": {
+    "diff": 0.22583333333333336,
+    "ci": [
+     0.15540625,
+     0.29374999999999996
+    ],
+    "test": "Wilcoxon p = 1.42e-07"
+   },
+   "eig_regret": {
+    "diff": 0.02694041246939627,
+    "ci": [
+     -0.005884831115264588,
+     0.0603580653477713
+    ],
+    "test": "Wilcoxon p = 1.19e-01"
+   },
+   "eig_optimal_rate": {
+    "diff": -0.13944444444444445,
+    "ci": [
+     -0.17333333333333337,
+     -0.10500000000000002
+    ],
+    "test": "Wilcoxon p = 2.84e-10"
+   },
+   "identified_at_18": {
+    "diff": -0.15,
+    "ci": [
+     -0.3,
+     0.0
+    ],
+    "test": "McNemar exact p = 7.22e-02 (23 cond only / 38 base only)"
+   },
+   "valid_rate": {
+    "diff": -0.06666666666666664,
+    "ci": [
+     -0.0844444444444444,
+     -0.04777777777777775
+    ],
+    "test": "Wilcoxon p = 4.47e-09"
+   },
+   "repeat_rate": {
+    "diff": -0.0016666666666666666,
+    "ci": [
+     -0.005,
+     0.0016666666666666666
+    ],
+    "test": "Wilcoxon p = 5.49e-01"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_circuit_official300_seed0:movie_elbo_eig_v2_student": {
+   "paired_rows": 100,
+   "success_at_18": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "test": "McNemar exact p = 1.00e+00 (0 cond only / 0 base only)"
+   },
+   "bit_accuracy": {
+    "diff": 0.12416666666666668,
+    "ci": [
+     0.06458333333333333,
+     0.18416666666666667
+    ],
+    "test": "Wilcoxon p = 6.40e-04"
+   },
+   "eig_regret": {
+    "diff": 0.12633774137821166,
+    "ci": [
+     0.0971791511635776,
+     0.15563596702409813
+    ],
+    "test": "Wilcoxon p = 2.27e-11"
+   },
+   "eig_optimal_rate": {
+    "diff": -0.2627777777777778,
+    "ci": [
+     -0.2922222222222222,
+     -0.2338888888888889
+    ],
+    "test": "Wilcoxon p = 1.98e-17"
+   },
+   "identified_at_18": {
+    "diff": -0.4,
+    "ci": [
+     -0.51,
+     -0.29
+    ],
+    "test": "McNemar exact p = 4.21e-09 (5 cond only / 45 base only)"
+   },
+   "valid_rate": {
+    "diff": -0.18777777777777774,
+    "ci": [
+     -0.20666666666666667,
+     -0.16722222222222222
+    ],
+    "test": "Wilcoxon p = 3.26e-16"
+   },
+   "repeat_rate": {
+    "diff": 0.23333333333333336,
+    "ci": [
+     0.21888888888888888,
+     0.2472222222222222
+    ],
+    "test": "Wilcoxon p = 2.37e-18"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_circuit_official300_seed0:word_elbo_eig_v2_student": {
+   "paired_rows": 100,
+   "success_at_18": {
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "test": "McNemar exact p = 1.00e+00 (0 cond only / 0 base only)"
+   },
+   "bit_accuracy": {
+    "diff": -0.08249999999999998,
+    "ci": [
+     -0.14625,
+     -0.019989583333333474
+    ],
+    "test": "Wilcoxon p = 9.39e-03"
+   },
+   "eig_regret": {
+    "diff": 0.2886327921373119,
+    "ci": [
+     0.2567184839182594,
+     0.3195878805191224
+    ],
+    "test": "Wilcoxon p = 4.60e-17"
+   },
+   "eig_optimal_rate": {
+    "diff": -0.31888888888888883,
+    "ci": [
+     -0.3483333333333333,
+     -0.29000000000000004
+    ],
+    "test": "Wilcoxon p = 7.74e-18"
+   },
+   "identified_at_18": {
+    "diff": -0.55,
+    "ci": [
+     -0.66,
+     -0.44
+    ],
+    "test": "McNemar exact p = 3.29e-14 (3 cond only / 58 base only)"
+   },
+   "valid_rate": {
+    "diff": -0.33722222222222215,
+    "ci": [
+     -0.35944444444444434,
+     -0.3144444444444444
+    ],
+    "test": "Wilcoxon p = 7.57e-18"
+   },
+   "repeat_rate": {
+    "diff": 0.2961111111111111,
+    "ci": [
+     0.27,
+     0.32222222222222213
+    ],
+    "test": "Wilcoxon p = 6.29e-18"
+   }
+  },
+  "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_official300_4cond_seed0:elbo_eig_student": {
+   "paired_rows": 100,
+   "success_at_18": {
+    "diff": 0.92,
+    "ci": [
+     0.86,
+     0.97
+    ],
+    "test": "McNemar exact p = 4.04e-28 (92 cond only / 0 base only)"
+   },
+   "bit_accuracy": {
+    "diff": 0.7366666666666667,
+    "ci": [
+     0.68125,
+     0.79
+    ],
+    "test": "Wilcoxon p = 1.30e-18"
+   },
+   "eig_regret": {
+    "diff": -0.260741545189849,
+    "ci": [
+     -0.2854618096854153,
+     -0.23538290966883846
+    ],
+    "test": "Wilcoxon p = 4.40e-18"
+   },
+   "eig_optimal_rate": {
+    "diff": 0.5655555555555555,
+    "ci": [
+     0.533888888888889,
+     0.5966666666666667
+    ],
+    "test": "Wilcoxon p = 3.53e-18"
+   },
+   "identified_at_18": {
+    "diff": 0.39,
+    "ci": [
+     0.29,
+     0.49
+    ],
+    "test": "McNemar exact p = 3.64e-12 (39 cond only / 0 base only)"
+   },
+   "valid_rate": {
+    "diff": 0.04944444444444446,
+    "ci": [
+     0.03555555555555557,
+     0.065
+    ],
+    "test": "Wilcoxon p = 2.07e-09"
+   },
+   "repeat_rate": {
+    "diff": -0.0038888888888888883,
+    "ci": [
+     -0.006666666666666667,
+     -0.0016666666666666666
+    ],
+    "test": "Wilcoxon p = 1.56e-02"
+   }
+  }
+ }
+}

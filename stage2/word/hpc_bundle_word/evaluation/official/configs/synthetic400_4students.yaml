@@ -1,0 +1,84 @@
+# Job 2 secondary rows (v2): the four students on the 400 synthetic_test bank rows (in-distribution check; base not needed):
+# three v2 letter-level-scratchpad students (protocol v2) + the ELBO+EIG action-only ablation (protocol v1).
+# The v1 version of this config is kept in configs/v1/.
+experiment_name: word_synthetic400_students_v2_seed0
+rows:
+  source: synthetic_test
+  bank_dir: data/word_guess_stage2/episode_bank_main
+  limit: 400
+expected_rows: 400
+official_manifest: data/word_guess/official_test_manifest.json
+expected_manifest_file_sha256: cbbabd2eaec98ccbc5f16078063c36419375aa5b9ebccbf631fdcb90ce8d3dfa
+expected_prompt_template_sha256: ce8f759a6e7b8309d2458489edc65970b64ab680bb896757b3e5924db75e0ed6
+frozen_sha256_lists:
+- data/word_guess_stage2/frozen/word_pre_job_d_v1_sha256.txt
+- data/word_guess_stage2/frozen/word_sft_v2_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+base_display: Base Llama-3.1-8B-Instruct
+conditions:
+- elbo_eig_student_v2
+- elbo_random_student_v2
+- exact_eig_student_v2
+- elbo_eig_action_only_student
+students:
+  elbo_eig_student_v2:
+    teacher: elbo_eig
+    protocol: v2
+    display: 8B <- ELBO+EIG (v2 letter scratchpad)
+    teacher_source: ELBO+EIG Bayesian teacher; feedback + check + spelled candidates + attempt distilled (word_sft_v2)
+    adapter: outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/tokenizer
+  elbo_random_student_v2:
+    teacher: elbo_random
+    protocol: v2
+    display: 8B <- ELBO+Random (v2 letter scratchpad)
+    teacher_source: ELBO+Random Bayesian teacher; feedback + check + spelled candidates + attempt distilled (word_sft_v2)
+    adapter: outputs/stage2_word/elbo_random_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_word/elbo_random_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_word/elbo_random_v2_llama31_8b_lora_seed0/tokenizer
+  exact_eig_student_v2:
+    teacher: exact_eig
+    protocol: v2
+    display: 8B <- Exact Bayes+EIG (v2 letter scratchpad)
+    teacher_source: Exact Bayes+EIG teacher; feedback + check + spelled candidates + attempt distilled (word_sft_v2)
+    adapter: outputs/stage2_word/exact_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_word/exact_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_word/exact_eig_v2_llama31_8b_lora_seed0/tokenizer
+  elbo_eig_action_only_student:
+    teacher: elbo_eig
+    protocol: v1
+    display: 8B <- ELBO+EIG (action-only ablation)
+    teacher_source: ELBO+EIG Bayesian teacher, attempt only (word_sft_v1 action_only, D6)
+    adapter: outputs/stage2_word/elbo_eig_action_only_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_word/elbo_eig_action_only_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_word/elbo_eig_action_only_llama31_8b_lora_seed0/tokenizer
+key_contrasts:
+- [elbo_eig_student_v2, elbo_random_student_v2, "value of EIG guesses (same ELBO posterior)"]
+- [exact_eig_student_v2, elbo_eig_student_v2, "exact posterior vs amortised ELBO posterior (both EIG)"]
+- [elbo_eig_student_v2, elbo_eig_action_only_student, "v2 letter scratchpad vs action-only (read-out remedy)"]
+reference_lines: []
+max_turns: 40
+decoding:
+  do_sample: false
+  num_beams: 1
+  max_new_tokens: 256          # v1 conditions (action-only)
+  max_new_tokens_v2: 1024      # v2 conditions
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: <|finetune_right_pad_id|>
+  batch_size: 1
+  seed: 0
+smoke:
+  rows_per_condition: 2
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+runtime:
+  assumed_seconds_per_episode: 60.0
+output_dir: outputs/stage2_word/eval_synthetic400_students_seed0
+require_base_first: false

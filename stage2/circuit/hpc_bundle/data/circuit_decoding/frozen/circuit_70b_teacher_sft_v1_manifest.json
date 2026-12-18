@@ -1,0 +1,270 @@
+{
+ "version": "circuit_70b_teacher_sft_v1",
+ "created_utc": "2026-09-11T03:40:25+00:00",
+ "execution_root": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle",
+ "master_trace_schema": "circuit_70b_teacher_master_trace_v1",
+ "sft_schema": "circuit_sft_v1",
+ "sft_compiler": "compile_70b_sft_v1",
+ "prompt_template_sha256": "a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7",
+ "teacher": {
+  "name": "llama31_70b_instruct",
+  "model": "meta-llama/Llama-3.1-70B-Instruct",
+  "revision": "1605565b47bb9346c5515c34102e054115b4f98b",
+  "seed": 0,
+  "snapshot_dir": "/path/to/home/.cache/huggingface/hub/models--meta-llama--Llama-3.1-70B-Instruct/snapshots/1605565b47bb9346c5515c34102e054115b4f98b",
+  "engine": {
+   "backend": "vllm",
+   "tensor_parallel_size": 4,
+   "dtype": "bfloat16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.9,
+   "max_num_seqs": 256,
+   "enable_prefix_caching": true,
+   "enforce_eager": false,
+   "constraint_engine": "trie_logits_processor",
+   "structured_outputs_backend": "xgrammar",
+   "local_files_only": true
+  },
+  "decoding": {
+   "do_sample": false,
+   "temperature": 0.0,
+   "seed": 0,
+   "query_max_tokens": 24,
+   "final_max_tokens": 40,
+   "query_constraint": "choice",
+   "final_constraint": "regex",
+   "chat_template": "model_default",
+   "add_generation_prompt": true
+  }
+ },
+ "teacher_config": {
+  "path": "teacher_70b/configs/llama31_70b_instruct_teacher.yaml",
+  "sha256": "4b34e8ca76c6128cb9634c58eaa6bf6558af61a3fe866c3fc5d798b0d8ae5b05",
+  "bytes": 3059
+ },
+ "active_bank": {
+  "bank_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/episode_bank_main",
+  "bank_name": "main",
+  "bank_dirname": "episode_bank_main",
+  "bank_manifest_path": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/episode_bank_main/bank_manifest.json",
+  "bank_manifest_hash": "23f63645c6928ef4857279e9a33d235e5642f2f7b4c283f6ca9afa37be8ba94a",
+  "bank_manifest_sha256_field": "71c7e18489aa21e1656186d905ca30c8c1cb5a759cc46957b9242cc575a2343c",
+  "num_episodes": 4296,
+  "num_unique_theta": 2630
+ },
+ "episode_bank_hash": "23f63645c6928ef4857279e9a33d235e5642f2f7b4c283f6ca9afa37be8ba94a",
+ "official_test_manifest": {
+  "path": "data/circuit_decoding/official_test_manifest.json",
+  "sha256": "a4852bcb6c8fc1461e86a358cea5f433d304d15a0558fd63f50ba20713f9fef8",
+  "bytes": 174196
+ },
+ "prompts": [
+  {
+   "path": "prompts/circuit_decoding_instruction.txt",
+   "sha256": "723cad5c1694b6339606d62f68a22157bfc9c9a2fe1604f4c605e165b1a62f1f",
+   "bytes": 1072
+  },
+  {
+   "path": "prompts/circuit_decoding_last_turn_prompt.txt",
+   "sha256": "d99f2913caa3605c337370f6f912ac7cee4c707b01cff00e435a074a1a8b48cd",
+   "bytes": 559
+  }
+ ],
+ "bank_files": [
+  {
+   "path": "data/circuit_decoding/episode_bank_main/train.jsonl",
+   "sha256": "394e357049ef0440cb3b224032dbbc4c24475990abb10dafecc757acf8d5b400",
+   "bytes": 3163040,
+   "rows": 3397
+  },
+  {
+   "path": "data/circuit_decoding/episode_bank_main/val.jsonl",
+   "sha256": "24693f9949c5524748f4da3820c026dff44c093f228019fcbc23838cacd3c21e",
+   "bytes": 405120,
+   "rows": 435
+  },
+  {
+   "path": "data/circuit_decoding/episode_bank_main/bank_manifest.json",
+   "sha256": "23f63645c6928ef4857279e9a33d235e5642f2f7b4c283f6ca9afa37be8ba94a",
+   "bytes": 2387
+  }
+ ],
+ "master_traces": {
+  "train": {
+   "path": "data/circuit_decoding/master_traces_70b/train/llama31_70b_instruct.jsonl",
+   "sha256": "8ba72cbad4ba508fb9e3667a7a010939924229f1ae0b98aa0c7bb5257b385046",
+   "bytes": 36819838,
+   "rows": 3397
+  },
+  "val": {
+   "path": "data/circuit_decoding/master_traces_70b/val/llama31_70b_instruct.jsonl",
+   "sha256": "d43959f37cc4c149d6011a4184cfb83426d6edcca59bd2eedd6f936f6a602a07",
+   "bytes": 4712843,
+   "rows": 435
+  }
+ },
+ "sft": {
+  "train": {
+   "path": "data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/train.jsonl",
+   "sha256": "4d81281a2b21db3814d1f71771d8c08ddbc5004dac9c7aa6a2ef38d2416ff996",
+   "bytes": 13974148,
+   "rows": 3397
+  },
+  "val": {
+   "path": "data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/val.jsonl",
+   "sha256": "d82def0efdc45e430579a52fbd030d8504b1dbeba8114fcf9fb6e43d04b0d699",
+   "bytes": 1788175,
+   "rows": 435
+  },
+  "stats": {
+   "path": "data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/stats.json",
+   "sha256": "517424fe1ccb22409b931215b888bf399755efb36e8cdf6bffe932478a79f996",
+   "bytes": 2082
+  }
+ },
+ "reports": [
+  {
+   "path": "data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/sft_qc.json",
+   "sha256": "3b44f48d6fc5b45968b0fc95d9d9b1fba183045b7748e68928e80b7042ef1975",
+   "bytes": 4090
+  },
+  {
+   "path": "data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/report.md",
+   "sha256": "12332f5e901ae7a7bd7443bc2de308a9f27441d8114510eb24fedea3bc7c16ca",
+   "bytes": 731
+  },
+  {
+   "path": "data/circuit_decoding/master_traces_70b/reports/master_trace_70b_qc.json",
+   "sha256": "cbc81374bf41dec8180c10d2c5abf41372df50f4d90c58767adfe70bf1af46e7",
+   "bytes": 4541
+  },
+  {
+   "path": "data/circuit_decoding/master_traces_70b/reports/master_trace_70b_report.json",
+   "sha256": "5c556abb4c44bda44da874a8a8c5b94a4d13a9e95c7cebc852940fcaf5622e05",
+   "bytes": 27408
+  },
+  {
+   "path": "data/circuit_decoding/master_traces_70b/reports/master_trace_70b_report.md",
+   "sha256": "5c233b6991d81a9212e1189746c1dee5a24c216faa3661e06703a3f46c0bb67f",
+   "bytes": 3635
+  },
+  {
+   "path": "data/circuit_decoding/master_traces_70b/smoke/smoke_report.json",
+   "sha256": "5917f9f955e164c8853806c988d02c1fcb6801b8f86cc3c96da5182f912abb38",
+   "bytes": 4223
+  }
+ ],
+ "reused_frozen_code": [
+  {
+   "path": "circuit_validation.py",
+   "sha256": "d85faf8f4b0947ad4c092b1a01cc1509b0368d5cf9509ee2878dff4d6fe09106",
+   "bytes": 19998
+  },
+  {
+   "path": "circuit_hypotheses.py",
+   "sha256": "053b1af828b7b4b270c7eb5878ccc846db97f6685fc69c599ca81742371ade9f",
+   "bytes": 14119
+  },
+  {
+   "path": "bank_adapter.py",
+   "sha256": "e9e1002808ca7791163f38d5e30ac590a8f21298464cfce1ad3bc5c92fdc405a",
+   "bytes": 3544
+  },
+  {
+   "path": "sft_format.py",
+   "sha256": "3a14b26a0072d379e681a14386d67baebe1367a7e9cf6d960599af3911e9253a",
+   "bytes": 4848
+  },
+  {
+   "path": "master_trace_schema.py",
+   "sha256": "ac85206ba21f1a72a6294bd3555b7ba55052ecb9b17f8deb069646e5129f10d8",
+   "bytes": 8745
+  },
+  {
+   "path": "evaluation/interactive_environment.py",
+   "sha256": "0a8bfe7f43a6a9aefa71d4d9aaa1de386f38f0bd55964500a6abc7d9136f515f",
+   "bytes": 10062
+  },
+  {
+   "path": "evaluation/exact_eig_diagnostics.py",
+   "sha256": "1076812035e503d218f946118c2b8eebab4968e5e84f70ad25be15fef1a404b9",
+   "bytes": 2648
+  },
+  {
+   "path": "training/assistant_masking.py",
+   "sha256": "2ec463be48cc0e04fb2108c0362eb7630d08681a9f5697121becd899689aff8b",
+   "bytes": 5343
+  },
+  {
+   "path": "training/dataset.py",
+   "sha256": "bbd3ee7fa963576eb0274ba66a1b83a3009f9b426384ad54c297284f4ae3f3db",
+   "bytes": 3953
+  },
+  {
+   "path": "training/train_sft.py",
+   "sha256": "a1a29d787d2de5a441915a2a8c8ad0387f4677b2f8ce14ee2b52bf6492534bb5",
+   "bytes": 15129
+  }
+ ],
+ "teacher_code": [
+  {
+   "path": "teacher_70b/common.py",
+   "sha256": "aae426d2723341d5e289502a6a83a34a6370d56aca45d88886ff4bf5cdfd3df1",
+   "bytes": 4837
+  },
+  {
+   "path": "teacher_70b/structured_decoding.py",
+   "sha256": "8b4a7011a1ca35620264a9d6c20dab2e7b26938ec00124152e6861d7c5349b18",
+   "bytes": 2697
+  },
+  {
+   "path": "teacher_70b/teacher_backends.py",
+   "sha256": "190ea3dee494add3dda507314f796cea6d3f3c63765bd90adfc5540e81576c15",
+   "bytes": 12537
+  },
+  {
+   "path": "teacher_70b/legal_logits_processor.py",
+   "sha256": "4d5ab1be2c3fc1bb55c3db40122a01b4d08e21d678a68664e67cd15d7fe48fb4",
+   "bytes": 8372
+  },
+  {
+   "path": "teacher_70b/generate_70b_master_traces.py",
+   "sha256": "f5437c0c18d9f0cc6d06f7cd0c4e47de0f4149e10c13c6d3080970fe0ed0ab68",
+   "bytes": 27988
+  },
+  {
+   "path": "teacher_70b/validate_70b_master_traces.py",
+   "sha256": "c02782ca947ff5ba4900dea90f32a948844f9f1c6fc9a9ef4d8cf4a28397e5b2",
+   "bytes": 12948
+  },
+  {
+   "path": "teacher_70b/report_70b_teacher.py",
+   "sha256": "a65b8db51c3e0874741828b5bd0780a18d6f5b8537800efbfaa497a34a9d741a",
+   "bytes": 10998
+  },
+  {
+   "path": "teacher_70b/compile_70b_sft.py",
+   "sha256": "027923c20cd2ff05682c81db8fa1c9576531f5ebe7047686b52efc730b43645a",
+   "bytes": 5854
+  },
+  {
+   "path": "teacher_70b/validate_70b_sft.py",
+   "sha256": "6cf46634c610bbba0389cbdb83d3bf1b0f70643f236e48c5de5b9748daf73308",
+   "bytes": 10855
+  },
+  {
+   "path": "teacher_70b/freeze_70b_sft.py",
+   "sha256": "a9c5428ace41b7952ff9bb942aaa777e70c2b341b374767d2fb0b5cd544336ee",
+   "bytes": 6129
+  }
+ ],
+ "code_state": {
+  "git_commit": null,
+  "git_dirty": null,
+  "note": "not a git repository"
+ },
+ "job_s70_ready_paths": {
+  "train": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/train.jsonl",
+  "val": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_70b_v1/llama31_70b_instruct/val.jsonl"
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "version": "movie_70b_teacher_sft_v1",
+ "created_utc": "2026-09-13T06:23:53+00:00",
+ "execution_root": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie",
+ "master_trace_schema": "movie_master_trace_v1",
+ "sft_schema": "movie_sft_v1",
+ "sft_compiler": "compile_sft_dataset_v1",
+ "sft_compiler_70b": "compile_70b_sft_v1",
+ "prompt_template_sha256": "6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68",
+ "teacher": {
+  "name": "llama31_70b_instruct",
+  "model": "meta-llama/Llama-3.1-70B-Instruct",
+  "revision": "1605565b47bb9346c5515c34102e054115b4f98b",
+  "seed": 0,
+  "snapshot_dir": "/path/to/home/.cache/huggingface/hub/models--meta-llama--Llama-3.1-70B-Instruct/snapshots/1605565b47bb9346c5515c34102e054115b4f98b",
+  "engine": {
+   "backend": "vllm",
+   "tensor_parallel_size": 4,
+   "dtype": "bfloat16",
+   "max_model_len": 5120,
+   "gpu_memory_utilization": 0.9,
+   "max_num_seqs": 128,
+   "enable_prefix_caching": true,
+   "enforce_eager": false,
+   "constraint_engine": "trie_logits_processor",
+   "local_files_only": true
+  },
+  "decoding": {
+   "do_sample": false,
+   "temperature": 0.0,
+   "seed": 0,
+   "question_max_tokens": 48,
+   "final_max_tokens": 32,
+   "question_constraint": "choice",
+   "final_constraint": "choice",
+   "chat_template": "model_default",
+   "add_generation_prompt": true
+  },
+  "user_model": "deterministic",
+  "diagnostics": {
+   "n_particles": 200000,
+   "seed": 0,
+   "tau": 0.1,
+   "workers": 32
+  }
+ },
+ "teacher_config": {
+  "path": "teacher_70b/configs/llama31_70b_instruct_teacher.yaml",
+  "sha256": "d7f3decf5c7bd7307d40faab67af7ef7dd520a9a2fe89c2508864154f26811b5",
+  "bytes": 5637
+ },
+ "active_bank": {
+  "bank_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/episode_bank_main",
+  "bank_name": "main",
+  "bank_dirname": "episode_bank_main",
+  "bank_manifest_path": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/episode_bank_main/bank_manifest.json",
+  "bank_manifest_hash": "2fbd73ca081c5c61c5b93b3e5d5091599acc115f5bdcf4febc03fc09ad57315c",
+  "bank_manifest_sha256_field": "41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b",
+  "num_episodes": 4400,
+  "num_unique_theta": 4400,
+  "splits": {
+   "train": 3600,
+   "val": 400,
+   "synthetic_test": 400
+  }
+ },
+ "episode_bank_hash": "2fbd73ca081c5c61c5b93b3e5d5091599acc115f5bdcf4febc03fc09ad57315c",
+ "official_test_manifest": {
+  "path": "data/movie_recommendation/official_test_manifest.json",
+  "sha256": "41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b",
+  "bytes": 4907872
+ },
+ "prompts": [
+  {
+   "path": "prompts/movie_recommendation_instruction.txt",
+   "sha256": "2bd42f3dc6f8cc9d5da69aeb612fe4d64ebc2edf03c1f9609357e1715e49544b",
+   "bytes": 995
+  },
+  {
+   "path": "prompts/movie_recommendation_last_turn_prompt.txt",
+   "sha256": "dc7f3aa8ab607bca9bb6d9c68e8528ea3585086f1747e25f9fbcb1fb0577f1bb",
+   "bytes": 207
+  }
+ ],
+ "bank_files": [
+  {
+   "path": "data/movie_recommendation/episode_bank_main/train.jsonl",
+   "sha256": "24f9a50266dbe03cedc5d34ff1d750e07c61fe828b3569ee292dd63f1c2c6557",
+   "bytes": 18304589,
+   "rows": 3600
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/val.jsonl",
+   "sha256": "5f7d272246f0343ac78fca00a34e2fac6b7c2daa62171335007cde297e6acc9d",
+   "bytes": 2030091,
+   "rows": 400
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/synthetic_test.jsonl",
+   "sha256": "870def70a40d52c9d9e3dfafcfde72c9e967f50e81bc12e6fa53d7b67afa1306",
+   "bytes": 2035321,
+   "rows": 400
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/bank_manifest.json",
+   "sha256": "2fbd73ca081c5c61c5b93b3e5d5091599acc115f5bdcf4febc03fc09ad57315c",
+   "bytes": 3876
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/title_vocabulary.json",
+   "sha256": "a12ee3c1b2fab54e623a8a86087de19d161ec48f44a537e1b6399e0b6b39c653",
+   "bytes": 15799
+  }
+ ],
+ "master_traces": {
+  "train": {
+   "path": "data/movie_recommendation/master_traces_70b/train/llama31_70b_instruct.jsonl",
+   "sha256": "a87f953edb16002a8c6750f2de8081eb88f4ba14f4b4160950048e503f0f311b",
+   "bytes": 55087983,
+   "rows": 3600
+  },
+  "val": {
+   "path": "data/movie_recommendation/master_traces_70b/val/llama31_70b_instruct.jsonl",
+   "sha256": "a86abdb1506598c424b79f2c8a86b8af156ec9c46b4afa51c38fda3bf1ec7d2e",
+   "bytes": 6111088,
+   "rows": 400
+  },
+  "synthetic_test": {
+   "path": "data/movie_recommendation/master_traces_70b/synthetic_test/llama31_70b_instruct.jsonl",
+   "sha256": "85f52d39f39978079929d1478601a35bf6d3f5dcddea9716297a21dc8dd3985e",
+   "bytes": 6116844,
+   "rows": 400
+  }
+ },
+ "sft": {
+  "train": {
+   "path": "data/movie_recommendation/sft/movie_sft_70b_v1/llama31_70b_instruct/train.jsonl",
+   "sha256": "4247993f0d18646e28381f5b75018f61084a3ec5695c697db3f81202f3f2a7aa",
+   "bytes": 30090589,
+   "rows": 3600
+  },
+  "val": {
+   "path": "data/movie_recommendation/sft/movie_sft_70b_v1/llama31_70b_instruct/val.jsonl",
+   "sha256": "4fe5ff1fc97ac6128092f9a6f57693de661efea017c0f841b087b190ae820eef",
+   "bytes": 3337056,
+   "rows": 400
+  },
+  "stats": {
+   "path": "data/movie_recommendation/sft/movie_sft_70b_v1/llama31_70b_instruct/stats.json",
+   "sha256": "94436f050e425d6de5a3619ebd91ba74f48de89ac42bd6a0376bac8d03f368b8",
+   "bytes": 2162
+  },
+  "compile_summary": {
+   "path": "data/movie_recommendation/sft/movie_sft_70b_v1/compile_summary.json",
+   "sha256": "423e555333c08f241f36c790a0d5b58f6f2816c1514bca020a546086b8b6dcef",
+   "bytes": 2058
+  }
+ },
+ "pre_job_d_frozen": [
+  {
+   "path": "data/movie_recommendation/frozen/movie_pre_job_d_v1_manifest.json",
+   "sha256": "0e0e8d86c9f33b79fcadc2b7379e83a44a58a8f9a885cc2d1d149f70717671f4",
+   "bytes": 15607
+  },
+  {
+   "path": "data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt",
+   "sha256": "fd5db1078aae16ef571e1ff88fa82babe109850147a025c44aa32dd3f01105aa",
+   "bytes": 8168
+  }
+ ],
+ "reports": [
+  {
+   "path": "data/movie_recommendation/sft/movie_sft_70b_v1/sft_qc.json",
+   "sha256": "2c87f32194e63b6321863cb6781818c51176c162b6e5653c056225b0a9dfd73a",
+   "bytes": 5885
+  },
+  {
+   "path": "data/movie_recommendation/sft/movie_sft_70b_v1/llama31_70b_instruct/report.md",
+   "sha256": "0b4463cd9e02c58402dc35cb2e7611b210dfeea7cda8189a1bcfe19434115027",
+   "bytes": 849
+  },
+  {
+   "path": "data/movie_recommendation/master_traces_70b/reports/master_trace_70b_qc.json",
+   "sha256": "7f17f556a38bb06bc15cc7a5abe5c72e86b53b82ba2e2990b1d18d4066fe1322",
+   "bytes": 7781
+  },
+  {
+   "path": "data/movie_recommendation/master_traces_70b/reports/master_trace_70b_report.json",
+   "sha256": "29b0cd862b441dd055cc1701a3871a89a90e50e264cc541140b4159c4b9c17d2",
+   "bytes": 51374
+  },
+  {
+   "path": "data/movie_recommendation/master_traces_70b/reports/master_trace_70b_report.md",
+   "sha256": "788dd3ec613d1f60aa3fe4278d5b1fc9bc7dd7241e60bf7e73331706f576f0af",
+   "bytes": 6575
+  },
+  {
+   "path": "data/movie_recommendation/master_traces_70b/smoke/smoke_report.json",
+   "sha256": "1ff206e69e6f8a8e8325670e7aa1b91cbbe209809b9b48c0255a6f1e60d0788d",
+   "bytes": 6687
+  },
+  {
+   "path": "data/movie_recommendation/master_traces_70b/smoke/smoke_qc.json",
+   "sha256": "8813e373ff3243101cb8194b375a6dd9232eb950a5767b7909692703599b33cd",
+   "bytes": 7219
+  }
+ ],
+ "reused_frozen_code": [
+  {
+   "path": "movie_task.py",
+   "sha256": "3c27592b0f864dcc6d625eb06f4e3efc26f11732701f293c372678f3593df27c",
+   "bytes": 11172
+  },
+  {
+   "path": "movie_environment.py",
+   "sha256": "bd8b61bbf2175cc3ec3a19156548347c0bb42a4235167f17d230b90de9d253a8",
+   "bytes": 6027
+  },
+  {
+   "path": "sft_format.py",
+   "sha256": "28f071c860cb57c561d9898c797d066b863a533f5b51ddd024fa4f638c24ee5c",
+   "bytes": 7538
+  },
+  {
+   "path": "master_trace_schema.py",
+   "sha256": "e8cdb65ab53dfc785bb831bf30a87d7ab042885fa1e333fb82682c48d3bea985",
+   "bytes": 8649
+  },
+  {
+   "path": "particle_eig_diagnostics.py",
+   "sha256": "eca2c7a4e4d2d7f4fc6523626dde8e384fbda7604ac3864669c879c013e988d0",
+   "bytes": 5773
+  },
+  {
+   "path": "compile_sft_dataset.py",
+   "sha256": "61e67378c49cd83cf3e10c08b59098f0500be7e050e793aa81906a8705df4e89",
+   "bytes": 4919
+  },
+  {
+   "path": "validate_sft_dataset.py",
+   "sha256": "21b8f4b8753322e287a199d7621c0a6e15f014e12e28fe6e25d6911022a1da09",
+   "bytes": 12125
+  },
+  {
+   "path": "validate_master_traces.py",
+   "sha256": "a19250266b30e32fdbc99b1569921046f6c7e0b38e198b7b2bb4f9a8c3ad5200",
+   "bytes": 11774
+  },
+  {
+   "path": "report_sft_dataset.py",
+   "sha256": "cfbaba1412116ff00922d1347b349767c6fc94c247de0538eee5410bcd99b52b",
+   "bytes": 8619
+  }
+ ],
+ "teacher_code": [
+  {
+   "path": "teacher_70b/common.py",
+   "sha256": "04ad0bda16bbee252b75cc6e160bc29f0fa05b55e4425e76be58409f7920c13f",
+   "bytes": 8131
+  },
+  {
+   "path": "teacher_70b/structured_decoding.py",
+   "sha256": "f90b731d78d216e8a6ca3a8ee30b4608fde5b6d8f0005725c285d7d0dc802ad5",
+   "bytes": 5715
+  },
+  {
+   "path": "teacher_70b/teacher_backends.py",
+   "sha256": "618da01087f65ba86d86dafffb3e66ce07dcdaf0ca2f19716ffc6c1dc939f814",
+   "bytes": 14176
+  },
+  {
+   "path": "teacher_70b/legal_logits_processor.py",
+   "sha256": "4d5ab1be2c3fc1bb55c3db40122a01b4d08e21d678a68664e67cd15d7fe48fb4",
+   "bytes": 8372
+  },
+  {
+   "path": "teacher_70b/generate_70b_master_traces.py",
+   "sha256": "b13903704af20383dc238e471998ff59a87f9d019473903a1dbe3cbbf4ecd4f6",
+   "bytes": 37121
+  },
+  {
+   "path": "teacher_70b/diagnose_70b_traces.py",
+   "sha256": "1d8a85d8230e0b8dc57078a68a989b203a8a30fd360253a1b48838ba66035b2f",
+   "bytes": 4364
+  },
+  {
+   "path": "teacher_70b/validate_70b_master_traces.py",
+   "sha256": "483336e79ded71f0e3b1fce9c32689cfa494efd3ba05678ac80419151a1d8536",
+   "bytes": 19675
+  },
+  {
+   "path": "teacher_70b/report_70b_teacher.py",
+   "sha256": "78edcb405243ace863f11ffd011d18012e5ad669f25059898a502a016f68dd8d",
+   "bytes": 14593
+  },
+  {
+   "path": "teacher_70b/compile_70b_sft.py",
+   "sha256": "4829bce1cf4afd01ca952ec1de15941964a8dd356a3c0bcbabbcb487aac015c2",
+   "bytes": 6720
+  },
+  {
+   "path": "teacher_70b/validate_70b_sft.py",
+   "sha256": "f9bbb53447626ba7a51afdb96e60e04824a17df386dc63c00f97deaadd0bb133",
+   "bytes": 6770
+  },
+  {
+   "path": "teacher_70b/freeze_70b_sft.py",
+   "sha256": "ede9623a5ce0d0c57fe64d6681b3d02aff4f90444d16bf4b2f4312b4590852d9",
+   "bytes": 7164
+  }
+ ],
+ "code_state": {
+  "git_commit": null,
+  "git_dirty": null,
+  "note": "not a git repository"
+ },
+ "pre_job_d_manifest_sha256": "0e0e8d86c9f33b79fcadc2b7379e83a44a58a8f9a885cc2d1d149f70717671f4",
+ "job_s70_ready_paths": {
+  "train": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_70b_v1/llama31_70b_instruct/train.jsonl",
+  "val": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_70b_v1/llama31_70b_instruct/val.jsonl"
+ }
+}

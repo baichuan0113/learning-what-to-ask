@@ -1,0 +1,168 @@
+{
+ "sources": {
+  "diagnostic_comparison": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/diag_constrained_attempt/rebuttal_official100_llama31_8b_seed1/elbo_eig_student_v2_seed1/comparison.json",
+  "action_only_episodes": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama31_8b_seed1/elbo_eig_action_only_student_seed1/episodes",
+  "evaluator_paired_comparison": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama31_8b_seed1/paired_comparison.json"
+ },
+ "contrasts": [
+  {
+   "name": "re-decoded B minus official B (seed-1 scratchpad student)",
+   "n": 100,
+   "attempts": {
+    "mean_b": 8.27,
+    "mean_a": 18.24,
+    "diff_b_minus_a": -9.97,
+    "bootstrap": {
+     "mean": -9.97,
+     "ci_low": -13.37,
+     "ci_high": -6.63,
+     "n": 100,
+     "n_boot": 10000,
+     "seed": 0,
+     "level": 0.95
+    },
+    "b_fewer": 28,
+    "b_more": 1,
+    "tie": 71,
+    "wilcoxon": {
+     "p_value": 2.0421793064910522e-05,
+     "n_nonzero": 29,
+     "method": "scipy.stats.wilcoxon two-sided on non-zero paired differences"
+    }
+   },
+   "success_at_3": {
+    "rate_b": 0.77,
+    "rate_a": 0.55,
+    "diff_b_minus_a": 0.22,
+    "bootstrap": {
+     "mean": 0.22,
+     "ci_low": 0.14,
+     "ci_high": 0.31,
+     "n": 100,
+     "n_boot": 10000,
+     "seed": 0,
+     "level": 0.95
+    },
+    "discordant_b_only": 23,
+    "discordant_a_only": 1,
+    "mcnemar": {
+     "n_b_only": 23,
+     "n_a_only": 1,
+     "n_discordant": 24,
+     "p_value": 2.9802322387695312e-06,
+     "method": "scipy.stats.binomtest exact binomial (two-sided) on discordant pairs"
+    }
+   },
+   "solved": {
+    "b": 85,
+    "a": 58
+   }
+  },
+  {
+   "name": "re-decoded B minus unconstrained A (seed 1)",
+   "n": 100,
+   "attempts": {
+    "mean_b": 8.27,
+    "mean_a": 20.75,
+    "diff_b_minus_a": -12.48,
+    "bootstrap": {
+     "mean": -12.48,
+     "ci_low": -17.06025,
+     "ci_high": -7.85,
+     "n": 100,
+     "n_boot": 10000,
+     "seed": 0,
+     "level": 0.95
+    },
+    "b_fewer": 75,
+    "b_more": 16,
+    "tie": 9,
+    "wilcoxon": {
+     "p_value": 1.071561232151706e-08,
+     "n_nonzero": 91,
+     "method": "scipy.stats.wilcoxon two-sided on non-zero paired differences"
+    }
+   },
+   "success_at_3": {
+    "rate_b": 0.77,
+    "rate_a": 0.13,
+    "diff_b_minus_a": 0.64,
+    "bootstrap": {
+     "mean": 0.64,
+     "ci_low": 0.52,
+     "ci_high": 0.75,
+     "n": 100,
+     "n_boot": 10000,
+     "seed": 0,
+     "level": 0.95
+    },
+    "discordant_b_only": 69,
+    "discordant_a_only": 5,
+    "mcnemar": {
+     "n_b_only": 69,
+     "n_a_only": 5,
+     "n_discordant": 74,
+     "p_value": 1.8345664258432237e-15,
+     "method": "scipy.stats.binomtest exact binomial (two-sided) on discordant pairs"
+    }
+   },
+   "solved": {
+    "b": 85,
+    "a": 58
+   }
+  },
+  {
+   "name": "official B minus unconstrained A (seed 1; check)",
+   "n": 100,
+   "attempts": {
+    "mean_b": 18.24,
+    "mean_a": 20.75,
+    "diff_b_minus_a": -2.51,
+    "bootstrap": {
+     "mean": -2.51,
+     "ci_low": -7.750249999999999,
+     "ci_high": 2.69,
+     "n": 100,
+     "n_boot": 10000,
+     "seed": 0,
+     "level": 0.95
+    },
+    "b_fewer": 51,
+    "b_more": 30,
+    "tie": 19,
+    "wilcoxon": {
+     "p_value": 0.03682860438513603,
+     "n_nonzero": 81,
+     "method": "scipy.stats.wilcoxon two-sided on non-zero paired differences"
+    }
+   },
+   "success_at_3": {
+    "rate_b": 0.55,
+    "rate_a": 0.13,
+    "diff_b_minus_a": 0.42,
+    "bootstrap": {
+     "mean": 0.42,
+     "ci_low": 0.3,
+     "ci_high": 0.54,
+     "n": 100,
+     "n_boot": 10000,
+     "seed": 0,
+     "level": 0.95
+    },
+    "discordant_b_only": 49,
+    "discordant_a_only": 7,
+    "mcnemar": {
+     "n_b_only": 49,
+     "n_a_only": 7,
+     "n_discordant": 56,
+     "p_value": 7.455210310203242e-09,
+     "method": "scipy.stats.binomtest exact binomial (two-sided) on discordant pairs"
+    }
+   },
+   "solved": {
+    "b": 58,
+    "a": 58
+   }
+  }
+ ]
+}

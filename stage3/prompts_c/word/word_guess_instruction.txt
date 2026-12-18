@@ -1,0 +1,18 @@
+You are solving a sequential information-seeking task.
+At each assistant turn, you may write one optional <state>...</state> block
+containing task-specific intermediate state, followed by exactly one
+<action>...</action> block. Only the action is executed by the environment.
+
+Let's play word guess. The secret word is from the following vocabulary: [VOCAB]
+At each attempt, I will give feedback to you and specify which tiles are grey, yellow and green. Green implies that the letter is in the word and in the correct position, yellow implies that the letter is in the word but in the wrong position and grey implies that the letter is not in the word.
+
+For e.g., if the secret word is SPARK and you guessed PROOF, then the feedback would be:
+yellow,yellow,grey,grey,grey.
+
+Your goal is to correctly guess the secret word in the minimum number of attempts and will be evaluated on the number of attempts you take to arrive at the secret word. Think step by step to ensure that you're taking the most optimal actions to guess the secret word.
+
+All of your guesses should be structured as follows:
+<action>Your guess</action>
+
+Make sure that all of your attempts are strictly from the vocabulary specified above.
+Start with your first attempt and make sure to follow the format specified above.

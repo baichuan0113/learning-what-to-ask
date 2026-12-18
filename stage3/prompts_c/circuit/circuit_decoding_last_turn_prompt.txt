@@ -1,0 +1,3 @@
+Your query budget is exhausted. Submit your final answer now.
+
+Give the complete truth tables of circuits A, B and C as one 24-bit string inside <action>...</action>: bits 1-8 are the outputs of circuit A on inputs (x0,x1,x2) = 000, 001, 010, 011, 100, 101, 110, 111 in that order, bits 9-16 are the outputs of circuit B on the same inputs, and bits 17-24 are the outputs of circuit C. For example, <action>000000000000000000000000</action> would mean that every circuit outputs 0 on every input. Respond with exactly one <action>...</action> tag (after an optional <state>...</state> block) and nothing else.

@@ -1,0 +1,172 @@
+{
+ "version": "circuit_sft_v2",
+ "created_utc": "2026-09-19T17:02:58+00:00",
+ "execution_root": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle",
+ "master_trace_schema": "circuit_master_trace_v1",
+ "sft_schema": "circuit_sft_v2",
+ "sft_compiler": "compile_sft_dataset_v2",
+ "prompt_template_sha256": "3da7451fe392af044c529b8d911aef5cb4063969a1acfcb1b6f6fd09b2eed84f",
+ "prompts": {
+  "instruction_sha256": "a6844b0055bc90cec2f2d1738fdb222f471cf89edd225d751a2e43135a237d95",
+  "last_turn_sha256": "badbcea685f5f646e576dc481c8a0dd630e0193b847096ffbfab2671b7dd3027"
+ },
+ "v1_frozen_manifest_sha256": "8d4b5f205c8d5bb17a5396e78808f11de86a6ebe87e13211546f8276f58186c5",
+ "v1_frozen_files_verified": 43,
+ "code": [
+  {
+   "path": "sft_format_v2.py",
+   "sha256": "40ced3a06b69d770fba4fcd27b9138dd68bc1b15125796571ac561c901542ee8",
+   "bytes": 6864
+  },
+  {
+   "path": "belief_replay.py",
+   "sha256": "24cc03a2a7d03e603ac08f1e2173fd29bf83b29af702e633e84a567f792c3d8b",
+   "bytes": 4935
+  },
+  {
+   "path": "compile_sft_dataset_v2.py",
+   "sha256": "108378d8f3c37638172146f3689c4d3384ce998ba41e681154af5ae1adf6a302",
+   "bytes": 6776
+  },
+  {
+   "path": "validate_sft_dataset_v2.py",
+   "sha256": "764f69cfe7838801922d28cbc8215f1df2c2df91ebcb7e722be67ede531fbb12",
+   "bytes": 12706
+  },
+  {
+   "path": "freeze_v2.py",
+   "sha256": "5499760c6f78a95198361e823bedb9ca7e04223cc31c7b4e51cc3c839562b1a5",
+   "bytes": 5431
+  },
+  {
+   "path": "training/train_sft_v2.py",
+   "sha256": "ebb7ae7e85218a7f38d1d1041b7ce95b015b46efd68eecbbb04a9136844def00",
+   "bytes": 2119
+  },
+  {
+   "path": "training/validate_training_setup_v2.py",
+   "sha256": "358ce40dd145431b037010cb7f91d7ed00537ace7b68df8cf238116084e2431d",
+   "bytes": 764
+  },
+  {
+   "path": "training/post_train_checks_v2.py",
+   "sha256": "b472a2558910589d0d8a1813f6350daf5d2198c1eaa15e38d28430e2ac9cf58c",
+   "bytes": 5763
+  },
+  {
+   "path": "prompts_v2/circuit_decoding_instruction.txt",
+   "sha256": "a6844b0055bc90cec2f2d1738fdb222f471cf89edd225d751a2e43135a237d95",
+   "bytes": 1508
+  },
+  {
+   "path": "prompts_v2/circuit_decoding_last_turn_prompt.txt",
+   "sha256": "badbcea685f5f646e576dc481c8a0dd630e0193b847096ffbfab2671b7dd3027",
+   "bytes": 839
+  },
+  {
+   "path": "circuit_validation.py",
+   "sha256": "d85faf8f4b0947ad4c092b1a01cc1509b0368d5cf9509ee2878dff4d6fe09106",
+   "bytes": 19998
+  },
+  {
+   "path": "circuit_hypotheses.py",
+   "sha256": "053b1af828b7b4b270c7eb5878ccc846db97f6685fc69c599ca81742371ade9f",
+   "bytes": 14119
+  },
+  {
+   "path": "sft_format.py",
+   "sha256": "3a14b26a0072d379e681a14386d67baebe1367a7e9cf6d960599af3911e9253a",
+   "bytes": 4848
+  }
+ ],
+ "sft": {
+  "elbo_eig/train": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/elbo_eig/train.jsonl",
+   "sha256": "2cb066be4eb91ec8ebaa2ccd885cc7b0bf109d5d65eaa49a3bdd44d45848c44b",
+   "bytes": 27110347,
+   "rows": 3397
+  },
+  "elbo_eig/val": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/elbo_eig/val.jsonl",
+   "sha256": "29c59b76200891e05f6d7a0b889bad2928c377642c337a75132cacf753afa6fe",
+   "bytes": 3470320,
+   "rows": 435
+  },
+  "elbo_eig/stats": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/elbo_eig/stats.json",
+   "sha256": "a240a1c831379032177cc9417349c6592063cd616508594e092941e3997c4f48",
+   "bytes": 2136
+  },
+  "elbo_random/train": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/elbo_random/train.jsonl",
+   "sha256": "06d160b9825458fcb4f79dad0f14b5bbf71a848a7ff1fc190213cc4fad209f1c",
+   "bytes": 27121838,
+   "rows": 3397
+  },
+  "elbo_random/val": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/elbo_random/val.jsonl",
+   "sha256": "94db52d47af07b1307b1cd61f67f26115aabb60b4c4b31a635669195acea3db0",
+   "bytes": 3471789,
+   "rows": 435
+  },
+  "elbo_random/stats": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/elbo_random/stats.json",
+   "sha256": "a545ce004fb4bada33b46a4991735a784ee4341b42b81754c251706553e584ac",
+   "bytes": 2211
+  },
+  "exact_bayes_eig/train": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/exact_bayes_eig/train.jsonl",
+   "sha256": "56e387a9b84648681efae0fc96c71e70b086057e7627fe6d90ab7d940b70d645",
+   "bytes": 27134126,
+   "rows": 3397
+  },
+  "exact_bayes_eig/val": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/exact_bayes_eig/val.jsonl",
+   "sha256": "c6f8e85675b60650e8d9b86530cb4f18a52cc8aee6c4de059d2241932aa7538b",
+   "bytes": 3473365,
+   "rows": 435
+  },
+  "exact_bayes_eig/stats": {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/exact_bayes_eig/stats.json",
+   "sha256": "e1ebed0aa2d5c72311e2f2cf637a5a180eb0c0ebc7ea53bb88bb1e80b3d178c7",
+   "bytes": 2171
+  }
+ },
+ "reports": [
+  {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/sft_qc_v2.json",
+   "sha256": "02d2fb7c441c1bb40a573a088c7cca2e7e3f44a671f784d2139ba06bcd91315b",
+   "bytes": 5897
+  },
+  {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/report_v2.md",
+   "sha256": "7fa595e2404843342f832a80b3c4135b189d680abbfdc84a00536a6ec71f4ca3",
+   "bytes": 3681
+  },
+  {
+   "path": "data/circuit_decoding/sft/circuit_sft_v2/compile_summary.json",
+   "sha256": "b173a600bec5f81c1bef38947cdc9e2bfb07c3b948903439ae5893e2a2e8531c",
+   "bytes": 4808
+  }
+ ],
+ "v1_freeze": [
+  {
+   "path": "data/circuit_decoding/frozen/circuit_pre_job_d_v1_manifest.json",
+   "sha256": "8d4b5f205c8d5bb17a5396e78808f11de86a6ebe87e13211546f8276f58186c5",
+   "bytes": 9875
+  },
+  {
+   "path": "data/circuit_decoding/frozen/circuit_pre_job_d_v1_sha256.txt",
+   "sha256": "bf9baec9922f2759cc6008b3bb00df7679fe73cf319e1371b5baceba9b0f2cdc",
+   "bytes": 4881
+  }
+ ],
+ "job_ready_paths": {
+  "elbo_eig/train": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_v2/elbo_eig/train.jsonl",
+  "elbo_eig/val": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_v2/elbo_eig/val.jsonl",
+  "elbo_random/train": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_v2/elbo_random/train.jsonl",
+  "elbo_random/val": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_v2/elbo_random/val.jsonl",
+  "exact_bayes_eig/train": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_v2/exact_bayes_eig/train.jsonl",
+  "exact_bayes_eig/val": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/data/circuit_decoding/sft/circuit_sft_v2/exact_bayes_eig/val.jsonl"
+ }
+}

@@ -1,0 +1,1 @@
+../stage2/rebuttal/scripts/generated/reb_train_movie_elbo_eig_qwen3_8b_lora_seed0.sbatch

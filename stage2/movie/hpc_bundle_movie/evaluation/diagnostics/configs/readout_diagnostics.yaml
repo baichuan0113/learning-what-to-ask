@@ -1,0 +1,42 @@
+# Read-out diagnostics for the six official-1000 conditions (agent proposal 2026-09-13, user: "run diagnostics 1 and 2
+# right after M-E finishes and generate a report").  Paths relative to hpc_bundle_movie/.
+#   D2 teacher-prefix read-out : student sees a teacher's 10 questions + answers, produces only the recommendation
+#   D1 attribute-swap probe    : same transcript, unseen attribute rows permuted among the (unchanged) titles
+# Model / adapters / decoding: the frozen official evaluation config (one greedy config for every condition).
+experiment_name: movie_readout_diagnostics_seed0
+official_eval_config: evaluation/official/configs/official1000_6cond.yaml
+official_eval_output_dir: outputs/stage2_movie/eval_official1000_6cond_seed0      # must be COMPLETE (overall_results.json)
+output_dir: outputs/stage2_movie/readout_diagnostics_seed0
+
+bank_dir: data/movie_recommendation/episode_bank_main
+traces_dir: data/movie_recommendation/master_traces
+traces_70b_dir: data/movie_recommendation/master_traces_70b
+synthetic_split: synthetic_test                      # 400 held-out synthetic rows, traces of all five teachers exist
+bayesian_teachers: [elbo_eig, elbo_random, elbo_unc, particle_bayes_eig]
+
+# prefix sources per condition: the student's own teacher (base: none; 70B student: synthetic rows only, no 70B
+# rollouts on the official rows) and the Particle-Bayes+EIG teacher (the most informative questions) for everyone
+prefix_sources: [own_teacher, particle_bayes_eig]
+prefix_synthetic:
+  enabled: true
+  rows: 400
+prefix_official:
+  enabled: true
+  rows: 1000
+  rollout_seed_stride: 10000                          # seed = stride * row_idx, as stage1_regression.py part C
+  expected_teacher_success:                           # data/movie_recommendation/teacher_reference/report.md (M-A 523630)
+    elbo_eig: 0.410
+    elbo_random: 0.373
+    elbo_unc: 0.428
+    particle_bayes_eig: 0.562
+  tolerance: 0.01
+
+swap:
+  rows: 200                                           # official rows 0..199 (4 score tables x 50 users)
+  permutation_seeds: [1]                              # derangement of the 40 unseen attribute rows, per row; plus identity
+  transcript_sources: [own_official_run, particle_bayes_eig]
+
+oracle:                                               # reference posterior (particle_eig_diagnostics), Bayes-optimal
+  n_particles: 200000                                 # recommendation for Success@10 = posterior mode of "best unseen"
+  seed: 0
+  tau: 0.1

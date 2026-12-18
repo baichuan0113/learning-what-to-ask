@@ -1,0 +1,438 @@
+{
+ "version": "v1",
+ "created_utc": "2026-09-13T03:14:37+00:00",
+ "execution_root": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie",
+ "master_trace_schema": "movie_master_trace_v1",
+ "sft_schema": "movie_sft_v1",
+ "active_bank": {
+  "bank_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/episode_bank_main",
+  "bank_name": "main",
+  "bank_dirname": "episode_bank_main",
+  "bank_manifest_path": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/episode_bank_main/bank_manifest.json",
+  "bank_manifest_hash": "2fbd73ca081c5c61c5b93b3e5d5091599acc115f5bdcf4febc03fc09ad57315c",
+  "bank_manifest_sha256_field": "41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b",
+  "num_episodes": 4400,
+  "num_unique_theta": 4400,
+  "splits": {
+   "train": 3600,
+   "val": 400,
+   "synthetic_test": 400
+  }
+ },
+ "official_test_manifest": {
+  "path": "data/movie_recommendation/official_test_manifest.json",
+  "sha256": "41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b",
+  "bytes": 4907872
+ },
+ "prompt_template_sha256": "6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68",
+ "prompts": [
+  {
+   "path": "prompts/movie_recommendation_instruction.txt",
+   "sha256": "2bd42f3dc6f8cc9d5da69aeb612fe4d64ebc2edf03c1f9609357e1715e49544b",
+   "bytes": 995
+  },
+  {
+   "path": "prompts/movie_recommendation_last_turn_prompt.txt",
+   "sha256": "dc7f3aa8ab607bca9bb6d9c68e8528ea3585086f1747e25f9fbcb1fb0577f1bb",
+   "bytes": 207
+  }
+ ],
+ "teacher_source_files": [
+  {
+   "path": "mtp_validation.py",
+   "sha256": "dd3001df2722f2135adae0a7cfb7dfe36ac24235a5b59f6e6c063aa46e4c5f7f",
+   "bytes": 14072
+  },
+  {
+   "path": "constrained_elbo.py",
+   "sha256": "f736af8dc2a000c98513a9c63299012844531a95b6eb4ba3283301a441cafbee",
+   "bytes": 5255
+  },
+  {
+   "path": "run_experiment.py",
+   "sha256": "628747ed6207df0160bb23c5ee690d56334e6ad44101246d2d9c86757336f380",
+   "bytes": 17411
+  },
+  {
+   "path": "latent_pref/__init__.py",
+   "sha256": "e8777576882091b73549c2838bc2ba2ccd53e0436459970db06565724b905870",
+   "bytes": 1598
+  },
+  {
+   "path": "latent_pref/active.py",
+   "sha256": "8785548774ec9108da22a8cd2a6089203286f2391b07074cd56cf3628b7b02ab",
+   "bytes": 4586
+  },
+  {
+   "path": "latent_pref/variational.py",
+   "sha256": "def08ad4ce63e8f19c6869c16f9a9bcf0a87cd5c019f335876f1b4388f0855a7",
+   "bytes": 2575
+  },
+  {
+   "path": "latent_pref/likelihoods.py",
+   "sha256": "67970e446f83c14dd02def2aa4aece14a59b07b634e5163c482cc4d3e009d894",
+   "bytes": 3631
+  },
+  {
+   "path": "latent_pref/inference.py",
+   "sha256": "670e4678017cf0d9248ac3f9bcbcb6abd118bf5697a7cca1ed5d25616912083e",
+   "bytes": 7845
+  },
+  {
+   "path": "teacher_adapter.py",
+   "sha256": "d5b1da85e5ac1b4f47c8ea08e74aa576856c362d1c023864bdbeb3c01ea43b5a",
+   "bytes": 9736
+  },
+  {
+   "path": "movie_environment.py",
+   "sha256": "bd8b61bbf2175cc3ec3a19156548347c0bb42a4235167f17d230b90de9d253a8",
+   "bytes": 6027
+  },
+  {
+   "path": "movie_task.py",
+   "sha256": "3c27592b0f864dcc6d625eb06f4e3efc26f11732701f293c372678f3593df27c",
+   "bytes": 11172
+  },
+  {
+   "path": "particle_eig_diagnostics.py",
+   "sha256": "eca2c7a4e4d2d7f4fc6523626dde8e384fbda7604ac3864669c879c013e988d0",
+   "bytes": 5773
+  }
+ ],
+ "pipeline_files": [
+  {
+   "path": "movie_generator.py",
+   "sha256": "7c775b8b5900587665eabdf2c6aa01ac123468afd0980d795b79d57eb3389328",
+   "bytes": 12597
+  },
+  {
+   "path": "validate_episode.py",
+   "sha256": "c38f8f7d401b2783c33ed6bac2284f3ece18c3b5a9373681e49b2b04ad698102",
+   "bytes": 7419
+  },
+  {
+   "path": "report_episode_bank.py",
+   "sha256": "08e7b73351310a71125801365ca3870156438bb3c7f7b8c419e0f422bc4d1288",
+   "bytes": 10754
+  },
+  {
+   "path": "generate_episode_bank.py",
+   "sha256": "a283c16437c3b2fef3762dde5c284467edc4051945e4542da7566839c1e746a5",
+   "bytes": 4444
+  },
+  {
+   "path": "master_trace_schema.py",
+   "sha256": "e8cdb65ab53dfc785bb831bf30a87d7ab042885fa1e333fb82682c48d3bea985",
+   "bytes": 8649
+  },
+  {
+   "path": "generate_master_traces.py",
+   "sha256": "96ce39b2e2c5e4ccf55e2aad7b1c8f03f4e05fb05353a1b9a99ae07506aaa3c5",
+   "bytes": 8958
+  },
+  {
+   "path": "validate_master_traces.py",
+   "sha256": "a19250266b30e32fdbc99b1569921046f6c7e0b38e198b7b2bb4f9a8c3ad5200",
+   "bytes": 11774
+  },
+  {
+   "path": "report_master_traces.py",
+   "sha256": "af3466ab7aa5d782770fa4c92aa319f7cc0c2962cace45f351ce919e1544099e",
+   "bytes": 9286
+  },
+  {
+   "path": "stage1_regression.py",
+   "sha256": "597741d789fd33e4e9e8065d6918d7eeafbfc4d1167b73152b0d3a46ca94c8fa",
+   "bytes": 13139
+  },
+  {
+   "path": "sft_format.py",
+   "sha256": "28f071c860cb57c561d9898c797d066b863a533f5b51ddd024fa4f638c24ee5c",
+   "bytes": 7538
+  },
+  {
+   "path": "compile_sft_dataset.py",
+   "sha256": "61e67378c49cd83cf3e10c08b59098f0500be7e050e793aa81906a8705df4e89",
+   "bytes": 4919
+  },
+  {
+   "path": "validate_sft_dataset.py",
+   "sha256": "21b8f4b8753322e287a199d7621c0a6e15f014e12e28fe6e25d6911022a1da09",
+   "bytes": 12125
+  },
+  {
+   "path": "report_sft_dataset.py",
+   "sha256": "cfbaba1412116ff00922d1347b349767c6fc94c247de0538eee5410bcd99b52b",
+   "bytes": 8619
+  },
+  {
+   "path": "freeze_pre_job_d.py",
+   "sha256": "e445dd0a3370d7d00e26496c15bb08586512d2656698fbe8c03bcf066d33df79",
+   "bytes": 6163
+  },
+  {
+   "path": "pre_job_d_report.py",
+   "sha256": "cd4851c63f3af79d14af79a57e6eb35136282947708d6220ecdb82b5c384d1ba",
+   "bytes": 8992
+  },
+  {
+   "path": "run_pre_job_d_pipeline.sh",
+   "sha256": "38a1a0ef90fbe0e653fcc75be388505b12f1cf84415f55b5d2a3746cf8595501",
+   "bytes": 6667
+  }
+ ],
+ "bank_files": [
+  {
+   "path": "data/movie_recommendation/episode_bank_main/train.jsonl",
+   "sha256": "24f9a50266dbe03cedc5d34ff1d750e07c61fe828b3569ee292dd63f1c2c6557",
+   "bytes": 18304589,
+   "rows": 3600
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/val.jsonl",
+   "sha256": "5f7d272246f0343ac78fca00a34e2fac6b7c2daa62171335007cde297e6acc9d",
+   "bytes": 2030091,
+   "rows": 400
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/synthetic_test.jsonl",
+   "sha256": "870def70a40d52c9d9e3dfafcfde72c9e967f50e81bc12e6fa53d7b67afa1306",
+   "bytes": 2035321,
+   "rows": 400
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/bank_manifest.json",
+   "sha256": "2fbd73ca081c5c61c5b93b3e5d5091599acc115f5bdcf4febc03fc09ad57315c",
+   "bytes": 3876
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/title_vocabulary.json",
+   "sha256": "a12ee3c1b2fab54e623a8a86087de19d161ec48f44a537e1b6399e0b6b39c653",
+   "bytes": 15799
+  }
+ ],
+ "master_traces": {
+  "train/elbo_eig": {
+   "path": "data/movie_recommendation/master_traces/train/elbo_eig.jsonl",
+   "sha256": "6b0635dfb093dab6ca0913d3003ae452846a6dca89f30bcd16aad9ee1ab1a421",
+   "bytes": 33619744,
+   "rows": 3600
+  },
+  "train/elbo_random": {
+   "path": "data/movie_recommendation/master_traces/train/elbo_random.jsonl",
+   "sha256": "32e15f7f15aab45b8421a1130ee7071d7a7ae739baa9e9e1f2c6e52d01e1bb27",
+   "bytes": 33707245,
+   "rows": 3600
+  },
+  "train/elbo_unc": {
+   "path": "data/movie_recommendation/master_traces/train/elbo_unc.jsonl",
+   "sha256": "9e66d19753c3cf9d97bacb20712714eb4e484a777a16c8042a81607e79fc59c9",
+   "bytes": 33730523,
+   "rows": 3600
+  },
+  "train/particle_bayes_eig": {
+   "path": "data/movie_recommendation/master_traces/train/particle_bayes_eig.jsonl",
+   "sha256": "39c55e5c817b1abca97c89eb9f17fcb1138f8e2a32e9d2605ebef2063d7af6eb",
+   "bytes": 32760652,
+   "rows": 3600
+  },
+  "val/elbo_eig": {
+   "path": "data/movie_recommendation/master_traces/val/elbo_eig.jsonl",
+   "sha256": "70e6651f9dc4776b7db12a93aa7437c3237ba1f3107e4657f7ecd12a9e9c60c9",
+   "bytes": 3730980,
+   "rows": 400
+  },
+  "val/elbo_random": {
+   "path": "data/movie_recommendation/master_traces/val/elbo_random.jsonl",
+   "sha256": "3a7b414592f821c926b551f0700b772cb98d7808fdd99f8c7111a773ebf1fcda",
+   "bytes": 3739366,
+   "rows": 400
+  },
+  "val/elbo_unc": {
+   "path": "data/movie_recommendation/master_traces/val/elbo_unc.jsonl",
+   "sha256": "bae9b3ff539131a34849c6d9e768923809dc89e073f29d854df0e24add0869e9",
+   "bytes": 3741467,
+   "rows": 400
+  },
+  "val/particle_bayes_eig": {
+   "path": "data/movie_recommendation/master_traces/val/particle_bayes_eig.jsonl",
+   "sha256": "69ade943cd8cd432b20cbd538481161bbee19b6a9d8df184f834fae71ebadec3",
+   "bytes": 3635078,
+   "rows": 400
+  },
+  "synthetic_test/elbo_eig": {
+   "path": "data/movie_recommendation/master_traces/synthetic_test/elbo_eig.jsonl",
+   "sha256": "199f1f1cbf1bdfa4a54d6383c40abd188d99f73b9ec621c887b0ffc8e8a0324b",
+   "bytes": 3734035,
+   "rows": 400
+  },
+  "synthetic_test/elbo_random": {
+   "path": "data/movie_recommendation/master_traces/synthetic_test/elbo_random.jsonl",
+   "sha256": "2d40e19f330bac2b237073b650c22155d360a0adfc551bdf9a612e94a46d7f0f",
+   "bytes": 3742503,
+   "rows": 400
+  },
+  "synthetic_test/elbo_unc": {
+   "path": "data/movie_recommendation/master_traces/synthetic_test/elbo_unc.jsonl",
+   "sha256": "a8694fb9fb7414834edcfc003b9f73bf8ca1cd7c2be7c2259396c8ebfafc7193",
+   "bytes": 3745770,
+   "rows": 400
+  },
+  "synthetic_test/particle_bayes_eig": {
+   "path": "data/movie_recommendation/master_traces/synthetic_test/particle_bayes_eig.jsonl",
+   "sha256": "62ffa4a8756185f1cad2c3e886a1cf63920f72574744247d30e80f91ebf51e60",
+   "bytes": 3639558,
+   "rows": 400
+  }
+ },
+ "sft": {
+  "train/elbo_eig": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_eig/train.jsonl",
+   "sha256": "768e97e852a3010b2334c20693a43db6351169a03d8b1764387b6e1af78dd48b",
+   "bytes": 29509291,
+   "rows": 3600
+  },
+  "train/elbo_random": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_random/train.jsonl",
+   "sha256": "646d7032d1bfd0330f6ca70360b5e47602474fc36747a4c419022f35306266a2",
+   "bytes": 29516939,
+   "rows": 3600
+  },
+  "train/elbo_unc": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_unc/train.jsonl",
+   "sha256": "d6e9c346ce19722e55b98f5d5754c4095e00e202071bdaf1be8157b8f4c1cf0d",
+   "bytes": 29509500,
+   "rows": 3600
+  },
+  "train/particle_bayes_eig": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/particle_bayes_eig/train.jsonl",
+   "sha256": "9b34ff7d0603fa91389f0835c5ca9267e82043ab7556db4c13d16ac76f1c548a",
+   "bytes": 29554738,
+   "rows": 3600
+  },
+  "val/elbo_eig": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_eig/val.jsonl",
+   "sha256": "10936aa3872f65b44c36e2743523b5c35cd49e34359ea9770ad0a5883a19b9e8",
+   "bytes": 3275007,
+   "rows": 400
+  },
+  "val/elbo_random": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_random/val.jsonl",
+   "sha256": "9f4bc918b0b680db9515e0d3eb2ded1bdbc3e93cbe7123133ee44e3c5e6f7de7",
+   "bytes": 3273344,
+   "rows": 400
+  },
+  "val/elbo_unc": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_unc/val.jsonl",
+   "sha256": "2fdfdabd95ec4456881c4991036e20a3c6703140f4094f7c92682ab46bd64215",
+   "bytes": 3272542,
+   "rows": 400
+  },
+  "val/particle_bayes_eig": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/particle_bayes_eig/val.jsonl",
+   "sha256": "d3df9c5a3de927958cad728280a9858b8a6e7ae980dee55304d949e56c8fc2f8",
+   "bytes": 3279259,
+   "rows": 400
+  },
+  "stats/elbo_eig": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_eig/stats.json",
+   "sha256": "688d149d96e19d78bc49b6dd240089f0a99dd701b820b18b72196668acb98fa5",
+   "bytes": 1919
+  },
+  "stats/elbo_random": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_random/stats.json",
+   "sha256": "19ca38b3eeded7fac3961d92a1412c06cc1120fa3577e93182c738c2f81ba4ff",
+   "bytes": 1934
+  },
+  "stats/elbo_unc": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/elbo_unc/stats.json",
+   "sha256": "baf1a059296bd6588ab6e8bdb41e2cda4998fed9dfe261cb95760152c145f73c",
+   "bytes": 1919
+  },
+  "stats/particle_bayes_eig": {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/particle_bayes_eig/stats.json",
+   "sha256": "ee382405adec0cb34096edacf85ba363f3115fe14de3fa9a69ca1e092868450b",
+   "bytes": 1969
+  }
+ },
+ "reports": [
+  {
+   "path": "data/movie_recommendation/master_traces/reports/master_trace_qc.json",
+   "sha256": "cb1d1ccbc4e94d606d19129ceb3ffad21ea4893fe2e5f321cadcf69fef5d05d3",
+   "bytes": 10943
+  },
+  {
+   "path": "data/movie_recommendation/master_traces/reports/master_trace_report.json",
+   "sha256": "d98b784ac84a53484ceca83fe8a10723c6260113dc1a2af8d2e6c0e9388139cb",
+   "bytes": 34818
+  },
+  {
+   "path": "data/movie_recommendation/master_traces/reports/master_trace_report.md",
+   "sha256": "0b6a472d39f72ac2a801111f1c49ee3642dd38d40d530b37c3e9de45c7c04652",
+   "bytes": 8199
+  },
+  {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/sft_qc.json",
+   "sha256": "425c03938e4d8528bb491a0c4cdaba76183c2b345d92c52d27ab8fa7b0eaba84",
+   "bytes": 8388
+  },
+  {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/sft_stats.json",
+   "sha256": "a759398b9e6cd8f692d0339ee3dc802990ff03e0f6b8a6440ce4cca56c4848c1",
+   "bytes": 19578
+  },
+  {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/report.md",
+   "sha256": "95ba15dad16718d38a1d28b2a66f857c87ec57fac1341dcfd1336f9d936ea614",
+   "bytes": 6256
+  },
+  {
+   "path": "data/movie_recommendation/sft/movie_sft_v1/compile_summary.json",
+   "sha256": "1a8b4c7b1661d9c0cbf5c346df9390e8e7a7598aea7102bd6ed8a440d07bb580",
+   "bytes": 5507
+  },
+  {
+   "path": "data/movie_recommendation/teacher_reference/stage1_regression.json",
+   "sha256": "864e9b4026474b7999b8712e3369ab0b02877685bd5e1c939514fc6cc36aaeba",
+   "bytes": 8953
+  },
+  {
+   "path": "data/movie_recommendation/teacher_reference/report.md",
+   "sha256": "2cea1caaa7c5d3952f7ecce158600b9e6c605590755e010837243082991026f2",
+   "bytes": 2589
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/dataset_report.json",
+   "sha256": "630d1110251e3b4a705b0fd9438f48ec17416b21f85e25c76ca8b69883ca70f5",
+   "bytes": 8048
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/dataset_report.md",
+   "sha256": "9d776362a3e7278f1b1fe35282ac0a9fb75dc260e7e51f063bb13633d352fd33",
+   "bytes": 3099
+  },
+  {
+   "path": "data/movie_recommendation/episode_bank_main/validation.json",
+   "sha256": "1ba9dfcd353ac76b862d2ed832ae121ae4833a51767bdc62af9c4d51f85eadb0",
+   "bytes": 397
+  }
+ ],
+ "job_d_ready_paths": {
+  "elbo_eig": {
+   "train": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_v1/elbo_eig/train.jsonl",
+   "val": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_v1/elbo_eig/val.jsonl"
+  },
+  "elbo_random": {
+   "train": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_v1/elbo_random/train.jsonl",
+   "val": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_v1/elbo_random/val.jsonl"
+  },
+  "elbo_unc": {
+   "train": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_v1/elbo_unc/train.jsonl",
+   "val": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_v1/elbo_unc/val.jsonl"
+  },
+  "particle_bayes_eig": {
+   "train": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_v1/particle_bayes_eig/train.jsonl",
+   "val": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/sft/movie_sft_v1/particle_bayes_eig/val.jsonl"
+  }
+ }
+}

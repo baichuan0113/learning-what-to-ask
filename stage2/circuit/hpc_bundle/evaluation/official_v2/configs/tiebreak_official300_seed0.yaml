@@ -1,0 +1,63 @@
+# REBUTTAL 2026-11-13 (Review 2 Q1): action-only student of the Exact-Bayes+EIG teacher with lowest-index tie-breaking,
+# official 300 rows, protocol v1 (prompts, budgets 32/64, greedy), paired via cross_run with the paper's action-only
+# Exact-Bayes+EIG and ELBO+EIG students and the base model (eval_official300_4cond_seed0).
+experiment_name: circuit_tiebreak_official300_seed0
+rows:
+  source: official
+expected_rows: 300
+official_manifest: data/circuit_decoding/official_test_manifest.json
+expected_manifest_file_sha256: a4852bcb6c8fc1461e86a358cea5f433d304d15a0558fd63f50ba20713f9fef8
+prompt_dirs:
+  v1: prompts
+  v2: prompts_v2
+expected_prompt_template_sha256:
+  v1: a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7
+  v2: 3da7451fe392af044c529b8d911aef5cb4063969a1acfcb1b6f6fd09b2eed84f
+frozen_sha256_lists:
+  - data/circuit_decoding/frozen/circuit_pre_job_d_v1_sha256.txt
+  - data/circuit_decoding/frozen/circuit_sft_v2_sha256.txt
+  - data/circuit_decoding/frozen/circuit_pre_job_d_v1_tiebreak_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+base_display: Base Llama-3.1-8B-Instruct
+local_files_only: true
+query_budget: 18
+decoding:
+  do_sample: false
+  num_beams: 1
+  query_max_new_tokens: 32       # v1 conditions (frozen Stage-2 budgets)
+  final_max_new_tokens: 64
+  budgets:
+    v2:
+      query_max_new_tokens: 224  # <belief>24 numbers</belief> (~135 tokens) + <query>
+      final_max_new_tokens: 256  # belief + <guess>24 bits</guess>
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: "<|finetune_right_pad_id|>"
+  batch_size: 1
+  seed: 0
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+require_base_first: false
+conditions:
+  - exact_bayes_eig_lowidx_student
+condition_protocols:
+  exact_bayes_eig_lowidx_student: v1
+students:
+  exact_bayes_eig_lowidx_student:
+    display: "8B <- Exact-Bayes+EIG, lowest-index tie-break (action-only)"
+    teacher_source: "Exact-Bayes+EIG teacher with deterministic (lowest-index) tie-breaking, action-only targets (circuit_sft_v1_tiebreak)"
+    adapter: outputs/stage2_circuit/exact_bayes_eig_lowidx_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_circuit/exact_bayes_eig_lowidx_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_circuit/exact_bayes_eig_lowidx_llama31_8b_lora_seed0/tokenizer
+key_contrasts: []
+cross_run:
+  other_dir: outputs/stage2_circuit/eval_official300_4cond_seed0
+  pairs: "exact_bayes_eig_lowidx_student:exact_bayes_eig_student,exact_bayes_eig_lowidx_student:elbo_eig_student,exact_bayes_eig_lowidx_student:base"
+  other_display: "base=Base Llama-3.1-8B-Instruct,exact_bayes_eig_student=8B <- Exact-Bayes+EIG (action-only),elbo_eig_student=8B <- ELBO+EIG (action-only)"
+output_dir: outputs/stage2_circuit/eval_tiebreak_official300_seed0
+smoke:
+  rows_per_condition: 2

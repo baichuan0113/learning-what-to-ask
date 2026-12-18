@@ -1,0 +1,50 @@
+# Job 1 (collaborator hand-off): the ELBO+EIG scratchpad student ALONE on the FIRST 100 official rows (rows 0-99 of the frozen
+# manifest = the first 2.5 vocabularies).  Fast end-to-end check of the pipeline; results are sent back before the full run.
+experiment_name: word_job1_official100_elbo_eig_seed0
+rows:
+  source: official
+  limit: 100
+expected_rows: 100
+official_manifest: data/word_guess/official_test_manifest.json
+expected_manifest_file_sha256: cbbabd2eaec98ccbc5f16078063c36419375aa5b9ebccbf631fdcb90ce8d3dfa
+expected_prompt_template_sha256: ce8f759a6e7b8309d2458489edc65970b64ab680bb896757b3e5924db75e0ed6
+frozen_sha256_lists:
+- data/word_guess_stage2/frozen/word_pre_job_d_v1_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+base_display: Base Llama-3.1-8B-Instruct
+conditions:
+- elbo_eig_student
+students:
+  elbo_eig_student:
+    teacher: elbo_eig
+    display: 8B <- ELBO+EIG (candidates scratchpad)
+    teacher_source: ELBO+EIG Bayesian teacher, candidates + attempt distilled (word_sft_v1)
+    adapter: outputs/stage2_word/elbo_eig_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_word/elbo_eig_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_word/elbo_eig_llama31_8b_lora_seed0/tokenizer
+key_contrasts: []
+reference_lines:
+- {name: "teacher ELBO+EIG (Stage 1, official 400)", mean_attempts: 2.292, success_at_3: 1.000, success_at_5: 1.000, note: "all 400 rows, not only the first 100"}
+max_turns: 40
+decoding:
+  do_sample: false
+  num_beams: 1
+  max_new_tokens: 256
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: <|finetune_right_pad_id|>
+  batch_size: 1
+  seed: 0
+smoke:
+  rows_per_condition: 2
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+runtime:
+  assumed_seconds_per_episode: 15.0
+output_dir: outputs/stage2_word/eval_job1_official100_elbo_eig_seed0
+require_base_first: false

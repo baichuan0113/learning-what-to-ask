@@ -1,0 +1,117 @@
+# Held-out synthetic gate for the circuit belief-scratchpad (v2) students, written 2026-09-19 BEFORE any v2 student was
+# trained.  Rows: the first 200 episodes of the theta-disjoint synthetic_test split of episode_bank_main (never trained on,
+# not the official rows).  Conditions: base + the three action-only students (protocol v1, frozen budgets) + the three v2
+# students (protocol v2, prompts_v2).  Gate rule (gate_verdict.py): the PRIMARY pair (ELBO+EIG v2 vs its action-only
+# counterpart) must satisfy belief parse rate >= 0.95 on query turns, final parse rate >= 0.95 and Success@18(v2) >=
+# Success@18(action-only) - 0.10; the other two pairs are reported with the same rule but do not block the benchmark run.
+# Nothing here may change after results are observed.
+experiment_name: circuit_gate_synthetic200_v2_seed0
+rows:
+  source: synthetic_test
+  bank_dir: data/circuit_decoding/episode_bank_main
+  limit: 200
+expected_rows: 200
+official_manifest: data/circuit_decoding/official_test_manifest.json
+expected_manifest_file_sha256: a4852bcb6c8fc1461e86a358cea5f433d304d15a0558fd63f50ba20713f9fef8
+prompt_dirs:
+  v1: prompts
+  v2: prompts_v2
+expected_prompt_template_sha256:
+  v1: a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7
+  v2: 3da7451fe392af044c529b8d911aef5cb4063969a1acfcb1b6f6fd09b2eed84f
+frozen_sha256_lists:
+  - data/circuit_decoding/frozen/circuit_pre_job_d_v1_sha256.txt
+  - data/circuit_decoding/frozen/circuit_sft_v2_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+base_display: Base Llama-3.1-8B-Instruct
+local_files_only: true
+query_budget: 18
+decoding:
+  do_sample: false
+  num_beams: 1
+  query_max_new_tokens: 32       # v1 conditions (frozen Stage-2 budgets)
+  final_max_new_tokens: 64
+  budgets:
+    v2:
+      query_max_new_tokens: 224  # <belief>24 numbers</belief> (~135 tokens) + <query>
+      final_max_new_tokens: 256  # belief + <guess>24 bits</guess>
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: "<|finetune_right_pad_id|>"
+  batch_size: 1
+  seed: 0
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+conditions:
+  - base
+  - elbo_eig_student
+  - elbo_random_student
+  - exact_bayes_eig_student
+  - elbo_eig_v2_student
+  - elbo_random_v2_student
+  - exact_bayes_eig_v2_student
+condition_protocols:
+  elbo_eig_v2_student: v2
+  elbo_random_v2_student: v2
+  exact_bayes_eig_v2_student: v2
+students:
+  elbo_eig_student:
+    display: "8B <- ELBO+EIG (action-only)"
+    teacher_source: "ELBO+EIG Bayesian teacher, action-only targets (circuit_sft_v1)"
+    adapter: outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/tokenizer
+  elbo_random_student:
+    display: "8B <- ELBO+Random (action-only)"
+    teacher_source: "ELBO+Random Bayesian teacher, action-only targets (circuit_sft_v1)"
+    adapter: outputs/stage2_circuit/elbo_random_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_circuit/elbo_random_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_circuit/elbo_random_llama31_8b_lora_seed0/tokenizer
+  exact_bayes_eig_student:
+    display: "8B <- Exact-Bayes+EIG (action-only)"
+    teacher_source: "Exact-Bayes+EIG teacher, action-only targets (circuit_sft_v1)"
+    adapter: outputs/stage2_circuit/exact_bayes_eig_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_circuit/exact_bayes_eig_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_circuit/exact_bayes_eig_llama31_8b_lora_seed0/tokenizer
+  elbo_eig_v2_student:
+    display: "8B <- ELBO+EIG (belief scratchpad)"
+    teacher_source: "ELBO+EIG Bayesian teacher, belief-scratchpad targets (circuit_sft_v2)"
+    adapter: outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed0/tokenizer
+  elbo_random_v2_student:
+    display: "8B <- ELBO+Random (belief scratchpad)"
+    teacher_source: "ELBO+Random Bayesian teacher, belief-scratchpad targets (circuit_sft_v2)"
+    adapter: outputs/stage2_circuit/elbo_random_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_circuit/elbo_random_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_circuit/elbo_random_v2_llama31_8b_lora_seed0/tokenizer
+  exact_bayes_eig_v2_student:
+    display: "8B <- Exact-Bayes+EIG (belief scratchpad)"
+    teacher_source: "Exact-Bayes+EIG teacher, belief-scratchpad targets (circuit_sft_v2)"
+    adapter: outputs/stage2_circuit/exact_bayes_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_circuit/exact_bayes_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_circuit/exact_bayes_eig_v2_llama31_8b_lora_seed0/tokenizer
+key_contrasts:
+  - [elbo_eig_v2_student, elbo_eig_student, "belief scratchpad vs action-only: ELBO+EIG (same rows)"]
+  - [elbo_random_v2_student, elbo_random_student, "belief scratchpad vs action-only: ELBO+Random"]
+  - [exact_bayes_eig_v2_student, exact_bayes_eig_student, "belief scratchpad vs action-only: Exact-Bayes+EIG"]
+  - [elbo_eig_v2_student, elbo_random_v2_student, "value of EIG queries under belief-scratchpad targets"]
+  - [exact_bayes_eig_v2_student, elbo_eig_v2_student, "exact vs amortised posterior under belief-scratchpad targets"]
+  - [elbo_eig_student, elbo_random_student, "value of EIG queries under action-only targets (synthetic rows)"]
+gate:
+  primary: elbo_eig_v2_student
+  pairs:
+    - [elbo_eig_v2_student, elbo_eig_student]
+    - [elbo_random_v2_student, elbo_random_student]
+    - [exact_bayes_eig_v2_student, exact_bayes_eig_student]
+  min_belief_ok: 0.95
+  min_final_parse: 0.95
+  max_success_drop: 0.10
+smoke:
+  rows_per_condition: 2
+output_dir: outputs/stage2_circuit/eval_gate_synthetic200_7cond_seed0
+require_base_first: true

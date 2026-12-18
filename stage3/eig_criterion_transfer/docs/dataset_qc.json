@@ -1,0 +1,545 @@
+[
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/eval/circuit_official300/bank.jsonl",
+  "n": 4800,
+  "n_low_contrast": 1140,
+  "n_contrast": 3660,
+  "hard_position_counts": [
+   471,
+   418,
+   455,
+   461,
+   509,
+   453,
+   468,
+   425
+  ],
+  "chi2_vs_uniform_7df": 12.240437158469947,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 4.1304950338020633e-11,
+  "eig_mean": 0.4620312136138011,
+  "eig_max": 1.0,
+  "spread_mean": 0.5463190860419109,
+  "spread_p10": 8.499266200448402e-16,
+  "n_optimal_mean": 2.8866120218579234,
+  "chance_top1": 0.36082650273224043,
+  "tokens": {
+   "sampled": 400,
+   "mean": 452.76,
+   "p95": 599.0,
+   "max": 599
+  },
+  "sha256": "13363ecce4e8b75a3fba3a16294bac3b29aeae640bd191d012e16001734736eb",
+  "policies": [
+   "eig",
+   "random"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/eval/movie_official1000/bank.jsonl",
+  "n": 16000,
+  "n_low_contrast": 0,
+  "n_contrast": 16000,
+  "hard_position_counts": [
+   1985,
+   1976,
+   1961,
+   2058,
+   2014,
+   1951,
+   2110,
+   1945
+  ],
+  "chi2_vs_uniform_7df": 11.704,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 4.708827391487652e-05,
+  "eig_mean": 0.3110124468986979,
+  "eig_max": 0.5700396473945202,
+  "spread_mean": 0.31854283591517407,
+  "spread_p10": 0.17658832479457928,
+  "n_optimal_mean": 1.0,
+  "chance_top1": 0.125,
+  "tokens": {
+   "sampled": 400,
+   "mean": 3357.9875,
+   "p95": 3480.0,
+   "max": 3494
+  },
+  "sha256": "cede50ce20101b2e2d06b200e0587cf63fd4cee4b52c2bcdf1440a1a4b8ce757",
+  "policies": [
+   "eig",
+   "random"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/eval/word_official400/bank.jsonl",
+  "n": 6138,
+  "n_low_contrast": 4392,
+  "n_contrast": 1746,
+  "hard_position_counts": [
+   224,
+   215,
+   231,
+   263,
+   198,
+   200,
+   188,
+   227
+  ],
+  "chi2_vs_uniform_7df": 18.06872852233677,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": -0.0,
+  "eig_mean": 0.7008577436396625,
+  "eig_max": 3.3508008156737334,
+  "spread_mean": 0.2531929636472042,
+  "spread_p10": 0.0,
+  "n_optimal_mean": 1.279495990836197,
+  "chance_top1": 0.15993699885452461,
+  "tokens": {
+   "sampled": 400,
+   "mean": 611.945,
+   "p95": 1078.0,
+   "max": 1090
+  },
+  "sha256": "6533ee427ee7e3bf731d970b7d4bf5193bdea6b52153625eb02e46f5141106f9",
+  "policies": [
+   "eig",
+   "random"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/circuit/train.jsonl",
+  "n": 7200,
+  "n_low_contrast": 2535,
+  "n_contrast": 4665,
+  "hard_position_counts": [
+   598,
+   601,
+   559,
+   564,
+   593,
+   578,
+   593,
+   579
+  ],
+  "chi2_vs_uniform_7df": 2.961414790996785,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 4.1304950338020633e-11,
+  "eig_mean": 0.42022120409349784,
+  "eig_max": 1.0,
+  "spread_mean": 0.41267529155928834,
+  "spread_p10": 8.499266200448402e-16,
+  "n_optimal_mean": 2.752625937834941,
+  "chance_top1": 0.3440782422293676,
+  "tokens": {
+   "sampled": 400,
+   "mean": 450.725,
+   "p95": 599.0,
+   "max": 599
+  },
+  "sha256": "2c24920269e9af0dce9be326446b45876df195d89feef991209dbf8fda73ce11",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/circuit/train_teacher.jsonl",
+  "n": 7200,
+  "n_low_contrast": 2483,
+  "n_contrast": 4717,
+  "hard_position_counts": [
+   607,
+   576,
+   597,
+   582,
+   586,
+   604,
+   572,
+   593
+  ],
+  "chi2_vs_uniform_7df": 1.9366122535509858,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 4.1304950338020633e-11,
+  "eig_mean": 0.43005414826344524,
+  "eig_max": 1.0,
+  "spread_mean": 0.4220712380008169,
+  "spread_p10": 8.499266200448402e-16,
+  "n_optimal_mean": 2.741573033707865,
+  "chance_top1": 0.34269662921348315,
+  "tokens": {
+   "sampled": 400,
+   "mean": 450.725,
+   "p95": 599.0,
+   "max": 599
+  },
+  "sha256": "519b3caf93b07fc80d6c7516b738bc228721e1e9a276138495259cd85193b4e2",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/circuit/val.jsonl",
+  "n": 870,
+  "n_low_contrast": 446,
+  "n_contrast": 424,
+  "hard_position_counts": [
+   51,
+   49,
+   50,
+   51,
+   57,
+   59,
+   43,
+   64
+  ],
+  "chi2_vs_uniform_7df": 5.773584905660377,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 4.1304950338020633e-11,
+  "eig_mean": 0.42177391613790366,
+  "eig_max": 1.0,
+  "spread_mean": 0.16613976905420189,
+  "spread_p10": 8.499266200448402e-16,
+  "n_optimal_mean": 3.9339622641509435,
+  "chance_top1": 0.49174528301886794,
+  "tokens": {
+   "sampled": 400,
+   "mean": 454.87,
+   "p95": 599.0,
+   "max": 599
+  },
+  "sha256": "68cd2977e4c26a9748cebdebbc4096a0d190be59d212e50fecabe9f2aceb2e44",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/circuit/val_teacher.jsonl",
+  "n": 870,
+  "n_low_contrast": 456,
+  "n_contrast": 414,
+  "hard_position_counts": [
+   44,
+   46,
+   53,
+   52,
+   45,
+   64,
+   52,
+   58
+  ],
+  "chi2_vs_uniform_7df": 6.367149758454107,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 4.1304950338020633e-11,
+  "eig_mean": 0.4246285863608965,
+  "eig_max": 1.0,
+  "spread_mean": 0.16340410176879613,
+  "spread_p10": 8.499266200448402e-16,
+  "n_optimal_mean": 3.7946859903381642,
+  "chance_top1": 0.47433574879227053,
+  "tokens": {
+   "sampled": 400,
+   "mean": 454.87,
+   "p95": 599.0,
+   "max": 599
+  },
+  "sha256": "aae85f2e3e548d768ed8b299c6be2320b6be1311ebbbf72903539108494d2345",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/movie/train.jsonl",
+  "n": 7200,
+  "n_low_contrast": 0,
+  "n_contrast": 7200,
+  "hard_position_counts": [
+   872,
+   924,
+   877,
+   938,
+   911,
+   876,
+   864,
+   938
+  ],
+  "chi2_vs_uniform_7df": 7.522222222222222,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 6.175830137170572e-05,
+  "eig_mean": 0.3099501876796673,
+  "eig_max": 0.5973196067261962,
+  "spread_mean": 0.32219077529744583,
+  "spread_p10": 0.17962005466695105,
+  "n_optimal_mean": 1.0,
+  "chance_top1": 0.125,
+  "tokens": {
+   "sampled": 400,
+   "mean": 3382.515,
+   "p95": 3511.05,
+   "max": 3535
+  },
+  "sha256": "d7be31c1b0dcf1cea55eb1cf50ca4259fc8292cfaf170fec16cefb21b592c15b",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/movie/train_teacher.jsonl",
+  "n": 7200,
+  "n_low_contrast": 0,
+  "n_contrast": 7200,
+  "hard_position_counts": [
+   872,
+   900,
+   923,
+   938,
+   895,
+   868,
+   924,
+   880
+  ],
+  "chi2_vs_uniform_7df": 5.313333333333333,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 0.00010283053920908907,
+  "eig_mean": 0.3279175062068141,
+  "eig_max": 0.5992143683148416,
+  "spread_mean": 0.34137945020166094,
+  "spread_p10": 0.19427935780069075,
+  "n_optimal_mean": 1.000138888888889,
+  "chance_top1": 0.1250173611111111,
+  "tokens": {
+   "sampled": 400,
+   "mean": 3382.8525,
+   "p95": 3508.1,
+   "max": 3547
+  },
+  "sha256": "de689df9787e0deef96c19d2809119b42f51a6460df64dcc7298f55c4e2b8d90",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/movie/val.jsonl",
+  "n": 800,
+  "n_low_contrast": 0,
+  "n_contrast": 800,
+  "hard_position_counts": [
+   100,
+   96,
+   105,
+   97,
+   110,
+   101,
+   93,
+   98
+  ],
+  "chi2_vs_uniform_7df": 2.04,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 0.00018912261592731372,
+  "eig_mean": 0.32593467817281563,
+  "eig_max": 0.5880926238234346,
+  "spread_mean": 0.2886178180278612,
+  "spread_p10": 0.1568920289401048,
+  "n_optimal_mean": 1.0,
+  "chance_top1": 0.125,
+  "tokens": {
+   "sampled": 400,
+   "mean": 3271.305,
+   "p95": 3294.0,
+   "max": 3511
+  },
+  "sha256": "afea4b481611182c6d8108beb6405e25bfd8d282b80567327301f11272c6b6ed",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/movie/val_teacher.jsonl",
+  "n": 800,
+  "n_low_contrast": 0,
+  "n_contrast": 800,
+  "hard_position_counts": [
+   103,
+   97,
+   95,
+   96,
+   86,
+   100,
+   112,
+   111
+  ],
+  "chi2_vs_uniform_7df": 5.199999999999999,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": 0.00011153349823936806,
+  "eig_mean": 0.3432172119133439,
+  "eig_max": 0.5930376295231321,
+  "spread_mean": 0.31276639972722453,
+  "spread_p10": 0.16241959412183624,
+  "n_optimal_mean": 1.0,
+  "chance_top1": 0.125,
+  "tokens": {
+   "sampled": 400,
+   "mean": 3271.2575,
+   "p95": 3295.05,
+   "max": 3514
+  },
+  "sha256": "b5067317957cc25cdc47accfee89efcfc3e91378b737d7f5b0988c46ff55e9d4",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/word/train.jsonl",
+  "n": 4167,
+  "n_low_contrast": 1456,
+  "n_contrast": 2711,
+  "hard_position_counts": [
+   337,
+   374,
+   312,
+   324,
+   324,
+   345,
+   332,
+   363
+  ],
+  "chi2_vs_uniform_7df": 9.056067871634085,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": -0.0,
+  "eig_mean": 1.2886719964488538,
+  "eig_max": 3.3985393782958444,
+  "spread_mean": 0.5698413504171825,
+  "spread_p10": 0.0,
+  "n_optimal_mean": 2.0309848764293617,
+  "chance_top1": 0.2538731095536702,
+  "tokens": {
+   "sampled": 400,
+   "mean": 429.68,
+   "p95": 456.0,
+   "max": 465
+  },
+  "sha256": "be46fdb8e3b61a50b991a6acf597a3ca751421bfcaea431055fffab93dbf98d2",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/word/train_teacher.jsonl",
+  "n": 4167,
+  "n_low_contrast": 1481,
+  "n_contrast": 2686,
+  "hard_position_counts": [
+   340,
+   326,
+   346,
+   307,
+   353,
+   330,
+   334,
+   350
+  ],
+  "chi2_vs_uniform_7df": 4.710349962769918,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": -0.0,
+  "eig_mean": 1.3195014235395834,
+  "eig_max": 3.3985393782958444,
+  "spread_mean": 0.6300689367170301,
+  "spread_p10": 0.0,
+  "n_optimal_mean": 2.0472822040208487,
+  "chance_top1": 0.2559102755026061,
+  "tokens": {
+   "sampled": 400,
+   "mean": 429.5375,
+   "p95": 457.0,
+   "max": 464
+  },
+  "sha256": "51b14a5a5e4026188afcebb5619960b88f7fdba4b3d0e0c3d4eb7142145eee92",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/word/val.jsonl",
+  "n": 790,
+  "n_low_contrast": 327,
+  "n_contrast": 463,
+  "hard_position_counts": [
+   72,
+   61,
+   45,
+   56,
+   65,
+   60,
+   54,
+   50
+  ],
+  "chi2_vs_uniform_7df": 8.82721382289417,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": -0.0,
+  "eig_mean": 1.3809237960711103,
+  "eig_max": 3.281486097617739,
+  "spread_mean": 0.4998335687391144,
+  "spread_p10": 0.0,
+  "n_optimal_mean": 1.4665226781857452,
+  "chance_top1": 0.18331533477321815,
+  "tokens": {
+   "sampled": 400,
+   "mean": 422.7275,
+   "p95": 459.0,
+   "max": 464
+  },
+  "sha256": "2e10566ca8b4e71521fa5b83a788df74f43f7c8d252710ba0db986dbc46ab893",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ },
+ {
+  "file": "/path/to/REPO_ROOT/stage3/eig_criterion_transfer/data/source/word/val_teacher.jsonl",
+  "n": 790,
+  "n_low_contrast": 328,
+  "n_contrast": 462,
+  "hard_position_counts": [
+   61,
+   53,
+   51,
+   56,
+   56,
+   64,
+   67,
+   54
+  ],
+  "chi2_vs_uniform_7df": 3.8701298701298703,
+  "duplicates": 0,
+  "illegal": 0,
+  "eig_min": -0.0,
+  "eig_mean": 1.414897463112896,
+  "eig_max": 3.281486097617739,
+  "spread_mean": 0.5546082303941466,
+  "spread_p10": 0.0,
+  "n_optimal_mean": 1.4826839826839826,
+  "chance_top1": 0.18533549783549783,
+  "tokens": {
+   "sampled": 400,
+   "mean": 422.52,
+   "p95": 458.04999999999995,
+   "max": 463
+  },
+  "sha256": "9436f78d2a2caa33221c0dd0eed1aef20aa606b55e8a5a7f99b7111c48abeb2f",
+  "policies": [
+   "teacher_dialogue"
+  ]
+ }
+]

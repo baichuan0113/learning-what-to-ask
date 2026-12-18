@@ -1,0 +1,58 @@
+experiment_name: stage3b_circuit_pilot_rows100_epoch1
+task: circuit
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+seed: 0
+batch_size: 8
+banks:
+  heldout_circuit:
+    path: data/eval/circuit_official300/bank.jsonl
+    rows: 100
+    task: circuit
+    primary: true
+  source_movie_val:
+    path: data/source/movie/val.jsonl
+    task: movie
+  source_word_val:
+    path: data/source/word/val.jsonl
+    task: word
+  source_movie_val_teacher:
+    path: data/source/movie/val_teacher.jsonl
+    task: movie
+  source_word_val_teacher:
+    path: data/source/word/val_teacher.jsonl
+    task: word
+conditions:
+  base:
+    adapter: null
+    display: Base Llama-3.1-8B-Instruct
+  shuffled_eig:
+    adapter: outputs/train/MW_to_C_shuffled/checkpoints/checkpoint-900
+    display: Shuffled-EIG (MW -> C) EPOCH 1
+  hard_eig:
+    adapter: outputs/train/MW_to_C_hard/checkpoints/checkpoint-900
+    display: Hard-EIG (MW -> C) EPOCH 1
+  soft_eig:
+    adapter: outputs/train/MW_to_C_soft/checkpoints/checkpoint-900
+    display: Soft-EIG (MW -> C) EPOCH 1
+  teacher_action:
+    adapter: outputs/train/MW_to_C_teacher/checkpoints/checkpoint-900
+    display: ELBO-teacher action (MW -> C) EPOCH 1
+contrasts:
+- - soft_eig
+  - base
+- - soft_eig
+  - shuffled_eig
+- - soft_eig
+  - hard_eig
+- - hard_eig
+  - base
+- - shuffled_eig
+  - base
+- - teacher_action
+  - base
+- - teacher_action
+  - soft_eig
+variants:
+- none
+variant_conditions: []
+output_dir: outputs/eval/circuit_pilot_rows100_epoch1

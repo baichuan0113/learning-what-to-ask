@@ -1,0 +1,1 @@
+../stage2/circuit/scripts/stage2_circuit_eval_base_vs_elbo_eig_official300.sbatch

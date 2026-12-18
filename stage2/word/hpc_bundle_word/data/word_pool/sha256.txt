@@ -1,0 +1,3 @@
+ba86911aea83d038d53c0999fe6cbe310c8f59d2b79626c73bd0cd0773adc320  valid-wordle-words.txt
+99be2e38dadf3e26952af7cb4d963f65b632d5de91aa99e5ce308e4dc9617b65  wordle-allowed-guesses.txt
+5209b35f823f8b80f0404f863bd80df06d6a966c6eb1016d69f38badc6eed5d0  wordle-answers-alphabetical.txt

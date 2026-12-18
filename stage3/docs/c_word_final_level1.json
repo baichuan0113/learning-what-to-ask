@@ -1,0 +1,731 @@
+{
+ "task": "word",
+ "rows": 400,
+ "summary": {
+  "/path/to/REPO_ROOT/stage3/outputs/c_word_official400_seed0:base": {
+   "n": 400,
+   "mean_attempts": 30.5475,
+   "success_at_3": 0.0925,
+   "exact_eig_regret": 0.10437554097715979,
+   "exact_eig_optimal": 0.7640552138602262,
+   "isolated_by_3": 0.8525,
+   "attempt_in_exact_set": 0.17164764241254338,
+   "valid_rate": 0.8689184987126163,
+   "repeat_rate": 0.4254466219266916,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/c_word_official400_seed0:s3b_c_student": {
+   "n": 400,
+   "mean_attempts": 29.96,
+   "success_at_3": 0.075,
+   "exact_eig_regret": 0.11750779475541165,
+   "exact_eig_optimal": 0.773044466574055,
+   "isolated_by_3": 0.9375,
+   "attempt_in_exact_set": 0.1505962511782678,
+   "valid_rate": 0.9923541666666666,
+   "repeat_rate": 0.5020625000000001,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/c_word_official400_seed0:s3a_c_student": {
+   "n": 400,
+   "mean_attempts": 2.8675,
+   "success_at_3": 0.8975,
+   "exact_eig_regret": 0.2152351018668697,
+   "exact_eig_optimal": 0.5510833333333334,
+   "isolated_by_3": 1.0,
+   "attempt_in_exact_set": 0.9783021978021977,
+   "valid_rate": 0.994858134920635,
+   "repeat_rate": 0.006117063492063492,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/c_word_official400_seed0:s3c_c_student": {
+   "n": 400,
+   "mean_attempts": 4.4825,
+   "success_at_3": 0.81,
+   "exact_eig_regret": 0.16742981965456835,
+   "exact_eig_optimal": 0.5856582090832285,
+   "isolated_by_3": 0.9225,
+   "attempt_in_exact_set": 0.9278539980081362,
+   "valid_rate": 0.9547494239631337,
+   "repeat_rate": 0.02342213028906577,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_official400_5cond_seed0:elbo_eig_student_v2": {
+   "n": 400,
+   "mean_attempts": 3.3725,
+   "success_at_3": 0.9175,
+   "exact_eig_regret": 0.16679897032029561,
+   "exact_eig_optimal": 0.6032708333333333,
+   "isolated_by_3": 0.995,
+   "attempt_in_exact_set": 0.9439166666666665,
+   "valid_rate": 0.997625,
+   "repeat_rate": 0.018625,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_official400_5cond_seed0:elbo_random_student_v2": {
+   "n": 400,
+   "mean_attempts": 3.1475,
+   "success_at_3": 0.7125,
+   "exact_eig_regret": 0.30262486832946367,
+   "exact_eig_optimal": 0.4779940476190476,
+   "isolated_by_3": 0.8925,
+   "attempt_in_exact_set": 0.7223492063492063,
+   "valid_rate": 1.0,
+   "repeat_rate": 0.0018253968253968253,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_official400_5cond_seed0:elbo_eig_action_only_student": {
+   "n": 400,
+   "mean_attempts": 19.155,
+   "success_at_3": 0.1425,
+   "exact_eig_regret": 0.09641263674064238,
+   "exact_eig_optimal": 0.7705397380397381,
+   "isolated_by_3": 0.96,
+   "attempt_in_exact_set": 0.29591848030395557,
+   "valid_rate": 0.9745753066378068,
+   "repeat_rate": 0.27064583333333336,
+   "foreign_rate": null
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_word_official400_seed0:base": {
+   "n": 400,
+   "mean_attempts": 31.2475,
+   "success_at_3": 0.0625,
+   "exact_eig_regret": 0.18239012882095942,
+   "exact_eig_optimal": 0.6404407280583979,
+   "isolated_by_3": 0.8,
+   "attempt_in_exact_set": 0.14672393449498453,
+   "valid_rate": 0.8487614629408897,
+   "repeat_rate": 0.4577432000052861,
+   "foreign_rate": 0.0
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_word_official400_seed0:circuit_elbo_eig_student": {
+   "n": 400,
+   "mean_attempts": 27.07,
+   "success_at_3": 0.06,
+   "exact_eig_regret": 0.1249742371806143,
+   "exact_eig_optimal": 0.7923836249987629,
+   "isolated_by_3": 0.8025,
+   "attempt_in_exact_set": 0.17518717329615435,
+   "valid_rate": 0.850633574339263,
+   "repeat_rate": 0.2030006080034419,
+   "foreign_rate": 0.0
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_word_official400_seed0:movie_elbo_eig_v2_student": {
+   "n": 400,
+   "mean_attempts": 33.3675,
+   "success_at_3": 0.0825,
+   "exact_eig_regret": 0.1328770694743545,
+   "exact_eig_optimal": 0.7267484876234878,
+   "isolated_by_3": 0.945,
+   "attempt_in_exact_set": 0.1327390546544958,
+   "valid_rate": 0.9996250000000001,
+   "repeat_rate": 0.6707320681769211,
+   "foreign_rate": 0.0
+  }
+ },
+ "paired": {
+  "/path/to/REPO_ROOT/stage3/outputs/c_word_official400_seed0:s3b_c_student": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": -0.5875,
+    "ci": [
+     -2.1325,
+     0.9300624999999991
+    ],
+    "test": "Wilcoxon p = 5.07e-01"
+   },
+   "success_at_3": {
+    "diff": -0.0175,
+    "ci": [
+     -0.05,
+     0.015
+    ],
+    "test": "McNemar exact p = 3.82e-01 (20 cond only / 27 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": 0.01313225377825186,
+    "ci": [
+     -0.002710321677671298,
+     0.028584883175310674
+    ],
+    "test": "Wilcoxon p = 4.48e-05"
+   },
+   "exact_eig_optimal": {
+    "diff": 0.008989252713828699,
+    "ci": [
+     -0.01844116706702825,
+     0.03636268686467693
+    ],
+    "test": "Wilcoxon p = 9.12e-01"
+   },
+   "isolated_by_3": {
+    "diff": 0.085,
+    "ci": [
+     0.0475,
+     0.125
+    ],
+    "test": "McNemar exact p = 2.44e-05 (49 cond only / 15 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": -0.02105139123427559,
+    "ci": [
+     -0.0475334380643362,
+     0.0055024471768498565
+    ],
+    "test": "Wilcoxon p = 4.00e-03"
+   },
+   "valid_rate": {
+    "diff": 0.12343566795405031,
+    "ci": [
+     0.10318271678620944,
+     0.14437843849029508
+    ],
+    "test": "Wilcoxon p = 1.62e-29"
+   },
+   "repeat_rate": {
+    "diff": 0.07661587807330841,
+    "ci": [
+     0.03851973922369628,
+     0.11478241516502935
+    ],
+    "test": "Wilcoxon p = 7.85e-06"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/c_word_official400_seed0:s3a_c_student": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": -27.68,
+    "ci": [
+     -29.1725,
+     -26.1924375
+    ],
+    "test": "Wilcoxon p = 1.05e-64"
+   },
+   "success_at_3": {
+    "diff": 0.805,
+    "ci": [
+     0.765,
+     0.845
+    ],
+    "test": "McNemar exact p = 1.90e-95 (323 cond only / 1 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": 0.11085956088970988,
+    "ci": [
+     0.09010425501239927,
+     0.13160751689113817
+    ],
+    "test": "Wilcoxon p = 3.06e-24"
+   },
+   "exact_eig_optimal": {
+    "diff": -0.212971880526893,
+    "ci": [
+     -0.24286158436220745,
+     -0.18304667761083834
+    ],
+    "test": "Wilcoxon p = 1.25e-32"
+   },
+   "isolated_by_3": {
+    "diff": 0.1475,
+    "ci": [
+     0.1125,
+     0.1825
+    ],
+    "test": "McNemar exact p = 3.47e-18 (59 cond only / 0 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": 0.8066545553896544,
+    "ci": [
+     0.7784581076303425,
+     0.8350416500345813
+    ],
+    "test": "Wilcoxon p = 1.85e-63"
+   },
+   "valid_rate": {
+    "diff": 0.12593963620801854,
+    "ci": [
+     0.10585712654379933,
+     0.14688531520562773
+    ],
+    "test": "Wilcoxon p = 2.17e-31"
+   },
+   "repeat_rate": {
+    "diff": -0.41932955843462805,
+    "ci": [
+     -0.4485936806421133,
+     -0.38998976750588593
+    ],
+    "test": "Wilcoxon p = 8.45e-52"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/c_word_official400_seed0:s3c_c_student": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": -26.065,
+    "ci": [
+     -27.7725,
+     -24.3425
+    ],
+    "test": "Wilcoxon p = 7.93e-59"
+   },
+   "success_at_3": {
+    "diff": 0.7175,
+    "ci": [
+     0.6675,
+     0.765
+    ],
+    "test": "McNemar exact p = 2.08e-77 (294 cond only / 7 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": 0.06305427867740857,
+    "ci": [
+     0.04662499396522347,
+     0.07903423220672347
+    ],
+    "test": "Wilcoxon p = 2.40e-17"
+   },
+   "exact_eig_optimal": {
+    "diff": -0.17839700477699785,
+    "ci": [
+     -0.2091596674979904,
+     -0.14849827293852305
+    ],
+    "test": "Wilcoxon p = 1.38e-25"
+   },
+   "isolated_by_3": {
+    "diff": 0.07,
+    "ci": [
+     0.03,
+     0.11
+    ],
+    "test": "McNemar exact p = 1.09e-03 (49 cond only / 21 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": 0.7562063555955928,
+    "ci": [
+     0.720059182461728,
+     0.7915746150720747
+    ],
+    "test": "Wilcoxon p = 7.07e-62"
+   },
+   "valid_rate": {
+    "diff": 0.08583092525051729,
+    "ci": [
+     0.06387654209227679,
+     0.1084586442623237
+    ],
+    "test": "Wilcoxon p = 7.89e-15"
+   },
+   "repeat_rate": {
+    "diff": -0.4020244916376258,
+    "ci": [
+     -0.43424239673496323,
+     -0.3692314704996821
+    ],
+    "test": "Wilcoxon p = 7.07e-47"
+   }
+  },
+  "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_official400_5cond_seed0:elbo_eig_student_v2": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": -27.175,
+    "ci": [
+     -28.695,
+     -25.62
+    ],
+    "test": "Wilcoxon p = 3.19e-63"
+   },
+   "success_at_3": {
+    "diff": 0.825,
+    "ci": [
+     0.785,
+     0.8625
+    ],
+    "test": "McNemar exact p = 3.20e-96 (332 cond only / 2 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": 0.062423429343135835,
+    "ci": [
+     0.045710397928601536,
+     0.07880556043248549
+    ],
+    "test": "Wilcoxon p = 8.90e-18"
+   },
+   "exact_eig_optimal": {
+    "diff": -0.160784380526893,
+    "ci": [
+     -0.19081103620994253,
+     -0.1305077546204119
+    ],
+    "test": "Wilcoxon p = 1.09e-22"
+   },
+   "isolated_by_3": {
+    "diff": 0.1425,
+    "ci": [
+     0.1075,
+     0.18
+    ],
+    "test": "McNemar exact p = 1.64e-15 (59 cond only / 2 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": 0.7722690242541232,
+    "ci": [
+     0.7415191065972969,
+     0.8021213526236204
+    ],
+    "test": "Wilcoxon p = 1.46e-63"
+   },
+   "valid_rate": {
+    "diff": 0.12870650128738365,
+    "ci": [
+     0.10862187274531024,
+     0.14961936124197153
+    ],
+    "test": "Wilcoxon p = 2.62e-33"
+   },
+   "repeat_rate": {
+    "diff": -0.4068216219266916,
+    "ci": [
+     -0.4377666565856243,
+     -0.3749278594166268
+    ],
+    "test": "Wilcoxon p = 2.93e-48"
+   }
+  },
+  "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_official400_5cond_seed0:elbo_random_student_v2": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": -27.4,
+    "ci": [
+     -28.8675625,
+     -25.9424375
+    ],
+    "test": "Wilcoxon p = 7.70e-64"
+   },
+   "success_at_3": {
+    "diff": 0.62,
+    "ci": [
+     0.5675,
+     0.67
+    ],
+    "test": "McNemar exact p = 3.66e-65 (256 cond only / 8 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": 0.1982493273523039,
+    "ci": [
+     0.17882981794112068,
+     0.21812621353945638
+    ],
+    "test": "Wilcoxon p = 2.39e-51"
+   },
+   "exact_eig_optimal": {
+    "diff": -0.2860611662411787,
+    "ci": [
+     -0.31130457455304006,
+     -0.2607229706439072
+    ],
+    "test": "Wilcoxon p = 7.24e-48"
+   },
+   "isolated_by_3": {
+    "diff": 0.04,
+    "ci": [
+     -0.005,
+     0.085
+    ],
+    "test": "McNemar exact p = 9.70e-02 (49 cond only / 33 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": 0.5507015639366629,
+    "ci": [
+     0.5172074593501476,
+     0.5841880900236521
+    ],
+    "test": "Wilcoxon p = 3.10e-59"
+   },
+   "valid_rate": {
+    "diff": 0.13108150128738363,
+    "ci": [
+     0.11134681186868686,
+     0.151666292653425
+    ],
+    "test": "Wilcoxon p = 1.80e-34"
+   },
+   "repeat_rate": {
+    "diff": -0.4236212251012948,
+    "ci": [
+     -0.4522303985822901,
+     -0.39480470427745484
+    ],
+    "test": "Wilcoxon p = 4.07e-52"
+   }
+  },
+  "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_official400_5cond_seed0:elbo_eig_action_only_student": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": -11.3925,
+    "ci": [
+     -13.2250625,
+     -9.609937500000001
+    ],
+    "test": "Wilcoxon p = 7.75e-24"
+   },
+   "success_at_3": {
+    "diff": 0.05,
+    "ci": [
+     0.0075,
+     0.0925
+    ],
+    "test": "McNemar exact p = 2.65e-02 (47 cond only / 27 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": -0.007962904236517408,
+    "ci": [
+     -0.024860497027940246,
+     0.008303288937026101
+    ],
+    "test": "Wilcoxon p = 9.33e-01"
+   },
+   "exact_eig_optimal": {
+    "diff": 0.00648452417951173,
+    "ci": [
+     -0.020376080141709867,
+     0.03330249073352557
+    ],
+    "test": "Wilcoxon p = 5.12e-01"
+   },
+   "isolated_by_3": {
+    "diff": 0.1075,
+    "ci": [
+     0.07,
+     0.1475
+    ],
+    "test": "McNemar exact p = 6.03e-08 (54 cond only / 11 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": 0.12427083789141218,
+    "ci": [
+     0.09034996151756186,
+     0.15806096355970528
+    ],
+    "test": "Wilcoxon p = 2.38e-12"
+   },
+   "valid_rate": {
+    "diff": 0.10565680792519026,
+    "ci": [
+     0.08493651996151996,
+     0.12716838973594488
+    ],
+    "test": "Wilcoxon p = 9.90e-20"
+   },
+   "repeat_rate": {
+    "diff": -0.15480078859335825,
+    "ci": [
+     -0.19236092057810322,
+     -0.11766233232675766
+    ],
+    "test": "Wilcoxon p = 1.32e-12"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_word_official400_seed0:base": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": 0.7,
+    "ci": [
+     -0.5925,
+     2.012562499999999
+    ],
+    "test": "Wilcoxon p = 3.87e-01"
+   },
+   "success_at_3": {
+    "diff": -0.03,
+    "ci": [
+     -0.0575,
+     -0.0025
+    ],
+    "test": "McNemar exact p = 5.01e-02 (10 cond only / 22 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": 0.07801458784379964,
+    "ci": [
+     0.06050179864473187,
+     0.09542267503151527
+    ],
+    "test": "Wilcoxon p = 4.52e-19"
+   },
+   "exact_eig_optimal": {
+    "diff": -0.12361448580182849,
+    "ci": [
+     -0.155167896142411,
+     -0.09200254146186687
+    ],
+    "test": "Wilcoxon p = 9.61e-12"
+   },
+   "isolated_by_3": {
+    "diff": -0.0525,
+    "ci": [
+     -0.0925,
+     -0.0125
+    ],
+    "test": "McNemar exact p = 1.25e-02 (22 cond only / 43 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": -0.024923707917558904,
+    "ci": [
+     -0.04762136162000319,
+     -0.0022909180798998245
+    ],
+    "test": "Wilcoxon p = 7.83e-01"
+   },
+   "valid_rate": {
+    "diff": -0.020157035771726672,
+    "ci": [
+     -0.04783001861224287,
+     0.007375292989303899
+    ],
+    "test": "Wilcoxon p = 2.75e-02"
+   },
+   "repeat_rate": {
+    "diff": 0.03229657807859458,
+    "ci": [
+     0.002479343492888683,
+     0.06237294705557757
+    ],
+    "test": "Wilcoxon p = 9.83e-02"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_word_official400_seed0:circuit_elbo_eig_student": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": -3.4775,
+    "ci": [
+     -5.0125,
+     -1.95
+    ],
+    "test": "Wilcoxon p = 8.28e-06"
+   },
+   "success_at_3": {
+    "diff": -0.0325,
+    "ci": [
+     -0.065,
+     -0.0025
+    ],
+    "test": "McNemar exact p = 6.60e-02 (15 cond only / 28 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": 0.020598696203454513,
+    "ci": [
+     0.0021865773138853867,
+     0.03902969970516787
+    ],
+    "test": "Wilcoxon p = 2.10e-03"
+   },
+   "exact_eig_optimal": {
+    "diff": 0.02832841113853651,
+    "ci": [
+     0.00194910451876456,
+     0.054821694288875324
+    ],
+    "test": "Wilcoxon p = 6.94e-03"
+   },
+   "isolated_by_3": {
+    "diff": -0.05,
+    "ci": [
+     -0.0975,
+     -0.0025
+    ],
+    "test": "McNemar exact p = 5.44e-02 (39 cond only / 59 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": 0.003539530883610961,
+    "ci": [
+     -0.022093344097302917,
+     0.028525487185208975
+    ],
+    "test": "Wilcoxon p = 3.57e-04"
+   },
+   "valid_rate": {
+    "diff": -0.018284924373353273,
+    "ci": [
+     -0.047884517212377416,
+     0.01187275204559525
+    ],
+    "test": "Wilcoxon p = 1.96e-01"
+   },
+   "repeat_rate": {
+    "diff": -0.22244601392324967,
+    "ci": [
+     -0.25701072710518197,
+     -0.18747132499045194
+    ],
+    "test": "Wilcoxon p = 1.09e-26"
+   }
+  },
+  "/path/to/REPO_ROOT/stage3/outputs/p0_word_official400_seed0:movie_elbo_eig_v2_student": {
+   "paired_rows": 400,
+   "mean_attempts": {
+    "diff": 2.82,
+    "ci": [
+     1.3275,
+     4.310062499999999
+    ],
+    "test": "Wilcoxon p = 3.74e-04"
+   },
+   "success_at_3": {
+    "diff": -0.01,
+    "ci": [
+     -0.0425,
+     0.0225
+    ],
+    "test": "McNemar exact p = 6.44e-01 (19 cond only / 23 base only)"
+   },
+   "exact_eig_regret": {
+    "diff": 0.02850152849719469,
+    "ci": [
+     0.012776640422155126,
+     0.043785398199762564
+    ],
+    "test": "Wilcoxon p = 3.73e-08"
+   },
+   "exact_eig_optimal": {
+    "diff": -0.03730672623673869,
+    "ci": [
+     -0.06220048333605696,
+     -0.01208081301827211
+    ],
+    "test": "Wilcoxon p = 2.45e-04"
+   },
+   "isolated_by_3": {
+    "diff": 0.0925,
+    "ci": [
+     0.055,
+     0.13
+    ],
+    "test": "McNemar exact p = 1.97e-06 (49 cond only / 12 base only)"
+   },
+   "attempt_in_exact_set": {
+    "diff": -0.0389085877580476,
+    "ci": [
+     -0.06470514779254817,
+     -0.013183821337873906
+    ],
+    "test": "Wilcoxon p = 1.65e-07"
+   },
+   "valid_rate": {
+    "diff": 0.13070650128738365,
+    "ci": [
+     0.1109835440363014,
+     0.15134912212991258
+    ],
+    "test": "Wilcoxon p = 1.39e-34"
+   },
+   "repeat_rate": {
+    "diff": 0.24528544625022952,
+    "ci": [
+     0.2118127098015933,
+     0.27980577535675255
+    ],
+    "test": "Wilcoxon p = 1.30e-35"
+   }
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "ready": false,
+ "checks": [
+  [
+   "Frozen input hashes",
+   false,
+   "FileNotFoundError(2, 'No such file or directory')"
+  ],
+  [
+   "Dataset paths exist",
+   false,
+   "data/movie_recommendation/sft/movie_sft_70b_v1/llama31_70b_instruct/train.jsonl, data/movie_recommendation/sft/movie_sft_70b_v1/llama31_70b_instruct/val.jsonl"
+  ],
+  [
+   "Config uses the configured teacher only",
+   true,
+   "teacher=llama31_70b_instruct"
+  ],
+  [
+   "inventory_rebalancing is false",
+   true,
+   "False"
+  ],
+  [
+   "packing is false",
+   true,
+   "False"
+  ],
+  [
+   "training seed = 0",
+   true,
+   "seed=0 data_seed=0"
+  ],
+  [
+   "JSONL loading",
+   false,
+   "FileNotFoundError(2, 'No such file or directory')"
+  ],
+  [
+   "Config differs from the ELBO+EIG anchor only in the allowed keys",
+   true,
+   "diff=['experiment_name', 'frozen_manifest', 'frozen_sha256', 'output_dir', 'teacher', 'train_file', 'val_file'] allowed=['experiment_name', 'frozen_manifest', 'frozen_sha256', 'output_dir', 'teacher', 'train_file', 'val_file'] anchor=training/configs/elbo_eig_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "max_seq_length = 4096 (D8)",
+   true,
+   "4096"
+  ],
+  [
+   "Global batch = 16 dialogues/update",
+   true,
+   "2 GPUs x 2 x 4 = 16"
+  ],
+  [
+   "Recipe constants",
+   true,
+   "LoRA r32/a64/d0.05 on q,k,v,o,gate,up,down; 3 epochs; lr 2e-4 cosine; warmup 0.03; wd 0.01; grad-norm 1; bf16; ckpt; best by eval_loss"
+  ],
+  [
+   "Model checkpoint locally accessible",
+   true,
+   "meta-llama/Llama-3.1-8B-Instruct: 4 safetensors shards cached"
+  ],
+  [
+   "Tokenizer",
+   true,
+   "PreTrainedTokenizerFast, vocab 128256, pad=<|finetune_right_pad_id|> (id 128004), eos=<|eot_id|> (id 128009)"
+  ],
+  [
+   "LoRA target modules validated",
+   true,
+   "{'q_proj': 32, 'k_proj': 32, 'v_proj': 32, 'o_proj': 32, 'gate_proj': 32, 'up_proj': 32, 'down_proj': 32} (layers=32)"
+  ],
+  [
+   "Training config saved",
+   true,
+   "training/configs/llama31_70b_instruct_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "Slurm script saved (symlink in ~/paper_distilliation/scripts)",
+   true,
+   "/path/to/REPO_ROOT/scripts/stage2_movie_train_llama31_70b_instruct_llama31_8b.sbatch -> /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/scripts/stage2_movie_train_llama31_70b_instruct_llama31_8b.sbatch"
+  ],
+  [
+   "Slurm script requests 2 GPUs and the batch partition",
+   true,
+   "--gres=gpu:2, --partition=batch, torchrun --nproc_per_node=2"
+  ],
+  [
+   "Slurm script trains this config",
+   true,
+   "llama31_70b_instruct_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "Slurm script has no official evaluation",
+   true,
+   "no official-test references"
+  ],
+  [
+   "Output directory is unique (no completed run)",
+   true,
+   "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/llama31_70b_instruct_llama31_8b_lora_seed0"
+  ],
+  [
+   "Training packages import",
+   true,
+   "torch 2.8.0+cu128 (cuda 12.8), transformers 4.57.1, peft 0.17.1, accelerate 1.10.1"
+  ]
+ ],
+ "info": {
+  "model_type": "llama",
+  "total_params_meta": 8030261248,
+  "gpu_visible_now": 0
+ }
+}

@@ -1,0 +1,77 @@
+# Stage 3 pilot P0 (plan rev 2, section 4, decision D1): the Stage-2 ELBO+EIG students of the OTHER two tasks zero-shot on the
+# 400 official Word Guess rows, plus the base, all under the s3 protocol (foreign scratchpad tags stripped, then the frozen v2
+# path = own feedback/check/candidates as diagnostics + the LAST <attempt>; 1024 new tokens per turn; the official prompt).
+# Relative paths resolve against stage2/word/hpc_bundle_word/; adapters of the other bundles are absolute.
+experiment_name: stage3_p0_word_official400_seed0
+rows:
+  source: official
+  limit: 400
+expected_rows: 400
+official_manifest: data/word_guess/official_test_manifest.json
+expected_manifest_file_sha256: cbbabd2eaec98ccbc5f16078063c36419375aa5b9ebccbf631fdcb90ce8d3dfa
+expected_prompt_template_sha256: ce8f759a6e7b8309d2458489edc65970b64ab680bb896757b3e5924db75e0ed6
+frozen_sha256_lists:
+- data/word_guess_stage2/frozen/word_pre_job_d_v1_sha256.txt
+- data/word_guess_stage2/frozen/word_sft_v2_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+base_display: Base Llama-3.1-8B-Instruct (s3 protocol)
+base_protocol: s3
+conditions:
+- base
+- circuit_elbo_eig_student
+- movie_elbo_eig_v2_student
+students:
+  circuit_elbo_eig_student:
+    teacher: elbo_eig
+    protocol: s3
+    display: "8B <- Circuit ELBO+EIG (zero-shot on Word)"
+    teacher_source: "Stage-2 circuit student: ELBO+EIG teacher, action-only (circuit_sft_v1); never trained on word"
+    adapter: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/tokenizer
+  movie_elbo_eig_v2_student:
+    teacher: elbo_eig
+    protocol: s3
+    display: "8B <- Movie ELBO+EIG v2 (zero-shot on Word)"
+    teacher_source: "Stage-2 movie student: ELBO+EIG teacher, belief + scores scratchpad (movie_sft_v2); never trained on word"
+    adapter: /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/tokenizer
+key_contrasts:
+- [circuit_elbo_eig_student, base, "P0 zero-shot transfer vs base (s3, same 400 rows): circuit ELBO+EIG student"]
+- [movie_elbo_eig_v2_student, base, "P0 zero-shot transfer vs base (s3, same 400 rows): movie ELBO+EIG v2 student"]
+- [movie_elbo_eig_v2_student, circuit_elbo_eig_student, "P0: movie student vs circuit student on word"]
+reference_lines:
+- {name: "teacher ELBO+EIG (Stage 1, same 400 rows)", mean_attempts: 2.292, success_at_3: 1.000, success_at_5: 1.000}
+- {name: "teacher ELBO+Random (Stage 1, same 400 rows, 5 seeds)", mean_attempts: 3.085, success_at_3: 0.733, success_at_5: 0.967}
+- {name: "8B <- ELBO+EIG v2 in-domain student (Stage 2, same 400 rows, frozen v2 protocol, Slurm 530901)", mean_attempts: 3.373, success_at_3: 0.917, success_at_5: 0.975}
+- {name: "8B <- ELBO+Random v2 in-domain anchor (Stage 2, same 400 rows, frozen v2 protocol, Slurm 530901)", mean_attempts: 3.147, success_at_3: 0.713, success_at_5: 0.963}
+- {name: "8B <- ELBO+EIG action-only in-domain (Stage 2, same 400 rows, frozen v1 protocol, Slurm 530901)", mean_attempts: 19.155, success_at_3: 0.142, success_at_5: 0.318}
+- {name: "Base under the frozen v1 protocol (Stage 2, same 400 rows, budget 256, Slurm 530901)", mean_attempts: 31.970, success_at_3: 0.060, success_at_5: 0.120}
+max_turns: 40
+decoding:
+  do_sample: false
+  num_beams: 1
+  max_new_tokens: 256          # frozen v1 budget (no v1 condition here)
+  max_new_tokens_v2: 1024      # frozen v2 budget (no v2 condition here)
+  max_new_tokens_s3: 1024      # s3: a foreign state (movie belief, circuit query) or the word's own check may precede the attempt
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: <|finetune_right_pad_id|>
+  batch_size: 1
+  seed: 0
+smoke:
+  rows_per_condition: 2
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+runtime:
+  assumed_seconds_per_episode: 90.0
+  wall_limit_hours: 12.0
+  projection_safety_factor: 0.9
+output_dir: /path/to/REPO_ROOT/stage3/outputs/p0_word_official400_seed0
+require_base_first: true

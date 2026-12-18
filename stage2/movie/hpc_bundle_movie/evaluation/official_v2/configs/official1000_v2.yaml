@@ -1,0 +1,157 @@
+# Official-1000 evaluation of the v2 (belief-scratchpad) students (v2 plan D8): base_v2 + four v2 students under the v2 evaluator
+# on the same 1 000 official rows as M-E.  One worker job per condition (8 shards on 8 GPUs; --export=ALL,COND_INDEX=k), then a
+# finalizer (merge, compare, report).  The v1 conditions are NOT re-run: their M-E results are the cross-version reference.
+# Nothing here may change after results are observed.  Submitted only after the human's OK on the stage-2 gate report.
+experiment_name: movie_official1000_v2_seed0
+package: evaluation/official_v2
+rows:
+  source: official
+  limit: 1000
+expected_rows: 1000
+official_manifest: data/movie_recommendation/official_test_manifest.json
+expected_manifest_file_sha256: 41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b
+prompt_dirs:
+  v1: prompts
+  v2: prompts_v2
+expected_prompt_template_sha256:
+  v1: 6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68
+  v2: d2e2469071e477e5300e9f405b38b79930d415a3a1487f9537b8b1c5d4736cc8
+frozen_sha256_lists:
+- data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt
+- data/movie_recommendation/frozen/movie_v2_sft_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+base_display: Base Llama-3.1-8B-Instruct
+base_displays:
+  base_v2: Base Llama-3.1-8B-Instruct (v2 prompt)
+conditions:
+- base_v2
+- elbo_eig_student_v2
+- elbo_random_student_v2
+- elbo_unc_student_v2
+- particle_bayes_eig_student_v2
+condition_protocols:
+  base_v2: v2
+  elbo_eig_student_v2: v2
+  elbo_random_student_v2: v2
+  elbo_unc_student_v2: v2
+  particle_bayes_eig_student_v2: v2
+students:
+  elbo_eig_student_v2:
+    teacher: elbo_eig
+    display: 8B ← ELBO+EIG (v2 belief scratchpad)
+    teacher_source: ELBO+EIG Bayesian teacher, belief + scores distilled (movie_sft_v2)
+    adapter: outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/tokenizer
+  elbo_random_student_v2:
+    teacher: elbo_random
+    display: 8B ← ELBO+Random (v2 belief scratchpad)
+    teacher_source: ELBO+Random Bayesian teacher, belief + scores distilled (movie_sft_v2)
+    adapter: outputs/stage2_movie/elbo_random_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/elbo_random_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/elbo_random_v2_llama31_8b_lora_seed0/tokenizer
+  elbo_unc_student_v2:
+    teacher: elbo_unc
+    display: 8B ← ELBO+Uncertainty (v2 belief scratchpad)
+    teacher_source: ELBO+Uncertainty Bayesian teacher, belief + scores distilled (movie_sft_v2)
+    adapter: outputs/stage2_movie/elbo_unc_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/elbo_unc_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/elbo_unc_v2_llama31_8b_lora_seed0/tokenizer
+  particle_bayes_eig_student_v2:
+    teacher: particle_bayes_eig
+    display: 8B ← Particle-Bayes+EIG (v2 belief scratchpad)
+    teacher_source: Particle-Bayes+EIG teacher (discrete Bayes over 200k grid particles), belief + scores distilled (movie_sft_v2)
+    adapter: outputs/stage2_movie/particle_bayes_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/particle_bayes_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/particle_bayes_eig_v2_llama31_8b_lora_seed0/tokenizer
+key_contrasts:
+- - elbo_eig_student_v2
+  - base_v2
+  - 'v2 distillation vs base (v2 prompt): ELBO+EIG'
+- - elbo_random_student_v2
+  - base_v2
+  - 'v2 distillation vs base (v2 prompt): ELBO+Random'
+- - elbo_unc_student_v2
+  - base_v2
+  - 'v2 distillation vs base (v2 prompt): ELBO+Uncertainty'
+- - particle_bayes_eig_student_v2
+  - base_v2
+  - 'v2 distillation vs base (v2 prompt): Particle-Bayes+EIG'
+- - elbo_eig_student_v2
+  - elbo_random_student_v2
+  - 'v2: value of EIG queries (same amortised ELBO posterior)'
+- - elbo_eig_student_v2
+  - elbo_unc_student_v2
+  - 'v2: EIG vs uncertainty sampling'
+- - particle_bayes_eig_student_v2
+  - elbo_eig_student_v2
+  - 'v2: exact particle posterior vs amortised ELBO posterior (both EIG)'
+question_budget: 10
+user_model: deterministic
+no_preference_eps: 0.0
+decoding:
+  do_sample: false
+  num_beams: 1
+  budgets:
+    v1:
+      question_max_new_tokens: 48
+      final_max_new_tokens: 32
+    v2:
+      question_max_new_tokens: 96
+      final_max_new_tokens: 640
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: <|finetune_right_pad_id|>
+  batch_size: 1
+  seed: 0
+smoke:
+  rows_per_condition: 4
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+diagnostics:
+  n_particles: 200000
+  seed: 0
+  tau: 0.1
+  belief_tracking: true
+runtime:
+  assumed_seconds_per_episode:
+    v1: 30.0
+    v2: 125.0
+  gpus_per_condition: 8
+  wall_limit_hours: 8.0
+  projection_safety_factor: 0.9
+output_dir: outputs/stage2_movie/eval_official1000_v2_seed0
+require_base_first: true
+slurm_jobs:
+- script: scripts/stage2_movie_v2_official1000_worker.sbatch
+  role: worker
+  conditions:
+  - base_v2
+  gpus_per_condition: 8
+- script: scripts/stage2_movie_v2_official1000_worker.sbatch
+  role: worker
+  conditions:
+  - elbo_eig_student_v2
+  gpus_per_condition: 8
+- script: scripts/stage2_movie_v2_official1000_worker.sbatch
+  role: worker
+  conditions:
+  - elbo_random_student_v2
+  gpus_per_condition: 8
+- script: scripts/stage2_movie_v2_official1000_worker.sbatch
+  role: worker
+  conditions:
+  - elbo_unc_student_v2
+  gpus_per_condition: 8
+- script: scripts/stage2_movie_v2_official1000_worker.sbatch
+  role: worker
+  conditions:
+  - particle_bayes_eig_student_v2
+  gpus_per_condition: 8
+- script: scripts/stage2_movie_v2_official1000_finalize.sbatch
+  role: finalizer

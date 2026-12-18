@@ -1,0 +1,51 @@
+experiment_name: stage3b_circuit_pilot_rows100_joint_epoch1
+task: circuit
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+seed: 0
+batch_size: 8
+banks:
+  heldout_circuit:
+    path: data/eval/circuit_official300/bank.jsonl
+    rows: 100
+    task: circuit
+    primary: true
+  source_movie_val:
+    path: data/source/movie/val.jsonl
+    task: movie
+  source_word_val:
+    path: data/source/word/val.jsonl
+    task: word
+  source_movie_val_teacher:
+    path: data/source/movie/val_teacher.jsonl
+    task: movie
+  source_word_val_teacher:
+    path: data/source/word/val_teacher.jsonl
+    task: word
+conditions:
+  base:
+    adapter: null
+    display: Base Llama-3.1-8B-Instruct
+  joint_shuffled:
+    adapter: outputs/train/MW_to_C_joint_shuffled/checkpoints/checkpoint-225
+    display: JOINT policy + Shuffled-EIG ranking (MW -> C; control) EPOCH 1
+  joint_hard:
+    adapter: outputs/train/MW_to_C_joint_hard/checkpoints/checkpoint-225
+    display: JOINT policy + Hard-EIG ranking (MW -> C) EPOCH 1
+  joint_soft:
+    adapter: outputs/train/MW_to_C_joint_soft/checkpoints/checkpoint-225
+    display: JOINT policy + Soft-EIG ranking (MW -> C; primary) EPOCH 1
+contrasts:
+- - joint_soft
+  - base
+- - joint_soft
+  - joint_shuffled
+- - joint_soft
+  - joint_hard
+- - joint_hard
+  - base
+- - joint_shuffled
+  - base
+variants:
+- none
+variant_conditions: []
+output_dir: outputs/eval/circuit_pilot_rows100_joint_epoch1

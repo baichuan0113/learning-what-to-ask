@@ -1,0 +1,1 @@
+../stage2/rebuttal/scripts/rebuttal_train_word.sbatch

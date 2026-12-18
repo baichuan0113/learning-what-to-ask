@@ -1,0 +1,1 @@
+../stage2/circuit/scripts/stage2_circuit_train_elbo_eig_llama31_8b.sbatch

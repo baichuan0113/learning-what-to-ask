@@ -1,0 +1,1 @@
+../stage2/circuit/hpc_bundle/teacher_70b/scripts/stage2_circuit_train_70b_distilled_8b.sbatch

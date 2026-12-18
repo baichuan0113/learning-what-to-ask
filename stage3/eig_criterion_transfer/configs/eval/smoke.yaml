@@ -1,0 +1,31 @@
+experiment_name: stage3b_smoke_eval
+task: circuit
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+seed: 0
+batch_size: 8
+banks:
+  smoke_circuit:
+    path: data/eval/smoke/circuit_bank.jsonl
+    task: circuit
+    primary: true
+  src_circuit_val:
+    path: data/source/circuit/val.jsonl
+    task: circuit
+conditions:
+  base:
+    adapter: null
+    display: Base
+  soft_eig:
+    adapter: outputs/smoke/train_CW_to_M_soft/adapter_final
+    display: smoke soft
+contrasts:
+- - soft_eig
+  - base
+variants:
+- none
+- permuted
+- no_history
+- anon_payload
+variant_conditions:
+- soft_eig
+output_dir: outputs/smoke/eval

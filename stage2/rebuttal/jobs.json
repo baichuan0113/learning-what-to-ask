@@ -1,0 +1,1236 @@
+[
+ {
+  "stamp": "2026-11-10T01:56:40",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_qwen3_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T01:56:40",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_v2_qwen3_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T01:56:40",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T01:56:40",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_llama31_8b_lora_seed1.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T01:56:40",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_v2_llama31_8b_lora_seed1.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T01:56:40",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_v2_student_seed1:7,elbo_eig_student_seed1:1",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T01:57:13",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "609510",
+  "config": "training/configs/elbo_eig_qwen3_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T01:57:13",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "609511",
+  "config": "training/configs/elbo_eig_v2_qwen3_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T01:57:13",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "609512",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [
+   "609510",
+   "609511"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T01:57:13",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "609513",
+  "config": "training/configs/elbo_eig_llama31_8b_lora_seed1.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T01:57:13",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "609514",
+  "config": "training/configs/elbo_eig_v2_llama31_8b_lora_seed1.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T01:57:13",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "609515",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_v2_student_seed1:7,elbo_eig_student_seed1:1",
+  "depends_on": [
+   "609513",
+   "609514"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T02:06:00",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "609516",
+  "config": "training/configs/elbo_eig_llama32_3b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T02:06:00",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "609517",
+  "config": "training/configs/elbo_eig_v2_llama32_3b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T02:06:00",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "609518",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama32_3b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [
+   "609516",
+   "609517"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_qwen3_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_v2_qwen3_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_llama31_8b_lora_seed1.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_v2_llama31_8b_lora_seed1.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_v2_student_seed1:7,elbo_eig_student_seed1:1",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_llama32_3b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_v2_llama32_3b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama32_3b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_qwen3_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_v2_qwen3_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official200_qwen3_8b.yaml",
+  "shards": "(baked into the generated script)",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/eval_rebuttal_official200_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_llama31_8b_lora_seed1.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_v2_llama31_8b_lora_seed1.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official200_llama31_8b_seed1.yaml",
+  "shards": "(baked into the generated script)",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/eval_rebuttal_official200_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_llama32_3b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/elbo_eig_v2_llama32_3b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "movie",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official200_llama32_3b.yaml",
+  "shards": "(baked into the generated script)",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/eval_rebuttal_official200_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/rebuttal/elbo_eig_action_only_qwen3_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_action_only_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/rebuttal/elbo_eig_v2_qwen3_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "base:4,elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/rebuttal/elbo_eig_action_only_llama31_8b_lora_seed1.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_action_only_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/rebuttal/elbo_eig_v2_llama31_8b_lora_seed1.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_action_only_student_seed1:4,elbo_eig_student_v2_seed1:4",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/rebuttal/elbo_eig_action_only_llama32_3b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_action_only_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "DRY",
+  "config": "training/configs/rebuttal/elbo_eig_v2_llama32_3b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:21",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama32_3b.yaml",
+  "shards": "base:4,elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "depends_on": [
+   "DRY",
+   "DRY"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "609655",
+  "config": "training/configs/elbo_eig_qwen3_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "609656",
+  "config": "training/configs/elbo_eig_v2_qwen3_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "609657",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [
+   "609655",
+   "609656"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "609658",
+  "config": "training/configs/elbo_eig_llama31_8b_lora_seed1.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "609659",
+  "config": "training/configs/elbo_eig_v2_llama31_8b_lora_seed1.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "609660",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_v2_student_seed1:7,elbo_eig_student_seed1:1",
+  "depends_on": [
+   "609658",
+   "609659"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "609661",
+  "config": "training/configs/elbo_eig_llama32_3b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "609662",
+  "config": "training/configs/elbo_eig_v2_llama32_3b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:44",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "609663",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama32_3b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [
+   "609661",
+   "609662"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "609664",
+  "config": "training/configs/elbo_eig_qwen3_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "609665",
+  "config": "training/configs/elbo_eig_v2_qwen3_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "609666",
+  "config": "evaluation/official_v2/configs/rebuttal_official200_qwen3_8b.yaml",
+  "shards": "(baked into the generated script)",
+  "depends_on": [
+   "609664",
+   "609665"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/eval_rebuttal_official200_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "609667",
+  "config": "training/configs/elbo_eig_llama31_8b_lora_seed1.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "609668",
+  "config": "training/configs/elbo_eig_v2_llama31_8b_lora_seed1.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "609669",
+  "config": "evaluation/official_v2/configs/rebuttal_official200_llama31_8b_seed1.yaml",
+  "shards": "(baked into the generated script)",
+  "depends_on": [
+   "609667",
+   "609668"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/eval_rebuttal_official200_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "609670",
+  "config": "training/configs/elbo_eig_llama32_3b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "609671",
+  "config": "training/configs/elbo_eig_v2_llama32_3b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "movie",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "609672",
+  "config": "evaluation/official_v2/configs/rebuttal_official200_llama32_3b.yaml",
+  "shards": "(baked into the generated script)",
+  "depends_on": [
+   "609670",
+   "609671"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/eval_rebuttal_official200_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "609673",
+  "config": "training/configs/rebuttal/elbo_eig_action_only_qwen3_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_action_only_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "train",
+  "job_id": "609674",
+  "config": "training/configs/rebuttal/elbo_eig_v2_qwen3_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_qwen3_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "609675",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "base:4,elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "depends_on": [
+   "609673",
+   "609674"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "609676",
+  "config": "training/configs/rebuttal/elbo_eig_action_only_llama31_8b_lora_seed1.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_action_only_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "train",
+  "job_id": "609677",
+  "config": "training/configs/rebuttal/elbo_eig_v2_llama31_8b_lora_seed1.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "609678",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_action_only_student_seed1:4,elbo_eig_student_v2_seed1:4",
+  "depends_on": [
+   "609676",
+   "609677"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "609679",
+  "config": "training/configs/rebuttal/elbo_eig_action_only_llama32_3b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_action_only_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "train",
+  "job_id": "609680",
+  "config": "training/configs/rebuttal/elbo_eig_v2_llama32_3b_lora_seed0.yaml",
+  "variant": "v2",
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama32_3b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-10T09:17:45",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "609681",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama32_3b.yaml",
+  "shards": "base:4,elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "depends_on": [
+   "609679",
+   "609680"
+  ],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T14:39:05",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T14:39:06",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_v2_student_seed1:7,elbo_eig_student_seed1:1",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T14:39:06",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "base:4,elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T14:39:06",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_action_only_student_seed1:4,elbo_eig_student_v2_seed1:4",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T14:39:06",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama32_3b.yaml",
+  "shards": "base:4,elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T14:39:35",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "610080",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T14:39:35",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "610081",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama32_3b.yaml",
+  "shards": "elbo_eig_v2_student:6,base:1,elbo_eig_student:1",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T14:39:35",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "610082",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_v2_student_seed1:7,elbo_eig_student_seed1:1",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T14:39:36",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "610083",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "base:4,elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T14:39:36",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "610084",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_action_only_student_seed1:4,elbo_eig_student_v2_seed1:4",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T14:39:36",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "610085",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama32_3b.yaml",
+  "shards": "base:4,elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T16:17:29",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_student_seed1:4",
+  "gpus": 4,
+  "remaining_rows": {
+   "elbo_eig_student_seed1": 100,
+   "elbo_eig_v2_student_seed1": 0
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T16:17:29",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama32_3b.yaml",
+  "shards": "base:2,elbo_eig_student:2",
+  "gpus": 4,
+  "remaining_rows": {
+   "base": 100,
+   "elbo_eig_student": 100,
+   "elbo_eig_v2_student": 0
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T16:17:29",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "gpus": 4,
+  "remaining_rows": {
+   "base": 0,
+   "elbo_eig_action_only_student": 100,
+   "elbo_eig_student_v2": 100
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T16:17:29",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_student_v2_seed1:4",
+  "gpus": 4,
+  "remaining_rows": {
+   "elbo_eig_action_only_student_seed1": 0,
+   "elbo_eig_student_v2_seed1": 100
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T16:17:29",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama32_3b.yaml",
+  "shards": "elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "gpus": 4,
+  "remaining_rows": {
+   "base": 0,
+   "elbo_eig_action_only_student": 100,
+   "elbo_eig_student_v2": 100
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T16:17:30",
+  "bundle": "circuit",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "DRY",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "base:2,elbo_eig_student:1,elbo_eig_v2_student:5",
+  "gpus": 8,
+  "remaining_rows": {
+   "base": 100,
+   "elbo_eig_student": 100,
+   "elbo_eig_v2_student": 96
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T16:18:00",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "610128",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_student_seed1:4",
+  "gpus": 4,
+  "remaining_rows": {
+   "elbo_eig_student_seed1": 100,
+   "elbo_eig_v2_student_seed1": 0
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T16:18:00",
+  "bundle": "circuit",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "610129",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama32_3b.yaml",
+  "shards": "base:2,elbo_eig_student:2",
+  "gpus": 4,
+  "remaining_rows": {
+   "base": 100,
+   "elbo_eig_student": 100,
+   "elbo_eig_v2_student": 0
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T16:18:00",
+  "bundle": "word",
+  "backbone": "qwen3_8b",
+  "kind": "eval",
+  "job_id": "610130",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_qwen3_8b.yaml",
+  "shards": "elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "gpus": 4,
+  "remaining_rows": {
+   "base": 0,
+   "elbo_eig_action_only_student": 100,
+   "elbo_eig_student_v2": 100
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_qwen3_8b"
+ },
+ {
+  "stamp": "2026-11-10T16:18:00",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "eval",
+  "job_id": "610131",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama31_8b_seed1.yaml",
+  "shards": "elbo_eig_student_v2_seed1:4",
+  "gpus": 4,
+  "remaining_rows": {
+   "elbo_eig_action_only_student_seed1": 0,
+   "elbo_eig_student_v2_seed1": 100
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama31_8b_seed1"
+ },
+ {
+  "stamp": "2026-11-10T16:18:00",
+  "bundle": "word",
+  "backbone": "llama32_3b",
+  "kind": "eval",
+  "job_id": "610132",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama32_3b.yaml",
+  "shards": "elbo_eig_action_only_student:2,elbo_eig_student_v2:2",
+  "gpus": 4,
+  "remaining_rows": {
+   "base": 0,
+   "elbo_eig_action_only_student": 100,
+   "elbo_eig_student_v2": 100
+  },
+  "depends_on": [],
+  "output_dir": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/eval_rebuttal_official100_llama32_3b"
+ },
+ {
+  "stamp": "2026-11-10T22:27:41",
+  "bundle": "circuit",
+  "kind": "finish",
+  "job_id": "FALLBACK:610504",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml",
+  "note": "step 5 (compare + report) after the stride row-id fix"
+ },
+ {
+  "stamp": "2026-11-10T22:27:41",
+  "bundle": "circuit",
+  "kind": "finish",
+  "job_id": "FALLBACK:610505",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama32_3b.yaml",
+  "note": "step 5 (compare + report) after the stride row-id fix"
+ },
+ {
+  "stamp": "2026-11-10T22:27:41",
+  "bundle": "circuit",
+  "kind": "finish",
+  "job_id": "FALLBACK:610506",
+  "config": "evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml",
+  "note": "step 5 (compare + report) after the stride row-id fix"
+ },
+ {
+  "stamp": "2026-11-11T09:19:27",
+  "bundle": "all",
+  "kind": "compare",
+  "job_id": "610761",
+  "note": "compare_backbones.py -> stage2/rebuttal/results/compare_*.md"
+ },
+ {
+  "stamp": "2026-11-12T00:03:03",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "diag_constrained",
+  "job_id": "617526",
+  "config": "evaluation/official/configs/rebuttal/rebuttal_official100_llama31_8b_seed1.yaml",
+  "condition": "elbo_eig_student_v2_seed1",
+  "rows": 100,
+  "output_dir": "outputs/stage2_word/diag_constrained_attempt/rebuttal_official100_llama31_8b_seed1/elbo_eig_student_v2_seed1"
+ },
+ {
+  "stamp": "2026-11-12T00:03:03",
+  "bundle": "word",
+  "backbone": "llama31_8b",
+  "kind": "diag_constrained",
+  "job_id": "617527",
+  "config": "evaluation/official/configs/official400_5cond.yaml",
+  "condition": "elbo_eig_student_v2",
+  "rows": 100,
+  "output_dir": "outputs/stage2_word/diag_constrained_attempt/official400_5cond/elbo_eig_student_v2"
+ },
+ {
+  "stamp": "2026-11-12T00:27:58",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "train_control",
+  "job_id": "618379",
+  "config": "training/configs/exact_bayes_eig_v2_uninfbelief_llama31_8b_lora_seed0.yaml",
+  "variant": "v2",
+  "note": "token-matched uninformative-belief control (constant 0.50 belief lines), Exact-Bayes+EIG teacher, seed 0",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/exact_bayes_eig_v2_uninfbelief_llama31_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-12T00:29:37",
+  "bundle": "circuit",
+  "backbone": "llama31_8b",
+  "kind": "eval_control",
+  "job_id": "618533",
+  "config": "evaluation/official_v2/configs/control_official300_uninfbelief_seed0.yaml",
+  "shards": "exact_bayes_eig_v2_uninfbelief_student:8",
+  "gpus": 8,
+  "depends_on": [
+   "618379"
+  ],
+  "note": "official 300 rows; cross_run pairs vs eval_official300_4cond_seed0 (action-only exact student, base); pair vs the scratchpad student afterwards",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_control_official300_uninfbelief_seed0"
+ },
+ {
+  "stamp": "2026-11-12T08:32:21",
+  "bundle": "circuit",
+  "kind": "eval_control",
+  "job_id": "619232",
+  "config": "evaluation/official_v2/configs/control_official300_uninfbelief_seed0.yaml",
+  "shards": "exact_bayes_eig_v2_uninfbelief_student:8",
+  "note": "resubmission of 618533 (preflight: require_base_first + accepted_v2_dataset_dirs)"
+ },
+ {
+  "stamp": "2026-11-12T08:32:21",
+  "bundle": "circuit",
+  "kind": "control_analysis",
+  "job_id": "619233",
+  "depends_on": [
+   "619232"
+  ],
+  "note": "compare_runs vs 4cond + analyze_control_circuit.py -> results/control_uninfbelief_circuit.md"
+ },
+ {
+  "stamp": "2026-11-13T00:41:42",
+  "bundle": "circuit",
+  "kind": "tiebreak_data",
+  "job_id": "621490",
+  "note": "exact_bayes_eig_lowidx rollout + validate + compile + report + freeze (teacher_tiebreak.py)"
+ },
+ {
+  "stamp": "2026-11-13T00:41:42",
+  "bundle": "circuit",
+  "kind": "train",
+  "job_id": "621491",
+  "depends_on": [
+   "621490"
+  ],
+  "config": "training/configs/exact_bayes_eig_lowidx_llama31_8b_lora_seed0.yaml",
+  "variant": "v1",
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/exact_bayes_eig_lowidx_llama31_8b_lora_seed0"
+ },
+ {
+  "stamp": "2026-11-13T00:41:42",
+  "bundle": "circuit",
+  "kind": "eval",
+  "job_id": "621492",
+  "depends_on": [
+   "621491"
+  ],
+  "config": "evaluation/official_v2/configs/tiebreak_official300_seed0.yaml",
+  "shards": "exact_bayes_eig_lowidx_student:8",
+  "gpus": 8,
+  "output_dir": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_tiebreak_official300_seed0"
+ },
+ {
+  "stamp": "2026-11-13T00:41:42",
+  "bundle": "circuit",
+  "kind": "tiebreak_analysis",
+  "job_id": "621493",
+  "depends_on": [
+   "621492"
+  ],
+  "note": "results/tiebreak_circuit.md + tiebreak_teacher_report.md"
+ },
+ {
+  "stamp": "2026-11-16T12:50:00",
+  "bundle": "word",
+  "kind": "redecode_paired_analysis",
+  "job_id": "625103",
+  "depends_on": [],
+  "note": "scripts/rebuttal_word_redecode_analysis.sbatch -> results/word_seed1_redecode_paired.{json,md} (COMPLETED, 3 s)"
+ }
+]

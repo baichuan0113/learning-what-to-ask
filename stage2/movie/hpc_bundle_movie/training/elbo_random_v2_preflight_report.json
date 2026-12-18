@@ -1,0 +1,279 @@
+{
+ "ready": true,
+ "checks": [
+  [
+   "Frozen input hashes",
+   true,
+   "33 files verified"
+  ],
+  [
+   "Frozen list covers train/val files",
+   true,
+   "train.jsonl, val.jsonl listed"
+  ],
+  [
+   "Dataset paths exist",
+   true,
+   "data/movie_recommendation/sft/movie_sft_v2/elbo_random/train.jsonl, data/movie_recommendation/sft/movie_sft_v2/elbo_random/val.jsonl"
+  ],
+  [
+   "Config uses the configured teacher only",
+   true,
+   "teacher=elbo_random"
+  ],
+  [
+   "inventory_rebalancing is false",
+   true,
+   "False"
+  ],
+  [
+   "packing is false",
+   true,
+   "False"
+  ],
+  [
+   "training seed = 0",
+   true,
+   "seed=0 data_seed=0"
+  ],
+  [
+   "Train rows",
+   true,
+   "3600 (expected 3600)"
+  ],
+  [
+   "Val rows",
+   true,
+   "400 (expected 400)"
+  ],
+  [
+   "Rows are teacher/split-consistent",
+   true,
+   "24 messages per dialogue"
+  ],
+  [
+   "SFT rows carry the movie_sft_v2 schema (protocol v2)",
+   true,
+   "movie_sft_v2"
+  ],
+  [
+   "Prompt template hash consistent",
+   true,
+   "rows=['d2e2469071e477e5...'] frozen=d2e2469071e477e5... live prompts/=d2e2469071e477e5..."
+  ],
+  [
+   "Config differs from the ELBO+EIG anchor only in the allowed keys",
+   true,
+   "diff=['experiment_name', 'frozen_manifest', 'frozen_sha256', 'max_seq_length', 'output_dir', 'post_training', 'protocol', 'teacher', 'train_file', 'val_file'] allowed=['expected_train_rows', 'expected_val_rows', 'experiment_name', 'frozen_manifest', 'frozen_sha256', 'max_seq_length', 'output_dir', 'post_training', 'protocol', 'teacher', 'train_file', 'val_file'] anchor=training/configs/elbo_eig_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "max_seq_length = 6144 (D8 / v2 D6, protocol v2)",
+   true,
+   "6144"
+  ],
+  [
+   "Global batch = 16 dialogues/update",
+   true,
+   "2 GPUs x 2 x 4 = 16"
+  ],
+  [
+   "Recipe constants",
+   true,
+   "LoRA r32/a64/d0.05 on q,k,v,o,gate,up,down; 3 epochs; lr 2e-4 cosine; warmup 0.03; wd 0.01; grad-norm 1; bf16; ckpt; best by eval_loss"
+  ],
+  [
+   "Model checkpoint locally accessible",
+   true,
+   "meta-llama/Llama-3.1-8B-Instruct: 4 safetensors shards cached"
+  ],
+  [
+   "Tokenizer",
+   true,
+   "PreTrainedTokenizerFast, vocab 128256, pad=<|finetune_right_pad_id|> (id 128004), eos=<|eot_id|> (id 128009)"
+  ],
+  [
+   "Sequence-length scan",
+   true,
+   "train min/mean/p50/p90/p95/p99/max = 4587/4652.0/4652/4677/4684/4695/4709; val max = 4696"
+  ],
+  [
+   "Chosen max_seq_length",
+   true,
+   "6144"
+  ],
+  [
+   "Examples truncated",
+   true,
+   "0 of 4000 over 6144"
+  ],
+  [
+   "Assistant-only masking",
+   true,
+   "any_supervised=True, supervised_spans_equal_assistant_messages=True, no_system_tokens_supervised=True, no_user_tokens_supervised=True, assistant_question_content_supervised=True, assistant_final_recommendation_supervised=True, no_environment_answer_supervised=True, no_user_message_text_supervised=True, header_not_supervised=True"
+  ],
+  [
+   "LoRA target modules validated",
+   true,
+   "{'q_proj': 32, 'k_proj': 32, 'v_proj': 32, 'o_proj': 32, 'gate_proj': 32, 'up_proj': 32, 'down_proj': 32} (layers=32)"
+  ],
+  [
+   "Training config saved",
+   true,
+   "training/configs/elbo_random_v2_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "Slurm script saved (symlink in ~/paper_distilliation/scripts)",
+   true,
+   "/path/to/REPO_ROOT/scripts/stage2_movie_train_elbo_random_v2_llama31_8b.sbatch -> /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/scripts/stage2_movie_train_elbo_random_v2_llama31_8b.sbatch"
+  ],
+  [
+   "Slurm script requests 2 GPUs and the batch partition",
+   true,
+   "--gres=gpu:2, --partition=batch, torchrun --nproc_per_node=2"
+  ],
+  [
+   "Slurm script trains this config",
+   true,
+   "elbo_random_v2_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "Slurm script has no official evaluation",
+   true,
+   "no official-test references"
+  ],
+  [
+   "Output directory is unique (no completed run)",
+   true,
+   "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_random_v2_llama31_8b_lora_seed0"
+  ],
+  [
+   "Training packages import",
+   true,
+   "torch 2.8.0+cu128 (cuda 12.8), transformers 4.57.1, peft 0.17.1, accelerate 1.10.1"
+  ]
+ ],
+ "info": {
+  "prompt_template_sha256": "d2e2469071e477e5300e9f405b38b79930d415a3a1487f9537b8b1c5d4736cc8",
+  "train_rows": 3600,
+  "val_rows": 400,
+  "model_type": "llama",
+  "train_len": {
+   "n": 3600,
+   "min": 4587,
+   "mean": 4652.016944444445,
+   "p50": 4651.5,
+   "p90": 4677.0,
+   "p95": 4684.0,
+   "p99": 4695.0,
+   "max": 4709,
+   "supervised_tokens_total": 4150082,
+   "supervised_tokens_mean": 1152.8005555555555
+  },
+  "val_len": {
+   "n": 400,
+   "min": 4612,
+   "mean": 4646.66,
+   "p50": 4644.0,
+   "p90": 4670.1,
+   "p95": 4680.0,
+   "p99": 4691.0,
+   "max": 4696,
+   "supervised_tokens_total": 459954,
+   "supervised_tokens_mean": 1149.885
+  },
+  "mask_examples": [
+   {
+    "episode_id": "main_s0000_u00",
+    "n_tokens": 4643,
+    "n_supervised": 1152,
+    "supervised_spans": [
+     "<belief>0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45</belief>\n<question>Would you prefer watching The Obsidian Phoenix's Rise over The Violet Carnival?</question><|eot_id|>",
+     "<belief>0.44, 0.40, 0.45, 0.41, 0.52, 0.45, 0.41, 0.53</belief>\n<question>Would you prefer watching The Obsidian Kingdom over The Obsidian Phoenix's Rise?</question><|eot_id|>",
+     "<belief>0.45, 0.37, 0.46, 0.34, 0.52, 0.47, 0.50, 0.52</belief>\n<question>Would you prefer watching The Clockwork Covenant over The Obsidian Phoenix's Rise?</question><|eot_id|>",
+     "<belief>0.46, 0.37, 0.47, 0.33, 0.53, 0.51, 0.49, 0.52</belief>\n<question>Would you prefer watching Beneath the Burning Aurora over The Violet Carnival?</question><|eot_id|>",
+     "<belief>0.46, 0.35, 0.47, 0.32, 0.55, 0.52, 0.48, 0.54</belief>\n<question>Would you prefer watching The Obsidian Cathedral over The Last Voyage?</question><|eot_id|>",
+     "<belief>0.40, 0.36, 0.45, 0.29, 0.47, 0.55, 0.63, 0.54</belief>\n<question>Would you prefer watching The Hidden Reckoning over Beneath the Velvet Stars?</question><|eot_id|>",
+     "<belief>0.37, 0.34, 0.45, 0.29, 0.47, 0.52, 0.65, 0.59</belief>\n<question>Would you prefer watching The Hidden Voyage over Whispers of the Copper Ice?</question><|eot_id|>",
+     "<belief>0.36, 0.34, 0.45, 0.27, 0.47, 0.53, 0.64, 0.61</belief>\n<question>Would you prefer watching The Hidden Voyage over A Song of Iron and Fate?</question><|eot_id|>",
+     "<belief>0.37, 0.28, 0.55, 0.45, 0.44, 0.48, 0.67, 0.44</belief>\n<question>Would you prefer watching The Marble Oracle over The Shattered Sanctuary?</question><|eot_id|>",
+     "<belief>0.37, 0.28, 0.54, 0.45, 0.44, 0.49, 0.67, 0.45</belief>\n<question>Would you prefer watching Whispers of the Copper Ice over The Marble Oracle?</question><|eot_id|>",
+     "<belief>0.37, 0.28, 0.54, 0.45, 0.44, 0.48, 0.67, 0.44</belief>\n<scores>Shadows of the Hidden Valley: 3.76; The Iron Wolf's Lament: 3.89; Beneath the Midnight Rain: 3.94; The Scarlet Harbor: 3.77; A Song of Rain and Time: 3.89; The Sapphire Archive: 4.08; The Ivory Pilgrim: 3.78; A Song of Time and Smoke: 4.01; A Song of Iron and Silence: 3.81; The Obsidian Tempest: 3.64; The Shattered Warrior: 3.77; The Hollow Owl's Oath: 3.88; A Song of Stone and Despair: 4.12; The Velvet Heron's Fall: 3.55; The Scarlet Fox's Oath: 3.76; The Velvet Oracle: 3.73; Beneath the Iron Dawn: 4.08; A Song of Fate and Wind: 3.98; Beneath the Crimson Sky: 3.82; The Gilded Fortress: 3.98; The Hidden Orchard: 3.91; Beneath the Quiet Stars: 3.85; Shadows of the Sapphire Road: 3.73; Whispers of the Burning Rain: 3.94; The Sapphire Oracle: 3.95; A Song of Iron and Ghosts: 3.70; The Midnight Serpent's Vow: 4.00; A Song of Salt and Dusk: 3.89; The Quiet Serpent's Dream: 4.07; A Dance with Hope: 3.66; Echoes in the Observatory: 3.81; The Silver Meridian: 3.91; Shadows of the Last Cellar: 4.05; Whispers of the Forgotten Comet: 3.87; The Paper Legend: 3.77; Beneath the Golden Comet: 3.58; The Wandering Horizon: 3.88; The Copper Parade: 3.82; Beneath the Violet Frost: 3.91; The Wandering Raven's Kiss: 3.61</scores>\n<recommend>A Song of Stone and Despair</recommend><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "main_s0000_u01",
+    "n_tokens": 4640,
+    "n_supervised": 1149,
+    "supervised_spans": [
+     "<belief>0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45</belief>\n<question>Would you prefer watching Echoes in the Temple over The Eternal Fox's Path?</question><|eot_id|>",
+     "<belief>0.36, 0.45, 0.45, 0.54, 0.55, 0.49, 0.27, 0.38</belief>\n<question>Would you prefer watching The Obsidian Kingdom over A Song of Iron and Fate?</question><|eot_id|>",
+     "<belief>0.35, 0.45, 0.46, 0.60, 0.54, 0.48, 0.24, 0.40</belief>\n<question>Would you prefer watching The Last Voyage over The Violet Carnival?</question><|eot_id|>",
+     "<belief>0.29, 0.45, 0.43, 0.63, 0.50, 0.45, 0.25, 0.49</belief>\n<question>Would you prefer watching The Obsidian Kingdom over The Obsidian Cathedral?</question><|eot_id|>",
+     "<belief>0.31, 0.43, 0.43, 0.63, 0.51, 0.44, 0.26, 0.49</belief>\n<question>Would you prefer watching The Obsidian Kingdom over The Obsidian Phoenix's Rise?</question><|eot_id|>",
+     "<belief>0.29, 0.45, 0.43, 0.66, 0.51, 0.42, 0.23, 0.49</belief>\n<question>Would you prefer watching The Hidden Reckoning over Beneath the Burning Aurora?</question><|eot_id|>",
+     "<belief>0.31, 0.43, 0.45, 0.66, 0.51, 0.43, 0.23, 0.49</belief>\n<question>Would you prefer watching The Hidden Voyage over Whispers of the Copper Ice?</question><|eot_id|>",
+     "<belief>0.27, 0.44, 0.45, 0.64, 0.52, 0.45, 0.22, 0.56</belief>\n<question>Would you prefer watching Beneath the Burning Aurora over The Last Voyage?</question><|eot_id|>",
+     "<belief>0.29, 0.39, 0.48, 0.63, 0.60, 0.46, 0.22, 0.56</belief>\n<question>Would you prefer watching Beneath the Velvet Stars over The Last Voyage?</question><|eot_id|>",
+     "<belief>0.24, 0.41, 0.47, 0.66, 0.53, 0.44, 0.22, 0.60</belief>\n<question>Would you prefer watching Whispers of the Copper Ice over The Marble Oracle?</question><|eot_id|>",
+     "<belief>0.24, 0.42, 0.47, 0.67, 0.53, 0.42, 0.21, 0.60</belief>\n<scores>Shadows of the Hidden Valley: 3.96; The Iron Wolf's Lament: 3.59; Beneath the Midnight Rain: 3.91; The Scarlet Harbor: 3.90; A Song of Rain and Time: 3.81; The Sapphire Archive: 3.43; The Ivory Pilgrim: 3.87; A Song of Time and Smoke: 3.95; A Song of Iron and Silence: 3.73; The Obsidian Tempest: 3.54; The Shattered Warrior: 3.63; The Hollow Owl's Oath: 3.85; A Song of Stone and Despair: 3.34; The Velvet Heron's Fall: 3.74; The Scarlet Fox's Oath: 3.64; The Velvet Oracle: 3.67; Beneath the Iron Dawn: 4.09; A Song of Fate and Wind: 4.14; Beneath the Crimson Sky: 3.69; The Gilded Fortress: 4.22; The Hidden Orchard: 4.00; Beneath the Quiet Stars: 3.79; Shadows of the Sapphire Road: 3.76; Whispers of the Burning Rain: 3.92; The Sapphire Oracle: 4.04; A Song of Iron and Ghosts: 3.71; The Midnight Serpent's Vow: 3.91; A Song of Salt and Dusk: 3.51; The Quiet Serpent's Dream: 3.89; A Dance with Hope: 3.81; Echoes in the Observatory: 3.72; The Silver Meridian: 4.02; Shadows of the Last Cellar: 3.82; Whispers of the Forgotten Comet: 3.78; The Paper Legend: 3.39; Beneath the Golden Comet: 3.84; The Wandering Horizon: 3.89; The Copper Parade: 3.88; Beneath the Violet Frost: 3.37; The Wandering Raven's Kiss: 3.79</scores>\n<recommend>The Gilded Fortress</recommend><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "main_s0000_u02",
+    "n_tokens": 4640,
+    "n_supervised": 1149,
+    "supervised_spans": [
+     "<belief>0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45</belief>\n<question>Would you prefer watching The Hidden Reckoning over The Violet Carnival?</question><|eot_id|>",
+     "<belief>0.43, 0.42, 0.42, 0.42, 0.52, 0.43, 0.46, 0.55</belief>\n<question>Would you prefer watching The Clockwork Covenant over The Shattered Sanctuary?</question><|eot_id|>",
+     "<belief>0.46, 0.39, 0.40, 0.43, 0.52, 0.51, 0.46, 0.54</belief>\n<question>Would you prefer watching Beneath the Velvet Stars over The Eternal Fox's Path?</question><|eot_id|>",
+     "<belief>0.49, 0.39, 0.40, 0.40, 0.52, 0.51, 0.49, 0.54</belief>\n<question>Would you prefer watching The Marble Oracle over Echoes in the Temple?</question><|eot_id|>",
+     "<belief>0.46, 0.39, 0.38, 0.51, 0.57, 0.51, 0.32, 0.54</belief>\n<question>Would you prefer watching Whispers of the Copper Ice over Beneath the Velvet Stars?</question><|eot_id|>",
+     "<belief>0.34, 0.38, 0.42, 0.51, 0.57, 0.51, 0.30, 0.62</belief>\n<question>Would you prefer watching The Last Voyage over The Copper Symphony?</question><|eot_id|>",
+     "<belief>0.35, 0.28, 0.47, 0.56, 0.56, 0.48, 0.31, 0.62</belief>\n<question>Would you prefer watching Echoes in the Temple over The Eternal Fox's Path?</question><|eot_id|>",
+     "<belief>0.32, 0.28, 0.47, 0.60, 0.60, 0.51, 0.25, 0.59</belief>\n<question>Would you prefer watching Beneath the Burning Aurora over A Song of Iron and Fate?</question><|eot_id|>",
+     "<belief>0.32, 0.28, 0.48, 0.61, 0.61, 0.51, 0.25, 0.60</belief>\n<question>Would you prefer watching The Violet Carnival over A Song of Iron and Fate?</question><|eot_id|>",
+     "<belief>0.31, 0.28, 0.58, 0.64, 0.54, 0.51, 0.26, 0.56</belief>\n<question>Would you prefer watching The Obsidian Cathedral over The Crimson Garden?</question><|eot_id|>",
+     "<belief>0.31, 0.28, 0.58, 0.64, 0.54, 0.50, 0.26, 0.55</belief>\n<scores>Shadows of the Hidden Valley: 3.95; The Iron Wolf's Lament: 3.80; Beneath the Midnight Rain: 4.02; The Scarlet Harbor: 3.92; A Song of Rain and Time: 3.93; The Sapphire Archive: 3.57; The Ivory Pilgrim: 3.96; A Song of Time and Smoke: 4.12; A Song of Iron and Silence: 3.87; The Obsidian Tempest: 3.57; The Shattered Warrior: 3.83; The Hollow Owl's Oath: 3.89; A Song of Stone and Despair: 3.42; The Velvet Heron's Fall: 3.69; The Scarlet Fox's Oath: 3.79; The Velvet Oracle: 3.68; Beneath the Iron Dawn: 4.15; A Song of Fate and Wind: 4.05; Beneath the Crimson Sky: 3.76; The Gilded Fortress: 4.28; The Hidden Orchard: 4.08; Beneath the Quiet Stars: 3.91; Shadows of the Sapphire Road: 3.83; Whispers of the Burning Rain: 4.04; The Sapphire Oracle: 4.13; A Song of Iron and Ghosts: 3.86; The Midnight Serpent's Vow: 4.04; A Song of Salt and Dusk: 3.73; The Quiet Serpent's Dream: 4.13; A Dance with Hope: 3.80; Echoes in the Observatory: 3.79; The Silver Meridian: 4.09; Shadows of the Last Cellar: 3.97; Whispers of the Forgotten Comet: 3.99; The Paper Legend: 3.61; Beneath the Golden Comet: 3.74; The Wandering Horizon: 3.88; The Copper Parade: 3.94; Beneath the Violet Frost: 3.43; The Wandering Raven's Kiss: 3.85</scores>\n<recommend>The Gilded Fortress</recommend><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "main_s0180_u00",
+    "n_tokens": 4654,
+    "n_supervised": 1152,
+    "supervised_spans": [
+     "<belief>0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45</belief>\n<question>Would you prefer watching Echoes in the Forest over The Scarlet Heron's Rise?</question><|eot_id|>",
+     "<belief>0.36, 0.51, 0.45, 0.36, 0.45, 0.44, 0.56, 0.45</belief>\n<question>Would you prefer watching The Iron Wolf's Lament over Echoes in the Forest?</question><|eot_id|>",
+     "<belief>0.37, 0.50, 0.45, 0.33, 0.48, 0.45, 0.57, 0.48</belief>\n<question>Would you prefer watching A Song of Fire and Thunder over Echoes in the Forest?</question><|eot_id|>",
+     "<belief>0.37, 0.50, 0.48, 0.32, 0.50, 0.45, 0.57, 0.48</belief>\n<question>Would you prefer watching Beneath the Marble Sea over The Scarlet Heron's Rise?</question><|eot_id|>",
+     "<belief>0.32, 0.55, 0.46, 0.29, 0.49, 0.45, 0.60, 0.48</belief>\n<question>Would you prefer watching The Lonely Carnival over A Dance with Rain?</question><|eot_id|>",
+     "<belief>0.31, 0.59, 0.46, 0.29, 0.49, 0.47, 0.59, 0.47</belief>\n<question>Would you prefer watching A Song of Dusk and Hope over The Frozen Fox's Fall?</question><|eot_id|>",
+     "<belief>0.22, 0.59, 0.46, 0.29, 0.53, 0.47, 0.59, 0.51</belief>\n<question>Would you prefer watching The Emerald Mirror over Beneath the Lonely Comet?</question><|eot_id|>",
+     "<belief>0.22, 0.64, 0.46, 0.28, 0.50, 0.49, 0.58, 0.49</belief>\n<question>Would you prefer watching The Emerald Mirror over The Lonely Throne?</question><|eot_id|>",
+     "<belief>0.22, 0.59, 0.50, 0.35, 0.42, 0.48, 0.68, 0.48</belief>\n<question>Would you prefer watching The Velvet Cipher over Shadows of the Frozen Citadel?</question><|eot_id|>",
+     "<belief>0.22, 0.58, 0.50, 0.34, 0.42, 0.48, 0.68, 0.48</belief>\n<question>Would you prefer watching Beneath the Lonely Comet over The Velvet Cipher?</question><|eot_id|>",
+     "<belief>0.22, 0.62, 0.50, 0.34, 0.38, 0.48, 0.68, 0.46</belief>\n<scores>The Hollow Heron's Fall: 3.67; A Song of Rain and Silence: 3.73; Whispers of the Amber Stars: 3.77; Whispers of the Eternal Comet: 3.73; The Silver Sanctuary: 4.63; The Paper Wolf's Dream: 3.72; Beneath the Obsidian Eclipse: 3.77; A Dance with Smoke: 3.83; Beneath the Cobalt Dawn: 3.78; Whispers of the Shattered Ice: 3.77; Beneath the Last Sea: 3.69; A Song of Stone and Despair: 3.65; The Endless Archive: 3.92; Beneath the Quiet Stars: 3.69; The Wandering Lantern: 3.84; The Hidden Fortress: 3.72; The Copper Secret: 3.57; A Song of Time and Silence: 3.65; A Song of Smoke and Despair: 4.02; A Song of Honey and Sorrow: 3.90; The Sapphire Wolf's Dream: 3.82; Beneath the Copper Storm: 3.84; Beneath the Velvet Moon: 3.73; A Song of Despair and Memories: 3.93; Beneath the Lonely Sun: 3.87; A Dance with Iron: 4.06; A Song of Glass and Despair: 3.45; The Clockwork Fox's Song: 3.61; A Song of Time and Smoke: 4.30; The Hollow Secret: 3.61; The Shattered Raven's Fall: 3.78; The Broken Alchemist: 4.03; The Broken Legend: 4.10; The Cobalt Symphony: 3.86; Beneath the Hidden Comet: 4.11; A Song of Smoke and Salt: 4.09; The Hollow Covenant: 3.79; A Dance with Silence: 3.57; Beneath the Crimson Sky: 3.73; The Broken Fortress: 3.63</scores>\n<recommend>The Silver Sanctuary</recommend><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "main_s0180_u01",
+    "n_tokens": 4656,
+    "n_supervised": 1154,
+    "supervised_spans": [
+     "<belief>0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45</belief>\n<question>Would you prefer watching Beneath the Lonely Sky over The Frozen Dragon's Curse?</question><|eot_id|>",
+     "<belief>0.52, 0.43, 0.45, 0.42, 0.43, 0.47, 0.45, 0.43</belief>\n<question>Would you prefer watching The Iron Wolf's Lament over The Lonely Throne?</question><|eot_id|>",
+     "<belief>0.48, 0.43, 0.47, 0.47, 0.39, 0.48, 0.60, 0.39</belief>\n<question>Would you prefer watching A Dance with Rain over The Scarlet Heron's Rise?</question><|eot_id|>",
+     "<belief>0.48, 0.45, 0.48, 0.50, 0.39, 0.51, 0.58, 0.39</belief>\n<question>Would you prefer watching The Iron Wolf's Lament over The Lonely Carnival?</question><|eot_id|>",
+     "<belief>0.40, 0.46, 0.48, 0.57, 0.33, 0.51, 0.63, 0.36</belief>\n<question>Would you prefer watching The Iron Wolf's Lament over Echoes in the Forest?</question><|eot_id|>",
+     "<belief>0.41, 0.46, 0.49, 0.52, 0.38, 0.50, 0.63, 0.42</belief>\n<question>Would you prefer watching A Song of Dusk and Hope over Beneath the Marble Sea?</question><|eot_id|>",
+     "<belief>0.48, 0.46, 0.47, 0.49, 0.37, 0.49, 0.63, 0.43</belief>\n<question>Would you prefer watching The Emerald Mirror over Beneath the Lonely Comet?</question><|eot_id|>",
+     "<belief>0.47, 0.59, 0.47, 0.48, 0.31, 0.51, 0.62, 0.41</belief>\n<question>Would you prefer watching Beneath the Marble Sea over A Dance with Rain?</question><|eot_id|>",
+     "<belief>0.47, 0.61, 0.47, 0.48, 0.32, 0.52, 0.63, 0.42</belief>\n<question>Would you prefer watching The Frozen Fox's Fall over A Dance with Rain?</question><|eot_id|>",
+     "<belief>0.47, 0.60, 0.46, 0.48, 0.32, 0.53, 0.63, 0.42</belief>\n<question>Would you prefer watching Beneath the Lonely Comet over The Velvet Cipher?</question><|eot_id|>",
+     "<belief>0.46, 0.63, 0.46, 0.48, 0.30, 0.52, 0.63, 0.41</belief>\n<scores>The Hollow Heron's Fall: 4.05; A Song of Rain and Silence: 3.92; Whispers of the Amber Stars: 3.90; Whispers of the Eternal Comet: 4.06; The Silver Sanctuary: 4.65; The Paper Wolf's Dream: 4.15; Beneath the Obsidian Eclipse: 3.98; A Dance with Smoke: 3.97; Beneath the Cobalt Dawn: 3.97; Whispers of the Shattered Ice: 4.15; Beneath the Last Sea: 3.86; A Song of Stone and Despair: 3.94; The Endless Archive: 4.08; Beneath the Quiet Stars: 3.75; The Wandering Lantern: 3.91; The Hidden Fortress: 3.91; The Copper Secret: 3.84; A Song of Time and Silence: 4.11; A Song of Smoke and Despair: 4.15; A Song of Honey and Sorrow: 4.02; The Sapphire Wolf's Dream: 4.10; Beneath the Copper Storm: 3.87; Beneath the Velvet Moon: 4.03; A Song of Despair and Memories: 4.09; Beneath the Lonely Sun: 4.15; A Dance with Iron: 4.15; A Song of Glass and Despair: 3.78; The Clockwork Fox's Song: 3.98; A Song of Time and Smoke: 4.36; The Hollow Secret: 3.67; The Shattered Raven's Fall: 4.02; The Broken Alchemist: 4.24; The Broken Legend: 4.29; The Cobalt Symphony: 4.00; Beneath the Hidden Comet: 4.23; A Song of Smoke and Salt: 4.20; The Hollow Covenant: 3.91; A Dance with Silence: 3.79; Beneath the Crimson Sky: 3.94; The Broken Fortress: 4.10</scores>\n<recommend>The Silver Sanctuary</recommend><|eot_id|>"
+    ]
+   }
+  ],
+  "total_params_meta": 8030261248,
+  "gpu_visible_now": 0
+ }
+}

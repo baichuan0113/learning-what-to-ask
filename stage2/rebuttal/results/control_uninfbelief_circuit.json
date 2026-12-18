@@ -1,0 +1,158 @@
+{
+ "runs": {
+  "base": "outputs/stage2_circuit/eval_official300_4cond_seed0/base",
+  "A": "outputs/stage2_circuit/eval_official300_4cond_seed0/exact_bayes_eig_student",
+  "B": "outputs/stage2_circuit/eval_official300_v2_3cond_seed0/exact_bayes_eig_v2_student",
+  "C": "outputs/stage2_circuit/eval_control_official300_uninfbelief_seed0/exact_bayes_eig_v2_uninfbelief_student"
+ },
+ "profile": {
+  "base": {
+   "n": 300,
+   "success_at_18": 0.0,
+   "success_ci": [
+    0.0,
+    0.012643429997735661
+   ],
+   "bit_accuracy": 0.3804166666666667,
+   "eig_optimal_rate": 0.2635011208477685,
+   "invalid_turn_rate": 0.09129629629629629,
+   "repeat_rate": 0.0,
+   "final_parse_rate": 0.6766666666666666,
+   "failures": 300,
+   "failures_after_collapse": 99,
+   "failures_before_collapse": 201,
+   "mean_wrong_bits_in_failures": 14.87
+  },
+  "A": {
+   "n": 300,
+   "success_at_18": 0.6433333333333333,
+   "success_ci": [
+    0.5876287210234448,
+    0.6954134957105377
+   ],
+   "bit_accuracy": 0.97375,
+   "eig_optimal_rate": 0.8955555555555555,
+   "invalid_turn_rate": 0.0,
+   "repeat_rate": 0.0,
+   "final_parse_rate": 1.0,
+   "failures": 107,
+   "failures_after_collapse": 89,
+   "failures_before_collapse": 18,
+   "mean_wrong_bits_in_failures": 1.766355140186916
+  },
+  "B": {
+   "n": 300,
+   "success_at_18": 0.84,
+   "success_ci": [
+    0.7942554091313135,
+    0.8771470584702261
+   ],
+   "bit_accuracy": 0.9894444444444443,
+   "eig_optimal_rate": 0.9585185185185185,
+   "invalid_turn_rate": 0.0,
+   "repeat_rate": 0.0,
+   "final_parse_rate": 1.0,
+   "failures": 48,
+   "failures_after_collapse": 40,
+   "failures_before_collapse": 8,
+   "mean_wrong_bits_in_failures": 1.5833333333333328,
+   "final_belief_ok_rate": 1.0,
+   "final_belief_mae_vs_exact": 0.010972222222222222,
+   "guess_consistent_with_belief_rate": 1.0,
+   "belief_lines_all_0.50": 0.0,
+   "belief_mae_vs_exact_all_turns": 0.008385274894221561
+  },
+  "C": {
+   "n": 300,
+   "success_at_18": 0.7166666666666667,
+   "success_ci": [
+    0.6631845423956875,
+    0.7646699712719605
+   ],
+   "bit_accuracy": 0.9804166666666667,
+   "eig_optimal_rate": 0.8637037037037038,
+   "invalid_turn_rate": 0.0,
+   "repeat_rate": 0.0,
+   "final_parse_rate": 1.0,
+   "failures": 85,
+   "failures_after_collapse": 64,
+   "failures_before_collapse": 21,
+   "mean_wrong_bits_in_failures": 1.6588235294117648,
+   "final_belief_ok_rate": 1.0,
+   "final_belief_mae_vs_exact": 0.49555555555555564,
+   "guess_consistent_with_belief_rate": 1.0,
+   "belief_lines_all_0.50": 1.0,
+   "belief_mae_vs_exact_all_turns": 0.39771795403453325
+  }
+ },
+ "paired": {
+  "C vs A (control \u2212 action-only)": {
+   "n": 300,
+   "both_correct": 157,
+   "b_only": 58,
+   "a_only": 36,
+   "both_wrong": 49,
+   "mcnemar_p": 0.029766410087911834,
+   "diff_b_minus_a": {
+    "mean": 0.07333333333333333,
+    "ci_low": 0.01,
+    "ci_high": 0.13666666666666666,
+    "n": 300,
+    "n_boot": 10000,
+    "seed": 0,
+    "level": 0.95
+   }
+  },
+  "B vs C (scratchpad \u2212 control)": {
+   "n": 300,
+   "both_correct": 185,
+   "b_only": 67,
+   "a_only": 30,
+   "both_wrong": 18,
+   "mcnemar_p": 0.00021890976301036625,
+   "diff_b_minus_a": {
+    "mean": 0.12333333333333334,
+    "ci_low": 0.06,
+    "ci_high": 0.18666666666666668,
+    "n": 300,
+    "n_boot": 10000,
+    "seed": 0,
+    "level": 0.95
+   }
+  },
+  "B vs A (scratchpad \u2212 action-only)": {
+   "n": 300,
+   "both_correct": 170,
+   "b_only": 82,
+   "a_only": 23,
+   "both_wrong": 25,
+   "mcnemar_p": 5.956502026439826e-09,
+   "diff_b_minus_a": {
+    "mean": 0.19666666666666666,
+    "ci_low": 0.13333333333333333,
+    "ci_high": 0.25666666666666665,
+    "n": 300,
+    "n_boot": 10000,
+    "seed": 0,
+    "level": 0.95
+   }
+  },
+  "C vs base": {
+   "n": 300,
+   "both_correct": 0,
+   "b_only": 215,
+   "a_only": 0,
+   "both_wrong": 85,
+   "mcnemar_p": 3.7982270983039195e-65,
+   "diff_b_minus_a": {
+    "mean": 0.7166666666666667,
+    "ci_low": 0.6666666666666666,
+    "ci_high": 0.7666666666666667,
+    "n": 300,
+    "n_boot": 10000,
+    "seed": 0,
+    "level": 0.95
+   }
+  }
+ }
+}

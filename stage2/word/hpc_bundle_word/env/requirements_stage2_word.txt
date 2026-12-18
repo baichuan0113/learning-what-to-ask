@@ -1,0 +1,15 @@
+# Pinned to the versions the pipeline was developed and run with (env/environment_full_freeze_reference.txt has the full freeze).
+# torch is installed separately with the CUDA wheel index (see env/setup_env.sh).
+transformers==4.57.1
+peft==0.17.1
+accelerate==1.10.1
+safetensors==0.6.2
+tokenizers==0.22.1
+huggingface-hub==0.35.3
+numpy==2.2.6
+scipy==1.15.3
+PyYAML==6.0.3
+tqdm==4.67.1
+pytest==9.1.1
+sentencepiece==0.2.1
+protobuf==6.32.1

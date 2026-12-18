@@ -1,0 +1,105 @@
+# Frozen evaluation config -- official 1000 rows, SIX conditions under ONE evaluator (movie plan section 18).
+# Paths are relative to hpc_bundle_movie/.  Nothing here may change after results are observed.
+#   base                        Llama-3.1-8B-Instruct, no adapter
+#   elbo_eig_student            Job D1 adapter (ELBO+EIG teacher)
+#   elbo_random_student         Job D2 adapter (ELBO+Random teacher)
+#   elbo_unc_student            Job D3 adapter (ELBO+Uncertainty teacher)
+#   particle_bayes_eig_student  Job D4 adapter (Particle-Bayes+EIG teacher)
+#   llama31_70b_student         Job D5 adapter (Llama-3.1-70B-Instruct teacher, T70/S70)
+experiment_name: movie_official1000_6cond_seed0
+official_manifest: data/movie_recommendation/official_test_manifest.json
+expected_official_rows: 1000
+expected_manifest_file_sha256: 41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b
+prompt_dir: prompts
+expected_prompt_template_sha256: 6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68   # sft_format.load_prompts()['template_sha256']
+frozen_sha256_list: data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt                    # written by freeze_pre_job_d.py (Job M-A)
+
+base_model: meta-llama/Llama-3.1-8B-Instruct
+base_display: Base Llama-3.1-8B-Instruct
+local_files_only: true
+
+conditions:
+  - base
+  - elbo_eig_student
+  - elbo_random_student
+  - elbo_unc_student
+  - particle_bayes_eig_student
+  - llama31_70b_student
+
+# display = "8B ← " + master_trace_schema.TEACHER_DISPLAY[teacher]
+students:
+  elbo_eig_student:
+    teacher: elbo_eig
+    display: "8B ← ELBO+EIG"
+    teacher_source: "ELBO+EIG Bayesian teacher"
+    adapter: outputs/stage2_movie/elbo_eig_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/elbo_eig_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/elbo_eig_llama31_8b_lora_seed0/tokenizer
+  elbo_random_student:
+    teacher: elbo_random
+    display: "8B ← ELBO+Random"
+    teacher_source: "ELBO+Random Bayesian teacher"
+    adapter: outputs/stage2_movie/elbo_random_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/elbo_random_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/elbo_random_llama31_8b_lora_seed0/tokenizer
+  elbo_unc_student:
+    teacher: elbo_unc
+    display: "8B ← ELBO+Uncertainty"
+    teacher_source: "ELBO+Uncertainty Bayesian teacher"
+    adapter: outputs/stage2_movie/elbo_unc_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/elbo_unc_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/elbo_unc_llama31_8b_lora_seed0/tokenizer
+  particle_bayes_eig_student:
+    teacher: particle_bayes_eig
+    display: "8B ← Particle-Bayes+EIG"
+    teacher_source: "Particle-Bayes+EIG teacher (discrete Bayes over 200k grid particles)"
+    adapter: outputs/stage2_movie/particle_bayes_eig_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/particle_bayes_eig_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/particle_bayes_eig_llama31_8b_lora_seed0/tokenizer
+  llama31_70b_student:
+    teacher: llama31_70b_instruct
+    display: "8B ← Llama-3.1-70B-Instruct"
+    teacher_source: "Llama-3.1-70B-Instruct teacher (vLLM, greedy, action-only)"
+    adapter: outputs/stage2_movie/llama31_70b_instruct_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_movie/llama31_70b_instruct_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_movie/llama31_70b_instruct_llama31_8b_lora_seed0/tokenizer
+
+# protocol (D1, D3, D5, D9, D10)
+question_budget: 10
+user_model: deterministic
+no_preference_eps: 0.0
+
+decoding:
+  do_sample: false
+  num_beams: 1
+  question_max_new_tokens: 48
+  final_max_new_tokens: 32
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: "<|finetune_right_pad_id|>"
+  batch_size: 1          # one episode at a time: deterministic greedy, no padding effects
+  seed: 0
+
+smoke:
+  rows_per_condition: 4  # first 4 official rows, written to <output_dir>/smoke/<condition>/
+
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+
+# post-hoc reference-posterior EIG diagnostics (plan section 13; particle_eig_diagnostics.diagnose)
+diagnostics:
+  n_particles: 200000
+  seed: 0
+  tau: 0.1
+
+# wall-time budget used by the preflight / in-job projection (plan D9: ~20 s per episode on one A100)
+runtime:
+  assumed_seconds_per_episode: 20.0
+  wall_limit_hours: 10.0
+  projection_safety_factor: 0.9
+
+output_dir: outputs/stage2_movie/eval_official1000_6cond_seed0

@@ -1,0 +1,44 @@
+# Frozen evaluation config -- official 300 rows, Base Llama-3.1-8B-Instruct vs ELBO+EIG student (seed 0).
+# Paths are relative to hpc_bundle/.  Nothing here may change after results are observed.
+experiment_name: official300_base_vs_elbo_eig_seed0
+official_manifest: data/circuit_decoding/official_test_manifest.json
+expected_official_rows: 300
+expected_manifest_file_sha256: a4852bcb6c8fc1461e86a358cea5f433d304d15a0558fd63f50ba20713f9fef8
+prompt_dir: prompts
+expected_prompt_template_sha256: a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7
+frozen_sha256_list: data/circuit_decoding/frozen/circuit_pre_job_d_v1_sha256.txt
+
+base_model: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+student_adapter: outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/adapter_final
+student_training_report: outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/training_report.md
+student_training_tokenizer: outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/tokenizer
+
+conditions:
+  - base
+  - elbo_eig_student
+
+query_budget: 18
+
+decoding:
+  do_sample: false
+  num_beams: 1
+  query_max_new_tokens: 32
+  final_max_new_tokens: 64
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: "<|finetune_right_pad_id|>"
+  batch_size: 1          # one episode at a time: deterministic greedy, no padding effects
+  seed: 0
+
+smoke:
+  rows_per_condition: 4  # first 4 official rows, written to <output_dir>/smoke/<condition>/
+
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+
+output_dir: outputs/stage2_circuit/eval_official300_base_vs_elbo_eig_seed0

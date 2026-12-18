@@ -1,0 +1,106 @@
+# Stage 3 pilot P0 (plan rev 2, section 4, decision D1): the Stage-2 ELBO+EIG students of the OTHER two tasks zero-shot on the
+# first 400 official Movie Recommendation rows (rows 0-399 of the frozen 1000-row manifest; paired against the Stage-2 runs on
+# the same rows with compare_runs.py), plus the base, all under the s3 protocol (foreign scratchpad tags stripped, then the v2
+# path = own belief/scores as diagnostics + the v1 strict parsers; budgets 256 / 640; prompt = the ordinary v1 prompt, D3).
+# Relative paths resolve against stage2/movie/hpc_bundle_movie/; adapters of the other bundles are absolute.
+experiment_name: stage3_p0_movie_official400_seed0
+package: evaluation/official_v2
+rows:
+  source: official
+  limit: 400
+expected_rows: 400
+official_manifest: data/movie_recommendation/official_test_manifest.json
+expected_manifest_file_sha256: 41c5a8172ae86ed3b3f1c02532ba38cc091b42f0e383924868f5dadf0ae6a17b
+prompt_dirs:
+  v1: prompts
+  v2: prompts_v2
+  s3: prompts
+expected_prompt_template_sha256:
+  v1: 6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68
+  v2: d2e2469071e477e5300e9f405b38b79930d415a3a1487f9537b8b1c5d4736cc8
+  s3: 6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68
+frozen_sha256_lists:
+- data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt
+- data/movie_recommendation/frozen/movie_v2_sft_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+base_display: Base Llama-3.1-8B-Instruct
+base_displays:
+  base_s3: Base Llama-3.1-8B-Instruct (s3 protocol, v1 prompt)
+conditions:
+- base_s3
+- circuit_elbo_eig_student
+- word_elbo_eig_v2_student
+condition_protocols:
+  base_s3: s3
+  circuit_elbo_eig_student: s3
+  word_elbo_eig_v2_student: s3
+students:
+  circuit_elbo_eig_student:
+    teacher: elbo_eig
+    display: "8B <- Circuit ELBO+EIG (zero-shot on Movie)"
+    teacher_source: "Stage-2 circuit student: ELBO+EIG teacher, action-only (circuit_sft_v1); never trained on movie"
+    adapter: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/tokenizer
+  word_elbo_eig_v2_student:
+    teacher: elbo_eig
+    display: "8B <- Word ELBO+EIG v2 (zero-shot on Movie)"
+    teacher_source: "Stage-2 word student: ELBO+EIG teacher, letter-level scratchpad (word_sft_v2); never trained on movie"
+    adapter: /path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    training_report: /path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: /path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/tokenizer
+key_contrasts:
+- - circuit_elbo_eig_student
+  - base_s3
+  - 'P0 zero-shot transfer vs base (s3, same 400 rows): circuit ELBO+EIG student'
+- - word_elbo_eig_v2_student
+  - base_s3
+  - 'P0 zero-shot transfer vs base (s3, same 400 rows): word ELBO+EIG v2 student'
+- - word_elbo_eig_v2_student
+  - circuit_elbo_eig_student
+  - 'P0: word student vs circuit student on movie'
+question_budget: 10
+user_model: deterministic
+no_preference_eps: 0.0
+decoding:
+  do_sample: false
+  num_beams: 1
+  budgets:
+    v1:
+      question_max_new_tokens: 48
+      final_max_new_tokens: 32
+    v2:
+      question_max_new_tokens: 96
+      final_max_new_tokens: 640
+    s3:
+      question_max_new_tokens: 256
+      final_max_new_tokens: 640
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: <|finetune_right_pad_id|>
+  batch_size: 1
+  seed: 0
+smoke:
+  rows_per_condition: 4
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+diagnostics:
+  n_particles: 200000
+  seed: 0
+  tau: 0.1
+  belief_tracking: true
+runtime:
+  assumed_seconds_per_episode:
+    v1: 30.0
+    v2: 125.0
+    s3: 125.0
+  gpus_per_condition: 3
+  wall_limit_hours: 12.0
+  projection_safety_factor: 0.9
+output_dir: /path/to/REPO_ROOT/stage3/outputs/p0_movie_official400_seed0
+require_base_first: true

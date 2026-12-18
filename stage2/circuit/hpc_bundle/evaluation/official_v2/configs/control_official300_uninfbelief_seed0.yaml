@@ -1,0 +1,65 @@
+# CONTROL evaluation (rebuttal 2026-11-12): the Exact-Bayes+EIG student trained on the token-matched UNINFORMATIVE-BELIEF
+# scratchpad (constant '0.50' belief lines), official 300 rows, protocol v2, same prompts / budgets / decoding as
+# official300_v2_3cond.yaml.  Paired against the paper's action-only Exact-Bayes+EIG student and the base model via cross_run
+# (eval_official300_4cond_seed0); the scratchpad student (eval_official300_v2_3cond_seed0) is paired afterwards with compare_runs.py.
+experiment_name: circuit_control_official300_uninfbelief_seed0
+rows:
+  source: official
+expected_rows: 300
+official_manifest: data/circuit_decoding/official_test_manifest.json
+expected_manifest_file_sha256: a4852bcb6c8fc1461e86a358cea5f433d304d15a0558fd63f50ba20713f9fef8
+prompt_dirs:
+  v1: prompts
+  v2: prompts_v2
+expected_prompt_template_sha256:
+  v1: a598c05cd22700ee34b9587cdf751a3f53993388e3001c2115772ef45bda83d7
+  v2: 3da7451fe392af044c529b8d911aef5cb4063969a1acfcb1b6f6fd09b2eed84f
+frozen_sha256_lists:
+  - data/circuit_decoding/frozen/circuit_pre_job_d_v1_sha256.txt
+  - data/circuit_decoding/frozen/circuit_sft_v2_sha256.txt
+  - data/circuit_decoding/frozen/circuit_sft_v2_control_uninfbelief_sha256.txt
+base_model: meta-llama/Llama-3.1-8B-Instruct
+base_display: Base Llama-3.1-8B-Instruct
+local_files_only: true
+query_budget: 18
+decoding:
+  do_sample: false
+  num_beams: 1
+  query_max_new_tokens: 32       # v1 conditions (frozen Stage-2 budgets)
+  final_max_new_tokens: 64
+  budgets:
+    v2:
+      query_max_new_tokens: 224  # <belief>24 numbers</belief> (~135 tokens) + <query>
+      final_max_new_tokens: 256  # belief + <guess>24 bits</guess>
+  dtype: bfloat16
+  attn_implementation: sdpa
+  chat_template: model_default
+  add_generation_prompt: true
+  pad_token: "<|finetune_right_pad_id|>"
+  batch_size: 1
+  seed: 0
+bootstrap:
+  enabled: true
+  samples: 10000
+  seed: 0
+accepted_v2_dataset_dirs: ["/circuit_sft_v2_control_uninfbelief/"]   # the control dataset (same v2 format; frozen list circuit_sft_v2_control_uninfbelief_sha256.txt)
+require_base_first: false            # students-only run (the base model is paired in from eval_official300_4cond_seed0)
+conditions:
+  - exact_bayes_eig_v2_uninfbelief_student
+condition_protocols:
+  exact_bayes_eig_v2_uninfbelief_student: v2
+students:
+  exact_bayes_eig_v2_uninfbelief_student:
+    display: "8B <- Exact-Bayes+EIG (uninformative belief line, token-matched control)"
+    teacher_source: "Exact-Bayes+EIG teacher, belief-scratchpad targets with the belief replaced by a constant line (circuit_sft_v2_control_uninfbelief)"
+    adapter: outputs/stage2_circuit/exact_bayes_eig_v2_uninfbelief_llama31_8b_lora_seed0/adapter_final
+    training_report: outputs/stage2_circuit/exact_bayes_eig_v2_uninfbelief_llama31_8b_lora_seed0/training_report.md
+    training_tokenizer: outputs/stage2_circuit/exact_bayes_eig_v2_uninfbelief_llama31_8b_lora_seed0/tokenizer
+key_contrasts: []
+cross_run:
+  other_dir: outputs/stage2_circuit/eval_official300_4cond_seed0
+  pairs: "exact_bayes_eig_v2_uninfbelief_student:exact_bayes_eig_student,exact_bayes_eig_v2_uninfbelief_student:base"
+  other_display: "base=Base Llama-3.1-8B-Instruct,exact_bayes_eig_student=8B <- Exact-Bayes+EIG (action-only)"
+output_dir: outputs/stage2_circuit/eval_control_official300_uninfbelief_seed0
+smoke:
+  rows_per_condition: 2

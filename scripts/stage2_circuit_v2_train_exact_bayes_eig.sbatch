@@ -1,0 +1,1 @@
+../stage2/circuit/scripts/stage2_circuit_v2_train_exact_bayes_eig.sbatch

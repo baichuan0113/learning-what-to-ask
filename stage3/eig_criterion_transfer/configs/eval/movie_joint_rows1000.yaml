@@ -1,0 +1,56 @@
+experiment_name: stage3b_movie_joint_rows1000
+task: movie
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+seed: 0
+batch_size: 8
+banks:
+  heldout_movie:
+    path: data/eval/movie_official1000/bank.jsonl
+    rows: 1000
+    task: movie
+    primary: true
+  source_circuit_val:
+    path: data/source/circuit/val.jsonl
+    task: circuit
+  source_word_val:
+    path: data/source/word/val.jsonl
+    task: word
+conditions:
+  base:
+    adapter: null
+    display: Base Llama-3.1-8B-Instruct
+  joint_shuffled:
+    adapter: outputs/train/CW_to_M_joint_shuffled/adapter_final
+    display: JOINT policy + Shuffled-EIG ranking (CW_to_M; control)
+  joint_soft:
+    adapter: outputs/train/CW_to_M_joint_soft/adapter_final
+    display: JOINT policy + Soft-EIG ranking (CW_to_M; primary)
+  trackc_s3c:
+    adapter: /path/to/REPO_ROOT/stage3/outputs/train_S3C_c_circuit_word_to_movie_seed0/adapter_final
+    display: Track C S3C-c student (policy only)
+  indomain_movie:
+    adapter: /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final
+    display: Stage-2 in-domain movie ELBO+EIG v2 student (ceiling reference)
+contrasts:
+- - joint_soft
+  - base
+- - joint_soft
+  - joint_shuffled
+- - joint_shuffled
+  - base
+- - joint_soft
+  - trackc_s3c
+- - trackc_s3c
+  - base
+- - indomain_movie
+  - base
+variants:
+- none
+- permuted
+- no_task_name
+- no_history
+- anon_payload
+variant_conditions:
+- base
+- joint_soft
+output_dir: outputs/eval/movie_joint_rows1000

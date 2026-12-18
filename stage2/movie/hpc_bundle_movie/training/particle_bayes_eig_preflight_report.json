@@ -1,0 +1,274 @@
+{
+ "ready": true,
+ "checks": [
+  [
+   "Frozen input hashes",
+   true,
+   "72 files verified"
+  ],
+  [
+   "Frozen list covers train/val files",
+   true,
+   "train.jsonl, val.jsonl listed"
+  ],
+  [
+   "Dataset paths exist",
+   true,
+   "data/movie_recommendation/sft/movie_sft_v1/particle_bayes_eig/train.jsonl, data/movie_recommendation/sft/movie_sft_v1/particle_bayes_eig/val.jsonl"
+  ],
+  [
+   "Config uses the configured teacher only",
+   true,
+   "teacher=particle_bayes_eig"
+  ],
+  [
+   "inventory_rebalancing is false",
+   true,
+   "False"
+  ],
+  [
+   "packing is false",
+   true,
+   "False"
+  ],
+  [
+   "training seed = 0",
+   true,
+   "seed=0 data_seed=0"
+  ],
+  [
+   "Train rows",
+   true,
+   "3600 (expected 3600)"
+  ],
+  [
+   "Val rows",
+   true,
+   "400 (expected 400)"
+  ],
+  [
+   "Rows are teacher/split-consistent",
+   true,
+   "24 messages per dialogue"
+  ],
+  [
+   "Prompt template hash consistent",
+   true,
+   "rows=['6a81e1a97d19e80c...'] frozen=6a81e1a97d19e80c... live prompts/=6a81e1a97d19e80c..."
+  ],
+  [
+   "Config differs from the ELBO+EIG anchor only in the allowed keys",
+   true,
+   "diff=['experiment_name', 'output_dir', 'teacher', 'train_file', 'val_file'] allowed=['experiment_name', 'output_dir', 'teacher', 'train_file', 'val_file'] anchor=training/configs/elbo_eig_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "max_seq_length = 4096 (D8)",
+   true,
+   "4096"
+  ],
+  [
+   "Global batch = 16 dialogues/update",
+   true,
+   "2 GPUs x 2 x 4 = 16"
+  ],
+  [
+   "Recipe constants",
+   true,
+   "LoRA r32/a64/d0.05 on q,k,v,o,gate,up,down; 3 epochs; lr 2e-4 cosine; warmup 0.03; wd 0.01; grad-norm 1; bf16; ckpt; best by eval_loss"
+  ],
+  [
+   "Model checkpoint locally accessible",
+   true,
+   "meta-llama/Llama-3.1-8B-Instruct: 4 safetensors shards cached"
+  ],
+  [
+   "Tokenizer",
+   true,
+   "PreTrainedTokenizerFast, vocab 128256, pad=<|finetune_right_pad_id|> (id 128004), eos=<|eot_id|> (id 128009)"
+  ],
+  [
+   "Sequence-length scan",
+   true,
+   "train min/mean/p50/p90/p95/p99/max = 3529/3574.6/3575/3593/3599/3607/3621; val max = 3608"
+  ],
+  [
+   "Chosen max_seq_length",
+   true,
+   "4096"
+  ],
+  [
+   "Examples truncated",
+   true,
+   "0 of 4000 over 4096"
+  ],
+  [
+   "Assistant-only masking",
+   true,
+   "any_supervised=True, supervised_spans_equal_assistant_messages=True, no_system_tokens_supervised=True, no_user_tokens_supervised=True, assistant_question_content_supervised=True, assistant_final_recommendation_supervised=True, no_environment_answer_supervised=True, no_user_message_text_supervised=True, header_not_supervised=True"
+  ],
+  [
+   "LoRA target modules validated",
+   true,
+   "{'q_proj': 32, 'k_proj': 32, 'v_proj': 32, 'o_proj': 32, 'gate_proj': 32, 'up_proj': 32, 'down_proj': 32} (layers=32)"
+  ],
+  [
+   "Training config saved",
+   true,
+   "training/configs/particle_bayes_eig_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "Slurm script saved (symlink in ~/paper_distilliation/scripts)",
+   true,
+   "/path/to/REPO_ROOT/scripts/stage2_movie_train_particle_bayes_eig_llama31_8b.sbatch -> /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/scripts/stage2_movie_train_particle_bayes_eig_llama31_8b.sbatch"
+  ],
+  [
+   "Slurm script requests 2 GPUs and the batch partition",
+   true,
+   "--gres=gpu:2, --partition=batch, torchrun --nproc_per_node=2"
+  ],
+  [
+   "Slurm script trains this config",
+   true,
+   "particle_bayes_eig_llama31_8b_lora_seed0.yaml"
+  ],
+  [
+   "Slurm script has no official evaluation",
+   true,
+   "no official-test references"
+  ],
+  [
+   "Output directory is unique (no completed run)",
+   true,
+   "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/outputs/stage2_movie/particle_bayes_eig_llama31_8b_lora_seed0"
+  ],
+  [
+   "Training packages import",
+   true,
+   "torch 2.8.0+cu128 (cuda 12.8), transformers 4.57.1, peft 0.17.1, accelerate 1.10.1"
+  ]
+ ],
+ "info": {
+  "prompt_template_sha256": "6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68",
+  "train_rows": 3600,
+  "val_rows": 400,
+  "model_type": "llama",
+  "train_len": {
+   "n": 3600,
+   "min": 3529,
+   "mean": 3574.62,
+   "p50": 3575.0,
+   "p90": 3593.0,
+   "p95": 3599.0,
+   "p99": 3607.0,
+   "max": 3621,
+   "supervised_tokens_total": 825026,
+   "supervised_tokens_mean": 229.17388888888888
+  },
+  "val_len": {
+   "n": 400,
+   "min": 3538,
+   "mean": 3571.01,
+   "p50": 3572.0,
+   "p90": 3589.0,
+   "p95": 3595.0,
+   "p99": 3601.01,
+   "max": 3608,
+   "supervised_tokens_total": 91184,
+   "supervised_tokens_mean": 227.96
+  },
+  "mask_examples": [
+   {
+    "episode_id": "main_s0000_u00",
+    "n_tokens": 3539,
+    "n_supervised": 202,
+    "supervised_spans": [
+     "<question>Would you prefer watching The Hidden Voyage over The Marble Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching The Clockwork Covenant over The Copper Tempest?</question><|eot_id|>",
+     "<question>Would you prefer watching The Broken Oracle over The Copper Symphony?</question><|eot_id|>",
+     "<question>Would you prefer watching The Marble Oracle over The Broken Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching The Marble Oracle over The Last Voyage?</question><|eot_id|>",
+     "<question>Would you prefer watching The Hidden Voyage over The Copper Symphony?</question><|eot_id|>",
+     "<question>Would you prefer watching The Clockwork Covenant over The Eternal Fox's Path?</question><|eot_id|>",
+     "<question>Would you prefer watching The Clockwork Covenant over The Broken Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching Whispers of the Copper Ice over The Crimson Garden?</question><|eot_id|>",
+     "<question>Would you prefer watching The Hidden Voyage over The Copper Tempest?</question><|eot_id|>",
+     "<recommend>The Iron Wolf's Lament</recommend><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "main_s0000_u01",
+    "n_tokens": 3544,
+    "n_supervised": 207,
+    "supervised_spans": [
+     "<question>Would you prefer watching The Hidden Voyage over The Marble Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching The Clockwork Covenant over The Copper Tempest?</question><|eot_id|>",
+     "<question>Would you prefer watching The Broken Oracle over The Copper Symphony?</question><|eot_id|>",
+     "<question>Would you prefer watching The Marble Oracle over The Broken Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching The Hidden Voyage over The Copper Symphony?</question><|eot_id|>",
+     "<question>Would you prefer watching Whispers of the Copper Ice over The Clockwork Covenant?</question><|eot_id|>",
+     "<question>Would you prefer watching The Shattered Sanctuary over Echoes in the Temple?</question><|eot_id|>",
+     "<question>Would you prefer watching The Clockwork Covenant over The Last Voyage?</question><|eot_id|>",
+     "<question>Would you prefer watching Whispers of the Copper Ice over The Marble Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching Whispers of the Copper Ice over The Shattered Sanctuary?</question><|eot_id|>",
+     "<recommend>The Silver Meridian</recommend><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "main_s0000_u02",
+    "n_tokens": 3542,
+    "n_supervised": 205,
+    "supervised_spans": [
+     "<question>Would you prefer watching The Hidden Voyage over The Marble Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching The Clockwork Covenant over The Copper Tempest?</question><|eot_id|>",
+     "<question>Would you prefer watching The Broken Oracle over The Copper Symphony?</question><|eot_id|>",
+     "<question>Would you prefer watching The Marble Oracle over The Broken Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching Beneath the Velvet Stars over The Copper Symphony?</question><|eot_id|>",
+     "<question>Would you prefer watching The Hidden Voyage over The Last Voyage?</question><|eot_id|>",
+     "<question>Would you prefer watching The Hidden Reckoning over The Marble Oracle?</question><|eot_id|>",
+     "<question>Would you prefer watching Whispers of the Copper Ice over Echoes in the Temple?</question><|eot_id|>",
+     "<question>Would you prefer watching Beneath the Burning Aurora over The Last Voyage?</question><|eot_id|>",
+     "<question>Would you prefer watching The Hidden Voyage over Beneath the Burning Aurora?</question><|eot_id|>",
+     "<recommend>The Gilded Fortress</recommend><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "main_s0180_u00",
+    "n_tokens": 3572,
+    "n_supervised": 224,
+    "supervised_spans": [
+     "<question>Would you prefer watching Beneath the Lonely Sky over The Lonely Throne?</question><|eot_id|>",
+     "<question>Would you prefer watching A Song of Dusk and Hope over The Frozen Dragon's Curse?</question><|eot_id|>",
+     "<question>Would you prefer watching Beneath the Lonely Comet over The Velvet Cipher?</question><|eot_id|>",
+     "<question>Would you prefer watching Beneath the Lonely Comet over The Cobalt Alchemist?</question><|eot_id|>",
+     "<question>Would you prefer watching Beneath the Lonely Sky over The Frozen Fox's Fall?</question><|eot_id|>",
+     "<question>Would you prefer watching Beneath the Lonely Comet over The Lonely Throne?</question><|eot_id|>",
+     "<question>Would you prefer watching Echoes in the Forest over The Cobalt Alchemist?</question><|eot_id|>",
+     "<question>Would you prefer watching A Song of Fire and Thunder over The Frozen Dragon's Curse?</question><|eot_id|>",
+     "<question>Would you prefer watching The Velvet Cipher over The Lonely Throne?</question><|eot_id|>",
+     "<question>Would you prefer watching A Song of Fire and Thunder over The Scarlet Heron's Rise?</question><|eot_id|>",
+     "<recommend>The Silver Sanctuary</recommend><|eot_id|>"
+    ]
+   },
+   {
+    "episode_id": "main_s0180_u01",
+    "n_tokens": 3570,
+    "n_supervised": 222,
+    "supervised_spans": [
+     "<question>Would you prefer watching Beneath the Lonely Sky over The Lonely Throne?</question><|eot_id|>",
+     "<question>Would you prefer watching A Song of Dusk and Hope over The Velvet Cipher?</question><|eot_id|>",
+     "<question>Would you prefer watching Beneath the Lonely Comet over The Cobalt Alchemist?</question><|eot_id|>",
+     "<question>Would you prefer watching The Frozen Dragon's Curse over The Lonely Throne?</question><|eot_id|>",
+     "<question>Would you prefer watching Echoes in the Forest over Shadows of the Marble Island?</question><|eot_id|>",
+     "<question>Would you prefer watching A Song of Fire and Thunder over The Lonely Throne?</question><|eot_id|>",
+     "<question>Would you prefer watching Beneath the Lonely Comet over The Velvet Cipher?</question><|eot_id|>",
+     "<question>Would you prefer watching Echoes in the Forest over The Scarlet Heron's Rise?</question><|eot_id|>",
+     "<question>Would you prefer watching The Velvet Cipher over The Cobalt Alchemist?</question><|eot_id|>",
+     "<question>Would you prefer watching A Song of Fire and Thunder over The Frozen Dragon's Curse?</question><|eot_id|>",
+     "<recommend>The Silver Sanctuary</recommend><|eot_id|>"
+    ]
+   }
+  ],
+  "total_params_meta": 8030261248,
+  "gpu_visible_now": 0
+ }
+}

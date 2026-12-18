@@ -1,0 +1,71 @@
+# v2 belief-scratchpad student (2026-09-19): identical to the frozen D1 recipe except experiment_name / teacher / variant /
+# train_file / val_file / frozen_* / output_dir / max_seq_length (4096) / post_training.max_new_tokens (320).
+# Job D1 -- frozen configuration for the ELBO+EIG student (Stage 2 Circuit Decoding).
+# Later teacher conditions must change ONLY experiment_name / teacher / train_file / val_file.
+experiment_name: circuit_elbo_eig_v2_llama31_8b_lora_seed0
+teacher: elbo_eig
+variant: v2                      # belief scratchpad (prompts_v2, circuit_sft_v2)
+
+train_file: data/circuit_decoding/sft/circuit_sft_v2/elbo_eig/train.jsonl
+val_file: data/circuit_decoding/sft/circuit_sft_v2/elbo_eig/val.jsonl
+frozen_manifest: data/circuit_decoding/frozen/circuit_sft_v2_manifest.json
+frozen_sha256: data/circuit_decoding/frozen/circuit_sft_v2_sha256.txt
+expected_train_rows: 3397
+expected_val_rows: 435
+
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+local_files_only: true
+output_dir: outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed0
+
+training_seed: 0
+data_seed: 0
+inventory_rebalancing: false
+packing: false
+
+# sequence / chat formatting
+max_seq_length: 4096            # v2: 949 v1 tokens + 19 belief lines (~85 tokens each)
+chat_template: model_default    # Llama-3.1 template; fixed date_string "26 Jul 2024" inside the template
+pad_token: "<|finetune_right_pad_id|>"
+supervise_eot: true             # assistant content + <|eot_id|> supervised; everything else -100
+assistant_only_loss: deterministic_per_message_mask   # training/assistant_masking.py (no {% generation %} tags in template)
+
+method: lora
+dtype: bfloat16
+attn_implementation: auto       # flash_attention_2 if importable+verified, else sdpa (recorded at runtime)
+gradient_checkpointing: true
+expected_num_gpus: 2
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+optimizer: adamw_torch_fused     # torch.optim.AdamW(fused=True), betas (0.9, 0.999), eps 1e-8
+
+training:
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4     # 2 GPUs x 2 x 4 = 16 dialogues / update
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  dataloader_num_workers: 4
+  bf16: true
+  tf32: true
+  fp16: false
+
+post_training:
+  smoke_val_rows: 8               # fixed first rows of val.jsonl (synthetic val only; the benchmark test set is never used)
+  max_new_tokens: 320            # v2 smoke: belief (24 numbers) + action

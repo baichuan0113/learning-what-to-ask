@@ -1,0 +1,51 @@
+# Stage 3b OPTION 1 (joint policy + ranking; deviation from plan section 14, decided by the user 2026-09-17 after the letter-only pilot
+# stayed at chance on the source validation banks): direction MC_to_W (sources movie + circuit, held out word), ranking condition shuffled.
+# Per microbatch 0.5 (CE_dlg_movie + w L_rank_movie) + 0.5 (CE_dlg_circuit + w L_rank_circuit); dialogues = the canonical (Track C) Stage-3 subsets
+# with the Stage-2 assistant-token loss; ranking examples as in the letter-only runs; w = 1.0.  Stage-2 LoRA recipe.  Held-out task never read.
+experiment_name: stage3b_MC_to_W_joint_shuffled
+direction: MC_to_W
+held_out_task: word
+condition: shuffled
+joint: true
+ranking_weight: 1.0
+canonical_dialogues: true
+dialogue_val_rows: 100
+sources:
+  a:
+    task: movie
+    dialogues_train: /path/to/REPO_ROOT/stage3/data/canonical/movie_1800_seed0_c.jsonl
+    dialogues_val: /path/to/REPO_ROOT/stage3/data/canonical/movie_val_c.jsonl
+    train: data/source/movie/train.jsonl
+    val: data/source/movie/val.jsonl
+  b:
+    task: circuit
+    dialogues_train: /path/to/REPO_ROOT/stage3/data/canonical/circuit_1800_seed0_c.jsonl
+    dialogues_val: /path/to/REPO_ROOT/stage3/data/canonical/circuit_val_c.jsonl
+    train: data/source/circuit/train.jsonl
+    val: data/source/circuit/val.jsonl
+drop_low_contrast: true
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+max_seq_length: 6144
+attn_implementation: sdpa
+supervise_eot: true
+training_seed: 0
+data_seed: 0
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+optimizer: adamw_torch_fused
+training:
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  max_grad_norm: 1.0
+  logging_steps: 10
+output_dir: outputs/train/MC_to_W_joint_shuffled

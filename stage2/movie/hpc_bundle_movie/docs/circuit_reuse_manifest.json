@@ -1,0 +1,71 @@
+{
+ "created_utc": "2026-09-12T07:55:31+00:00",
+ "note": "circuit modules ported (structure and checks mirrored, task logic rewritten for movie recommendation)",
+ "entries": [
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/master_trace_schema.py",
+   "circuit_sha256": "ac85206ba21f1a72a6294bd3555b7ba55052ecb9b17f8deb069646e5129f10d8",
+   "movie_file": "master_trace_schema.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/generate_master_traces.py",
+   "circuit_sha256": "e90e2ee8c1d435eeb99058df99256175ef9b1a5d4dc8afa8189fdf75c7f578fa",
+   "movie_file": "generate_master_traces.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/validate_master_traces.py",
+   "circuit_sha256": "32d7a62d39c68f71af3e7859e0aede28e682ffd4ef93e1c2f3d4b09dcb41323d",
+   "movie_file": "validate_master_traces.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/report_master_traces.py",
+   "circuit_sha256": "717a7916dea53aeadb25ad07f77e4f3b311b421897735590f7183054f0f48257",
+   "movie_file": "report_master_traces.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/sft_format.py",
+   "circuit_sha256": "3a14b26a0072d379e681a14386d67baebe1367a7e9cf6d960599af3911e9253a",
+   "movie_file": "sft_format.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/compile_sft_dataset.py",
+   "circuit_sha256": "0ca434acea423ad8103b364e30b5d73ab2ec3dadbeadbb4664cc72a8fc0f29b9",
+   "movie_file": "compile_sft_dataset.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/validate_sft_dataset.py",
+   "circuit_sha256": "67f21ef060e585366d49a1583ea8d19690dd959f79449ec5a3aff5be9951701d",
+   "movie_file": "validate_sft_dataset.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/report_sft_dataset.py",
+   "circuit_sha256": "12978fb88abce225db97038d3f1ad148c61191c6ae5a126018a9ec4a2c55ae8b",
+   "movie_file": "report_sft_dataset.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/freeze_pre_job_d.py",
+   "circuit_sha256": "e66ea4b7182085135cc05900a05795013f3c9ab9f9fe0b0880a5c593d0a2cf34",
+   "movie_file": "freeze_pre_job_d.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/pre_job_d_report.py",
+   "circuit_sha256": "bad254e8bbb62795c9a09b6475c6eaf58e7311e4374a90894d45327e9ee1fd7f",
+   "movie_file": "pre_job_d_report.py"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/run_pre_job_d_pipeline.sh",
+   "circuit_sha256": "cc67812007877b1afaf291bf268a7ff5a9f6b2e92b339c03fa9621d871a5ec54",
+   "movie_file": "run_pre_job_d_pipeline.sh"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/scripts/stage2_circuit_pre_job_d.sbatch",
+   "circuit_sha256": "ecaaebf1fd93bd671351c16118cdc151eb4bacd8f703bb4d0264021ea4a0ce2f",
+   "movie_file": "scripts/stage2_movie_pre_job_d.sbatch"
+  },
+  {
+   "circuit_source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/prompts/README.md",
+   "circuit_sha256": "ace934d6542e14bc0bded8aa45711ce732b19726bead577800d7896b37ffd95f",
+   "movie_file": "prompts/README.md"
+  }
+ ]
+}

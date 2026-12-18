@@ -1,0 +1,201 @@
+{
+ "runs": {
+  "base": "outputs/stage2_circuit/eval_official300_4cond_seed0/base",
+  "exact_random": "outputs/stage2_circuit/eval_official300_4cond_seed0/exact_bayes_eig_student",
+  "elbo_eig": "outputs/stage2_circuit/eval_official300_4cond_seed0/elbo_eig_student",
+  "exact_lowidx": "outputs/stage2_circuit/eval_tiebreak_official300_seed0/exact_bayes_eig_lowidx_student"
+ },
+ "profile": {
+  "base": {
+   "n": 300,
+   "success_at_18": 0.0,
+   "success_ci": [
+    0.0,
+    0.012643429997735661
+   ],
+   "bit_accuracy": 0.3804166666666667,
+   "eig_optimal_rate": 0.2635011208477685,
+   "mean_eig_regret_bits": 0.3173326880088006,
+   "identified_at_18": 0.33,
+   "invalid_turn_rate": 0.09129629629629629,
+   "repeat_rate": 0.0,
+   "failures": 300,
+   "failures_after_collapse": 99,
+   "failures_before_collapse": 201,
+   "per_inventory": {
+    "1/5/2": {
+     "n": 100,
+     "success_at_18": 0.0
+    },
+    "3/3/0": {
+     "n": 100,
+     "success_at_18": 0.0
+    },
+    "3/3/1": {
+     "n": 100,
+     "success_at_18": 0.0
+    }
+   }
+  },
+  "exact_random": {
+   "n": 300,
+   "success_at_18": 0.6433333333333333,
+   "success_ci": [
+    0.5876287210234448,
+    0.6954134957105377
+   ],
+   "bit_accuracy": 0.97375,
+   "eig_optimal_rate": 0.8955555555555555,
+   "mean_eig_regret_bits": 0.06595882630316709,
+   "identified_at_18": 0.8966666666666666,
+   "invalid_turn_rate": 0.0,
+   "repeat_rate": 0.0,
+   "failures": 107,
+   "failures_after_collapse": 89,
+   "failures_before_collapse": 18,
+   "per_inventory": {
+    "1/5/2": {
+     "n": 100,
+     "success_at_18": 0.56
+    },
+    "3/3/0": {
+     "n": 100,
+     "success_at_18": 0.85
+    },
+    "3/3/1": {
+     "n": 100,
+     "success_at_18": 0.52
+    }
+   }
+  },
+  "elbo_eig": {
+   "n": 300,
+   "success_at_18": 0.92,
+   "success_ci": [
+    0.883725988586447,
+    0.9456535302154551
+   ],
+   "bit_accuracy": 0.9956944444444443,
+   "eig_optimal_rate": 0.9537037037037037,
+   "mean_eig_regret_bits": 0.014174294788534457,
+   "identified_at_18": 0.9966666666666667,
+   "invalid_turn_rate": 0.0,
+   "repeat_rate": 0.0,
+   "failures": 24,
+   "failures_after_collapse": 23,
+   "failures_before_collapse": 1,
+   "per_inventory": {
+    "1/5/2": {
+     "n": 100,
+     "success_at_18": 0.92
+    },
+    "3/3/0": {
+     "n": 100,
+     "success_at_18": 1.0
+    },
+    "3/3/1": {
+     "n": 100,
+     "success_at_18": 0.84
+    }
+   }
+  },
+  "exact_lowidx": {
+   "n": 300,
+   "success_at_18": 0.8733333333333333,
+   "success_ci": [
+    0.8309179640519986,
+    0.9063082748830255
+   ],
+   "bit_accuracy": 0.9898611111111112,
+   "eig_optimal_rate": 0.9755555555555555,
+   "mean_eig_regret_bits": 0.02045031738585768,
+   "identified_at_18": 0.9666666666666667,
+   "invalid_turn_rate": 0.0,
+   "repeat_rate": 0.00018518518518518518,
+   "failures": 38,
+   "failures_after_collapse": 30,
+   "failures_before_collapse": 8,
+   "per_inventory": {
+    "1/5/2": {
+     "n": 100,
+     "success_at_18": 0.9
+    },
+    "3/3/0": {
+     "n": 100,
+     "success_at_18": 0.92
+    },
+    "3/3/1": {
+     "n": 100,
+     "success_at_18": 0.8
+    }
+   }
+  }
+ },
+ "paired": {
+  "new vs Exact Bayes+EIG random tie-break (paper)": {
+   "n": 300,
+   "b_only": 94,
+   "a_only": 25,
+   "both": 168,
+   "neither": 13,
+   "mcnemar_p": 1.3416994462479385e-10,
+   "diff_b_minus_a": {
+    "mean": 0.23,
+    "ci_low": 0.16333333333333333,
+    "ci_high": 0.29333333333333333,
+    "n": 300,
+    "n_boot": 10000,
+    "seed": 0,
+    "level": 0.95
+   }
+  },
+  "new vs ELBO+EIG (paper)": {
+   "n": 300,
+   "b_only": 19,
+   "a_only": 33,
+   "both": 243,
+   "neither": 5,
+   "mcnemar_p": 0.07039422106706228,
+   "diff_b_minus_a": {
+    "mean": -0.04666666666666667,
+    "ci_low": -0.09333333333333334,
+    "ci_high": 0.0,
+    "n": 300,
+    "n_boot": 10000,
+    "seed": 0,
+    "level": 0.95
+   }
+  },
+  "new vs base": {
+   "n": 300,
+   "b_only": 262,
+   "a_only": 0,
+   "both": 0,
+   "neither": 38,
+   "mcnemar_p": 2.698802673467014e-79,
+   "diff_b_minus_a": {
+    "mean": 0.8733333333333333,
+    "ci_low": 0.8333333333333334,
+    "ci_high": 0.91,
+    "n": 300,
+    "n_boot": 10000,
+    "seed": 0,
+    "level": 0.95
+   }
+  }
+ },
+ "val_loss_per_epoch": {
+  "exact_random": [
+   0.1463,
+   0.1305,
+   0.1239,
+   0.1239
+  ],
+  "exact_lowidx": [
+   0.021,
+   0.0074,
+   0.0062,
+   0.0062
+  ]
+ }
+}

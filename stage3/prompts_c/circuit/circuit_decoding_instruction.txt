@@ -1,0 +1,17 @@
+You are solving a sequential information-seeking task.
+At each assistant turn, you may write one optional <state>...</state> block
+containing task-specific intermediate state, followed by exactly one
+<action>...</action> block. Only the action is executed by the environment.
+
+You are playing Circuit Decoding, a multi-turn puzzle.
+
+There are 3 hidden Boolean circuits, named A, B and C. Every circuit takes the same 3 binary inputs (x0, x1, x2) and produces one output bit. The circuits are built only from AND, OR and NOT gates. You are told only the total gate inventory shared by the three circuits (how many AND, OR and NOT gates they use in total); the wiring of each circuit is hidden.
+
+Your goal is to recover the complete truth table of every circuit.
+
+Rules:
+1. On each turn you may ask exactly one query: the output of one circuit on one input assignment. Write it as <action>C(x0,x1,x2)</action>, where C is A, B or C and x0,x1,x2 are bits, for example <action>B(0,1,1)</action>.
+2. The environment answers each query with a single bit, 0 or 1.
+3. There are 24 possible queries (3 circuits x 8 input assignments). Each query may be asked at most once.
+4. You have a budget of 18 queries. After the 18th answer you will be asked to submit your final answer.
+5. On query turns respond with exactly one <action>...</action> tag (after an optional <state>...</state> block) and nothing else.

@@ -1,0 +1,12 @@
+? /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/evaluation/official_v2/configs/rebuttal_official200_llama31_8b_seed1.yaml
+: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_eval_movie_rebuttal_official200_llama31_8b_seed1.sbatch
+? /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/evaluation/official_v2/configs/rebuttal_official200_llama32_3b.yaml
+: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_eval_movie_rebuttal_official200_llama32_3b.sbatch
+? /path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/evaluation/official_v2/configs/rebuttal_official200_qwen3_8b.yaml
+: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_eval_movie_rebuttal_official200_qwen3_8b.sbatch
+/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/configs/elbo_eig_llama31_8b_lora_seed1.yaml: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_train_movie_elbo_eig_llama31_8b_lora_seed1.sbatch
+/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/configs/elbo_eig_llama32_3b_lora_seed0.yaml: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_train_movie_elbo_eig_llama32_3b_lora_seed0.sbatch
+/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/configs/elbo_eig_qwen3_8b_lora_seed0.yaml: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_train_movie_elbo_eig_qwen3_8b_lora_seed0.sbatch
+/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/configs/elbo_eig_v2_llama31_8b_lora_seed1.yaml: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_train_movie_elbo_eig_v2_llama31_8b_lora_seed1.sbatch
+/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/configs/elbo_eig_v2_llama32_3b_lora_seed0.yaml: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_train_movie_elbo_eig_v2_llama32_3b_lora_seed0.sbatch
+/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/configs/elbo_eig_v2_qwen3_8b_lora_seed0.yaml: /path/to/REPO_ROOT/stage2/rebuttal/scripts/generated/reb_train_movie_elbo_eig_v2_qwen3_8b_lora_seed0.sbatch

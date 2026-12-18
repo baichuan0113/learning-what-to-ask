@@ -1,0 +1,118 @@
+{
+ "s3_protocol.py copy identical to the reference": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/evaluation/official_v2/s3_protocol.py"
+ },
+ "s3 unit tests": {
+  "status": "PASS",
+  "detail": "6 passed in 0.02s"
+ },
+ "s3 regression on the stored Stage-2 outputs (this task: 0 mismatches)": {
+  "status": "PASS",
+  "detail": "records 11000, turns 110000, mismatches 0 (/path/to/REPO_ROOT/stage3/docs/s3_regression.md)"
+ },
+ "Evaluator imports (interactive_environment, s3_protocol, model_loader)": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/evaluation/official_v2"
+ },
+ "Rows resolve (expected 400)": {
+  "status": "PASS",
+  "detail": "400 rows"
+ },
+ "Official manifest file hash pinned": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/data/movie_recommendation/official_test_manifest.json"
+ },
+ "Prompt template hash pinned (v1: prompts)": {
+  "status": "PASS",
+  "detail": "6a81e1a97d19e80c"
+ },
+ "Prompt template hash pinned (v2: prompts_v2)": {
+  "status": "PASS",
+  "detail": "d2e2469071e477e5"
+ },
+ "Prompt template hash pinned (s3: prompts)": {
+  "status": "PASS",
+  "detail": "6a81e1a97d19e80c"
+ },
+ "s3 uses the ordinary v1 prompt (D3)": {
+  "status": "PASS",
+  "detail": ""
+ },
+ "Frozen list verifies: data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt": {
+  "status": "PASS",
+  "detail": "all files match"
+ },
+ "Frozen list verifies: data/movie_recommendation/frozen/movie_v2_sft_sha256.txt": {
+  "status": "PASS",
+  "detail": "all files match"
+ },
+ "Conditions declared, every condition under protocol s3": {
+  "status": "PASS",
+  "detail": "{'base_s3': 's3', 'circuit_elbo_eig_student': 's3', 'word_elbo_eig_v2_student': 's3'}"
+ },
+ "s3 decoding budgets = plan section 5 ({'question_max_new_tokens': 256, 'final_max_new_tokens': 640})": {
+  "status": "PASS",
+  "detail": "{'question_max_new_tokens': 256, 'final_max_new_tokens': 640}"
+ },
+ "One greedy decoding config (do_sample false, 1 beam, batch 1, bf16, sdpa, seed 0)": {
+  "status": "PASS",
+  "detail": ""
+ },
+ "circuit_elbo_eig_student: adapter is LoRA r=32 on meta-llama/Llama-3.1-8B-Instruct": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/adapter_final (r=32, base meta-llama/Llama-3.1-8B-Instruct)"
+ },
+ "circuit_elbo_eig_student: adapter hash file verifies": {
+  "status": "PASS",
+  "detail": "verified: 1ef3b782b229b588\u2026"
+ },
+ "circuit_elbo_eig_student: training report COMPLETE + format smoke PASS": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed0/training_report.md"
+ },
+ "word_elbo_eig_v2_student: adapter is LoRA r=32 on meta-llama/Llama-3.1-8B-Instruct": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/adapter_final (r=32, base meta-llama/Llama-3.1-8B-Instruct)"
+ },
+ "word_elbo_eig_v2_student: adapter hash file verifies": {
+  "status": "PASS",
+  "detail": "verified: c97bfbc30418f35b\u2026"
+ },
+ "word_elbo_eig_v2_student: training report COMPLETE + format smoke PASS": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage2/word/hpc_bundle_word/outputs/stage2_word/elbo_eig_v2_llama31_8b_lora_seed0/training_report.md"
+ },
+ "Distinct adapters per student": {
+  "status": "PASS",
+  "detail": "{'circuit_elbo_eig_student': 'elbo_eig_llama31_8b_lora_seed0', 'word_elbo_eig_v2_student': 'elbo_eig_v2_llama31_8b_lora_seed0'}"
+ },
+ "Same tokenizer for every condition (base == every student's training tokenizer)": {
+  "status": "PASS",
+  "detail": "vocab d88413ace7cb; 2 training tokenizers"
+ },
+ "Pad token as in training": {
+  "status": "PASS",
+  "detail": "</finetune_right_pad_id/>"
+ },
+ "Base checkpoint available locally": {
+  "status": "PASS",
+  "detail": "/path/to/home/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659"
+ },
+ "Output directory unique": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage3/outputs/p0_movie_official400_seed0"
+ },
+ "Evaluator pytest (evaluation/official_v2/tests)": {
+  "status": "PASS",
+  "detail": "11 passed in 47.33s"
+ },
+ "Slurm script (batch partition, account, gpu count, offline env, no sbatch inside, driver call)": {
+  "status": "PASS",
+  "detail": "/path/to/REPO_ROOT/stage3/scripts/stage3_p0_movie.sbatch (gpu:8)"
+ },
+ "sbatch NOT executed by this preflight": {
+  "status": "PASS",
+  "detail": "the human submits"
+ }
+}

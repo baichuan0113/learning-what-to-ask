@@ -1,0 +1,107 @@
+{
+ "bundle": "hpc_bundle_word (Stage-2 Word Guess distillation)",
+ "plan": "docs/stage2_word_guess_distillation_plan.md (revision 2, approved by the user 2026-09-14)",
+ "jobs": [
+  {
+   "job": "job1 validation run (collab/job1_elbo_eig_first100.sbatch) on the SMU SuperPOD",
+   "slurm_job_id": "529339",
+   "submitted_utc": "2026-09-14T18:20:27Z",
+   "partition": "batch",
+   "gpus": 2,
+   "outcome": "COMPLETED exit 0, 1 h 44 min (2026-09-14 18:20 -> 20:04Z): W-A 14 min (regression 0 mismatches x3), training 26 min (best eval loss 0.1005 epoch 1), official rows 0-99 eval 1 h -> results_to_send/job1_20260914T200422Z.tar.gz. PIPELINE OK; STUDENT FAILS: mean attempts 31.9 [28.7,34.9], S@5 0.20, S@40 0.22, candidates==exact 0.036, secret retained 0.041, repeat 0.879 (teacher 2.292 / 1.000). Diagnosis + v2 proposal: summary.md, stepbystep/stage2_word_guess_v2_letter_scratchpad_proposal.md. Hand-off tarball v1 built, NOT sent."
+  },
+  {
+   "job": "v2 gate = collab/job1_elbo_eig_first100.sbatch (ELBO+EIG v2 letter-scratchpad student, official rows 0-99) on the SMU SuperPOD",
+   "slurm_job_id": "529841",
+   "submitted_utc": "2026-09-14T21:48:34Z",
+   "partition": "batch",
+   "gpus": 2,
+   "phases": "W-A skipped (frozen v1 verifies) -> W-C2 compile/QC/freeze v2 -> train elbo_eig_v2 (max_seq 4096) -> eval v2 on rows 0-99 -> collect",
+   "gate_rule": "written candidates == exact set on turns >= 2 >= 0.8 AND mean attempts on the 100 rows <= 6 (v1: 0.036 / 31.9)",
+   "outcome": "COMPLETED exit 0, 2 h 17 min (2026-09-14 21:48 -> 2026-09-15 00:06Z): W-A skipped (frozen v1 verified), W-C2 2 min (QC PASS, frozen word_sft_v2 15 files), elbo_eig_v2 training 46.6 min (best eval loss 0.0144 epoch 1; smoke 8/8, candidates 17/17 exact, guess = teacher 8/8), official rows 0-99 eval 67 min (84 s/episode) -> results_to_send/job1_20260915T000601Z.tar.gz. RESULT: mean attempts 3.09 [2.28, 4.25], S@3 0.96, S@40 0.98 (98/100 solved), invalid 0, repeat 0.233 (all 72 repeats in the 2 unsolved episodes), candidates==exact 0.683 all turns (teacher on the same rows 2.28 / 1.00; v1 31.9 / 0.14). Paired v2 - v1: -28.8 attempts [-31.8, -25.5], Wilcoxon p 9.3e-17, S@3 McNemar p 4.1e-25. GATE: criterion 2 (mean attempts <= 6) PASS; criterion 1 (candidates==exact on turns >= 2 >= 0.8) NOT MET as written: 111/209 = 0.531 pooled over turns (78 of the 98 mismatches are the two unsolved episodes' repeated turns); 0.81 on non-repeated turns, 82/100 episodes fully exact. Diagnosis + options in summary.md; hand-off tarball v2 built (stage2/word/handoff/hpc_bundle_word_v2_20260915.tar.gz), NOT sent; user decides.",
+   "gate_result": {
+    "criterion_1_candidates_exact_turns_ge2_pooled": 0.531,
+    "criterion_1_non_repeated_turns": 0.81,
+    "criterion_1_episodes_fully_exact": "82/100",
+    "criterion_2_mean_attempts": 3.09,
+    "verdict_as_written": "FAIL criterion 1 / PASS criterion 2",
+    "paired_stats": "outputs/stage2_word/gate_v2_vs_v1_official100/paired_v2_vs_v1.json"
+   }
+  },
+  {
+   "job": "job 2 (all students, official 400 + synthetic_test 400): trains elbo_random_v2 / exact_eig_v2 / elbo_eig_action_only (elbo_eig_v2 reused), evals official400_5cond + synthetic400_4students",
+   "slurm_job_id": 530542,
+   "script": "collab/job2_all_students_official400.sbatch",
+   "partition": "batch",
+   "gres": "gpu:8",
+   "time_limit": "16:00:00",
+   "submitted_utc": "2026-09-15T14:56:00Z",
+   "started_utc": "2026-09-15T14:56:46Z",
+   "node": "bcm-dgxa100-0002",
+   "submitted_by": "agent, on the user's instruction ('just run the collab/job2 ... request more gpu at first'); our own cluster run, no hand-off",
+   "outcome": "FAILED exit 1 after 1 h 07 min (2026-09-15T16:04:22Z) at phase 4 (official-400 eval preflight), AFTER all three trainings completed: elbo_random_v2 best eval loss 0.01008 smoke PASS (66.6 min), exact_eig_v2 0.01282 smoke PASS (58.1 min), elbo_eig_action_only 0.70240 smoke PARTIAL (27.1 min; 7 of 8 'before the final attempt' prefixes well-formed: episode main_v090_s01 guessed the 4-letter 'WAVE', not in the vocabulary; every output was a well-formed <attempt> tag; guess = teacher 1 of 17). The preflight check 'training report COMPLETE + format smoke PASS' treated PARTIAL as a hard FAIL -> NOT READY -> set -e stopped the job. No evaluation ran (outputs/stage2_word/eval_official400_5cond_seed0/ holds only logs/). Adapters + training reports of all 4 students are complete and hash-frozen.",
+   "ended_utc": "2026-09-15T16:04:22Z",
+   "fix_2026-09-15": "evaluation/official/preflight.py: new flag --allow-partial-smoke (PARTIAL -> WARN, FAIL/missing still blocks; default unchanged; backup preflight.py.bak_20260915); collab/job2_all_students_official400.sbatch passes it in run_eval (backup .bak_20260915). Rationale: the frozen evaluator scores an invalid attempt as a consumed turn (protocol D8), so a non-vocabulary guess by the action-only ablation is a property to measure, not a reason to block the 5-condition evaluation. Verified on the login node: both eval configs READY FOR SBATCH (WARN: elbo_eig_action_only_student), and NOT READY without the flag. Also (10:05 CDT, while 530542 trained): collab/make_tasks.py eval sharding for students (backup .bak_20260915)."
+  },
+  {
+   "job": "job 2 RESUBMISSION (same script; skips W-A / W-C2 / the 4 trained students; runs eval official400_5cond + synthetic400_4students + collect)",
+   "slurm_job_id": 530830,
+   "script": "collab/job2_all_students_official400.sbatch",
+   "partition": "batch",
+   "gres": "gpu:8",
+   "time_limit": "16:00:00",
+   "submitted_utc": "2026-09-15T18:57:00Z",
+   "submitted_by": "agent (continuation of the user's 'just run job 2' instruction after the preflight fix)",
+   "queue_at_submission": "every batch node had all 8 GPUs allocated (other users' jobs not visible); PENDING (Priority)",
+   "fallback_rule": "if it waits too long: scancel and resubmit with --gres=gpu:4 --time=40:00:00 (job resumes; finished parts skipped)",
+   "outcome": "CANCELLED by the agent 2026-09-15T19:40Z before it started (the user's rule: 'request more gpu at first, if it wait too long, use less'): six of the 18 batch nodes were drained ('Kill task failed') and every usable node had all 8 GPUs allocated; the scheduler's estimated start was 2026-09-16T18:45 CDT (~28 h). --test-only estimates: gpu:8 not before 2026-09-16 05:20, gpu:4/40h ~2026-09-15 21:12, gpu:2/48h ~21:08; partition short (4 h max, per-user GPU quota rejects gpu:8) not usable. Replaced by Slurm 530901 (gpu:4, 40 h)."
+  },
+  {
+   "job": "job 2 RESUBMISSION #2 (same script; skips W-A / W-C2 / the 4 trained students; runs eval official400_5cond + synthetic400_4students + collect)",
+   "slurm_job_id": 530901,
+   "script": "collab/job2_all_students_official400.sbatch",
+   "partition": "batch",
+   "gres": "gpu:4",
+   "sbatch_overrides": "--gres=gpu:4 --time=40:00:00 --cpus-per-task=16 --mem=128G",
+   "time_limit": "40:00:00",
+   "submitted_utc": "2026-09-15T19:38:00Z",
+   "submitted_by": "agent (the user's wait-too-long rule; 8-GPU job 530830 cancelled)",
+   "expected": "make_tasks: 1 shard per student (v2 students ~9.3 h each per phase) + 4 base shards -> ~20-24 h total on 4 GPUs; per-episode resumable",
+   "fallback": "if TIMEOUT: resubmit the same command (resumes; finished episodes/conditions skipped)",
+   "outcome": "COMPLETED (exit 0:0, elapsed 20:59:00, JOB2 COMPLETE 2026-09-16T17:35:34Z = 12:35 CDT)",
+   "started_utc": "2026-09-15T20:36:30Z",
+   "node": "bcm-dgxa100-0010",
+   "progress_2026-09-16T01:44Z": "official-400 phase: base (4 shards) and elbo_eig_action_only_student complete (400/400); elbo_eig_student_v2 215, elbo_random_student_v2 208, exact_eig_student_v2 212 of 400 (~85 s/episode, one shard each) -> official phase ~06:15Z 2026-09-16, then synthetic400 phase (4 students, one shard each, ~9.5 h) -> JOB2 COMPLETE ~16:00-16:30Z 2026-09-16",
+   "official400_outcome_2026-09-16T06:43Z": "OFFICIAL PHASE COMPLETE 01:43 CDT (students one shard each 15:42 -> 01:43 CDT: ELBO+EIG v2 600.8 min / 90.0 s per episode, ELBO+Random v2 597.8 / 89.6, Exact 577.6 / 86.5, action-only 122.4 / 18.3; base 4 shards 17:44 -> 20:44, 26.8 s); outputs/stage2_word/eval_official400_5cond_seed0 finalized + compared + reported. N=400: base 31.970 attempts / S@3 0.060 / S@5 0.120 (invalid 0.172, repeat 0.577); ELBO+EIG v2 3.373 [2.870, 3.947] / 0.917 / 0.975, 9 unsolved (7 secret-dropped repeat loops, 1 read-out slip OCTAL, 1 invalid loop WHOOP); ELBO+Random v2 3.147 [3.033, 3.268] / 0.713 / 0.963, 0 unsolved, bookkeeping exact 100%; Exact-Bayes+EIG v2 3.100 [2.690, 3.583] / 0.917 / 0.983, 6 unsolved (4 secret-dropped loops, PLAID read-out slip, BRASS 35 letter-spaced invalid attempts); action-only 19.155 / 0.142 / 0.318. Contrasts: v2 students vs base -28.6..-28.9 attempts (p<=3.7e-64), EIG vs Random +0.225 [-0.285, +0.810] attempts but S@3 103 vs 21 discordant (McNemar 3.5e-14), Exact vs ELBO+EIG -0.273 [-0.980, +0.410] p 0.63, scratchpad vs action-only -15.8. Rows 0-99 replicate the preliminary chain bit-exactly (100/100 identical guess sequences, all 5 conditions). Recorded in summary.md. Synthetic-400 phase started 01:43 CDT.",
+   "synthetic400_outcome_2026-09-16T19:05Z": "SYNTHETIC-400 PHASE COMPLETE 12:33 CDT (4 students one shard each, started 01:47 CDT: action-only 108.6 min / 16.2 s per episode, ELBO+EIG v2 569.1 / 85.3, ELBO+Random v2 588.9 / 88.3, Exact 646.6 / 96.9); outputs/stage2_word/eval_synthetic400_students_seed0 finalized + compared + reported. N=400 synthetic_test: ELBO+EIG v2 3.368 [2.862, 3.965] / S@3 0.917 / S@5 0.970, 9 unsolved (5 secret-dropped or empty-list loops SWILL WOOLY GAYER STEED SNOOP, 2 read-out slips with a correct list STOCK ETHIC, 2 format collapses at turn 3 SCUBA CAULK); ELBO+Random v2 3.780 [3.270, 4.362] / 0.750 / 0.958, 9 unsolved ALL in vocabulary a56924290c14e911 (rows 360-399): correct 2-3-word list retained to turn 40 but the opener GRADE repeated (read-out, not bookkeeping; official-400 had 0 unsolved); Exact-Bayes+EIG v2 2.995 [2.620, 3.453] / 0.915 / 0.988, 5 unsolved (CREST NIECE format collapse at turn 2 + opener repeated, SMELT 39 invalid 4-letter/truncated outputs, SEMEN ALLAY secret-dropped loops); action-only 17.690 / 0.158 / 0.273, 134 unsolved. Solved-only means 2.524 / 2.946 / 2.527 / 6.451. Contrasts: EIG vs Random -0.412 [-1.150, +0.343] attempts, S@3 90 vs 23 discordant (McNemar 1.5e-10); Exact vs ELBO+EIG -0.372 [-1.065, +0.300] p 0.34; scratchpad vs action-only -14.3 [-16.0, -12.6]. Teachers on the same synthetic rows: ELBO+EIG / Exact 2.305 / S@3 1.000, ELBO+Random 3.197 / 0.718. No synthetic-to-official shift for the EIG students (official 3.373 / 3.100 vs synthetic 3.368 / 2.995, S@3 0.917 both). Tarball results_to_send/job2_20260916T173425Z.tar.gz (1200.3 MB; our own run, nothing to send). Recorded in summary.md (H4 part of the Job 2 entry)."
+  },
+  {
+   "job": "PRELIMINARY (user request 2026-09-15 ~14:50 CDT): base + 4 trained students on official rows 0-99 under one frozen evaluator (config evaluation/official/configs/prelim_official100_5cond.yaml = official400_5cond.yaml with rows 100, own output dir, reference lines); full 400-row job 2 (Slurm 530901) stays queued",
+   "slurm_job_ids_chain": [
+    530939,
+    530940,
+    530941
+   ],
+   "script": "collab/prelim_official100_5cond.sbatch",
+   "partition": "short (per user: 1 running job, <= 2 GPUs, <= 4 h)",
+   "gres": "gpu:2",
+   "time_limit": "04:00:00 each; chain of 3 idempotent jobs (afterany), per-episode resume, completed conditions finalized + skipped",
+   "submitted_utc": "2026-09-15T20:03:00Z",
+   "started_utc": "2026-09-15T20:03:30Z (530939 on bcm-dgxa100-0004)",
+   "submitted_by": "agent, on the user's request for a preliminary result",
+   "expected": "16 full shards (students 2 each, base 8) on 2 GPUs: ~9-16 GPU-h -> students done in job A (~3.7 h), base spills into B/C; student metrics finalized at the start of B",
+   "output_dir": "outputs/stage2_word/eval_prelim_official100_5cond_seed0",
+   "outcome": "COMPLETED (PRELIM COMPLETE 2026-09-16T00:30:32Z; wall 2026-09-15 14:59 -> 19:30 CDT, 4 h 31 min): 530939 ran smoke + the three v2 students (2 shards each, ~84-87 s/episode) + the first action-only shard, then TIMEOUT at 4 h during the base shards (by design); 530940 (30 min) finalized the v2 students from the episode files, finished action-only + base as 8 + 8 shards, compare/report; 530941 (8 s) collect only",
+   "ended_utc": "2026-09-16T00:30:32Z",
+   "headline_mean_attempts_S3_invalid_repeat_unsolved": {
+    "base": "32.850 / 0.070 / 0.250 / 0.545 / 79 of 100",
+    "elbo_eig_student_v2": "3.090 / 0.960 / 0.000 / 0.233 / 2 (rows 20 PALSY, 30 AGILE)",
+    "elbo_random_student_v2": "3.070 / 0.780 / 0.000 / 0.000 / 0",
+    "exact_eig_student_v2": "3.280 / 0.940 / 0.107 / 0.122 / 2 (rows 17 PLAID read-out slip, 77 BRASS empty-set letter-spaced attempts = all 35 invalid turns)",
+    "elbo_eig_action_only_student": "19.030 / 0.110 / 0.026 / 0.551 / 37"
+   },
+   "replication_check": "elbo_eig_student_v2 identical to job 1 (Slurm 529841) on 100/100 rows (guess sequences and attempts)",
+   "results": "outputs/stage2_word/eval_prelim_official100_5cond_seed0/{results_table.md,evaluation_report.md,overall_results.json,paired_comparison.json}; results_to_send/prelim_20260916T003031Z.tar.gz; summary.md section 'Preliminary official rows 0-99, five conditions'"
+  }
+ ]
+}

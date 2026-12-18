@@ -1,0 +1,71 @@
+# Job W-D -- Stage-2 Word Guess student: teacher elbo_eig, dataset elbo_eig_action_only (variant action_only).  Recipe = circuit Job D1 = movie Job M-D
+# (LoRA r32/a64, 3 epochs, lr 2e-4 cosine, global batch 16, assistant-only loss, seed 0); the ONLY word-specific change is
+# max_seq_length 2048 (dialogues are ~400-1000 Llama-3.1 tokens; 0 truncation asserted).  Configs may differ from the
+# ELBO+EIG anchor only in experiment_name / teacher / dataset / variant / train_file / val_file / output_dir.
+experiment_name: word_elbo_eig_action_only_llama31_8b_lora_seed0
+teacher: elbo_eig
+dataset: elbo_eig_action_only
+variant: action_only                    # scratchpad = <candidates> + <attempt> every turn (D5); action_only = D6 ablation
+
+train_file: data/word_guess_stage2/sft/word_sft_v1/elbo_eig_action_only/train.jsonl
+val_file: data/word_guess_stage2/sft/word_sft_v1/elbo_eig_action_only/val.jsonl
+frozen_manifest: data/word_guess_stage2/frozen/word_pre_job_d_v1_manifest.json
+frozen_sha256: data/word_guess_stage2/frozen/word_pre_job_d_v1_sha256.txt
+expected_train_rows: 3600
+expected_val_rows: 400
+
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct   # overridable with MTP_BASE_MODEL=<local checkpoint directory>
+local_files_only: true
+output_dir: outputs/stage2_word/elbo_eig_action_only_llama31_8b_lora_seed0
+
+training_seed: 0
+data_seed: 0
+inventory_rebalancing: false    # circuit key kept for recipe identity (no analogue in this task)
+packing: false
+
+max_seq_length: 2048            # D7: longest dialogue < 1100 tokens; 0 truncation asserted by the preflight
+chat_template: model_default    # Llama-3.1 template; fixed date_string "26 Jul 2024" inside the template
+pad_token: "<|finetune_right_pad_id|>"
+supervise_eot: true             # assistant content + <|eot_id|> supervised; everything else -100
+assistant_only_loss: deterministic_per_message_mask   # training/assistant_masking.py
+
+method: lora
+dtype: bfloat16
+attn_implementation: auto       # flash_attention_2 if importable, else sdpa (recorded at runtime)
+gradient_checkpointing: true
+expected_num_gpus: 2
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+optimizer: adamw_torch_fused     # torch.optim.AdamW(fused=True), betas (0.9, 0.999), eps 1e-8
+
+training:
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 2     # OOM fallback: 1 with gradient_accumulation_steps 8, applied to ALL four configs
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4     # 2 GPUs x 2 x 4 = 16 dialogues / update
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  dataloader_num_workers: 4
+  bf16: true
+  tf32: true
+  fp16: false
+
+post_training:
+  smoke_val_rows: 8               # fixed first rows of val.jsonl (synthetic val only)
+  max_new_tokens: 256             # D8 budget: <candidates> (<= ~150 tokens) + <attempt>

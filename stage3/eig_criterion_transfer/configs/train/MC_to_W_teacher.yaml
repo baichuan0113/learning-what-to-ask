@@ -1,0 +1,43 @@
+# Stage 3b ranker training: direction MC_to_W (sources movie + circuit, held out word), condition teacher
+# (soft = KL to the z-scored reference-EIG softmax, tau 1; hard = CE on a seeded random reference-optimal candidate; shuffled = soft with the
+# teacher distribution permuted within each example; teacher = CE on the ELBO+EIG teacher's own action, teacher_in_set data variant).
+# Stage-2 LoRA recipe; task-balanced pairs (0.5 L_a + 0.5 L_b per microbatch); low-contrast sets dropped; the held-out task is never read.
+experiment_name: stage3b_MC_to_W_teacher
+direction: MC_to_W
+held_out_task: word
+condition: teacher
+sources:
+  a:
+    task: movie
+    train: data/source/movie/train_teacher.jsonl
+    val: data/source/movie/val_teacher.jsonl
+  b:
+    task: circuit
+    train: data/source/circuit/train_teacher.jsonl
+    val: data/source/circuit/val_teacher.jsonl
+drop_low_contrast: true
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
+max_seq_length: 3840
+attn_implementation: sdpa
+gradient_checkpointing: true
+training_seed: 0
+data_seed: 0
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+optimizer: adamw_torch_fused
+training:
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  max_grad_norm: 1.0
+  logging_steps: 10
+output_dir: outputs/train/MC_to_W_teacher

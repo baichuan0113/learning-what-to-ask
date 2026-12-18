@@ -1,0 +1,1 @@
+../stage2/movie/hpc_bundle_movie/scripts/stage2_movie_train_elbo_random_llama31_8b.sbatch

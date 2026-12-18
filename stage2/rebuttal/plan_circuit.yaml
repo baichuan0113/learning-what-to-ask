@@ -1,0 +1,71 @@
+qwen3_8b:
+  trainings:
+  - format: A
+    variant: v1
+    seed: 0
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/configs/elbo_eig_qwen3_8b_lora_seed0.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_qwen3_8b_lora_seed0
+    experiment_name: circuit_elbo_eig_qwen3_8b_lora_seed0
+  - format: B
+    variant: v2
+    seed: 0
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/configs/elbo_eig_v2_qwen3_8b_lora_seed0.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_qwen3_8b_lora_seed0
+    experiment_name: circuit_elbo_eig_v2_qwen3_8b_lora_seed0
+  eval:
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/evaluation/official_v2/configs/rebuttal_official100_qwen3_8b.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_qwen3_8b
+    conditions:
+    - base
+    - elbo_eig_student
+    - elbo_eig_v2_student
+    protocols:
+      elbo_eig_student: v1
+      elbo_eig_v2_student: v2
+llama31_8b:
+  trainings:
+  - format: A
+    variant: v1
+    seed: 1
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/configs/elbo_eig_llama31_8b_lora_seed1.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama31_8b_lora_seed1
+    experiment_name: circuit_elbo_eig_llama31_8b_lora_seed1
+  - format: B
+    variant: v2
+    seed: 1
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/configs/elbo_eig_v2_llama31_8b_lora_seed1.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama31_8b_lora_seed1
+    experiment_name: circuit_elbo_eig_v2_llama31_8b_lora_seed1
+  eval:
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/evaluation/official_v2/configs/rebuttal_official100_llama31_8b_seed1.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama31_8b_seed1
+    conditions:
+    - elbo_eig_student_seed1
+    - elbo_eig_v2_student_seed1
+    protocols:
+      elbo_eig_student_seed1: v1
+      elbo_eig_v2_student_seed1: v2
+llama32_3b:
+  trainings:
+  - format: A
+    variant: v1
+    seed: 0
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/configs/elbo_eig_llama32_3b_lora_seed0.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_llama32_3b_lora_seed0
+    experiment_name: circuit_elbo_eig_llama32_3b_lora_seed0
+  - format: B
+    variant: v2
+    seed: 0
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/configs/elbo_eig_v2_llama32_3b_lora_seed0.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/elbo_eig_v2_llama32_3b_lora_seed0
+    experiment_name: circuit_elbo_eig_v2_llama32_3b_lora_seed0
+  eval:
+    config: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/evaluation/official_v2/configs/rebuttal_official100_llama32_3b.yaml
+    output_dir: /path/to/REPO_ROOT/stage2/circuit/hpc_bundle/outputs/stage2_circuit/eval_rebuttal_official100_llama32_3b
+    conditions:
+    - base
+    - elbo_eig_student
+    - elbo_eig_v2_student
+    protocols:
+      elbo_eig_student: v1
+      elbo_eig_v2_student: v2

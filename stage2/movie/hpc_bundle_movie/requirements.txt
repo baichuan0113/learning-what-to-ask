@@ -1,0 +1,5 @@
+numpy>=2.0
+torch>=2.2          # CPU only is sufficient
+datasets>=3.0       # optional: only to re-download the official rows; the frozen manifest is shipped
+matplotlib>=3.8     # optional: figures
+transformers>=4.40  # optional: only for latent_pref's text-embedding / generation modules

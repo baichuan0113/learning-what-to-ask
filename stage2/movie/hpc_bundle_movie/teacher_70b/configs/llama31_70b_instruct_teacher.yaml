@@ -1,0 +1,83 @@
+# Strong-teacher baseline for Movie Recommendation (plan section 16, port of stage2/circuit/hpc_bundle/teacher_70b/):
+# meta-llama/Llama-3.1-70B-Instruct rolled out on the SAME frozen episode_bank_main train/val/synthetic_test rows that
+# produced the four Bayesian Master Traces.  Paths are relative to hpc_bundle_movie/.  Frozen once the SFT is hashed.
+teacher_name: llama31_70b_instruct
+teacher_model: meta-llama/Llama-3.1-70B-Instruct
+teacher_revision: 1605565b47bb9346c5515c34102e054115b4f98b     # HF commit of the exact cached checkpoint (30 safetensors shards)
+teacher_seed: 0
+schema_version: movie_master_trace_v1                          # same record layout as the Bayesian teachers (master_trace_schema.py)
+
+bank: data/movie_recommendation/episode_bank_main
+# sha256 of episode_bank_main/bank_manifest.json as written by Job M-A (Slurm 523630, 2026-09-12 18:20; regenerated after the exact-tie fix).  If the bank is ever
+# regenerated this value must be re-pinned (preflight_t70.py / generate_70b_master_traces.py STOP on a mismatch).
+expected_bank_manifest_sha256: 2fbd73ca081c5c61c5b93b3e5d5091599acc115f5bdcf4febc03fc09ad57315c
+debug_bank: data/movie_recommendation/episode_bank_debug          # smoke run + CPU tests (20 episodes)
+reference_traces_dir: data/movie_recommendation/master_traces    # Bayesian Master Traces = episode-pairing reference
+reference_teacher: elbo_eig
+reference_teachers: [elbo_eig, elbo_random, elbo_unc, particle_bayes_eig]
+reference_sft_dir: data/movie_recommendation/sft/movie_sft_v1
+expected_prompt_template_sha256: 6a81e1a97d19e80c1c1db0b4f9027388ce75047e5905345d82fe9e858fefff68
+official_manifest: data/movie_recommendation/official_test_manifest.json
+pre_job_d_frozen_version: movie_pre_job_d_v1
+frozen_sha256_list: data/movie_recommendation/frozen/movie_pre_job_d_v1_sha256.txt
+frozen_manifest_v1: data/movie_recommendation/frozen/movie_pre_job_d_v1_manifest.json
+
+traces_dir: data/movie_recommendation/master_traces_70b          # {smoke,parts,train,val,synthetic_test,reports}
+sft_dir: data/movie_recommendation/sft/movie_sft_70b_v1          # <sft_dir>/llama31_70b_instruct/{train,val}.jsonl
+frozen_dir: data/movie_recommendation/frozen
+frozen_version: movie_70b_teacher_sft_v1
+student_output_dir: outputs/stage2_movie/llama31_70b_instruct_teacher_llama31_8b_lora_seed0
+student_train_config: training/configs/llama31_70b_instruct_llama31_8b_lora_seed0.yaml
+student_train_sbatch: scripts/stage2_movie_train_llama31_70b_instruct_llama31_8b.sbatch
+splits: [train, val, synthetic_test]          # rolled out (synthetic_test for the teacher report only)
+sft_splits: [train, val]                      # compiled into SFT (never synthetic_test, never official rows)
+question_budget: 10
+user_model: deterministic                     # D1: Yes / No / No Preference from theta_star (environment, not teacher)
+no_preference_eps: 0.0
+
+engine:
+  backend: vllm
+  tensor_parallel_size: 4
+  dtype: bfloat16                 # full BF16 -- never quantized
+  max_model_len: 5120             # turn-0 prompt ~3.2k Llama-3.1 tokens (+ 10 turns x ~35 tokens + final) -- measured in preflight
+  gpu_memory_utilization: 0.90
+  max_num_seqs: 128               # KV budget ~410k tokens on 4 x A100-80GB after 141 GB of weights -> ~110 x 3.6k-token sequences
+  enable_prefix_caching: true     # turn t+1 re-uses the KV of turn t's prompt when the whole wave fits in the cache
+  enforce_eager: false
+  constraint_engine: trie_logits_processor   # exact token-trie mask over the legal strings (teacher_70b/legal_logits_processor.py);
+                                             # xgrammar 'choice' is NOT offered: it was over-permissive in the circuit run
+  local_files_only: true
+
+decoding:
+  do_sample: false
+  temperature: 0.0                # greedy = highest-scoring legal completion token by token
+  seed: 0
+  question_max_tokens: 48         # longest legal question string measured at 25 tokens (+ stop)
+  final_max_tokens: 32            # longest legal recommendation string measured at 13 tokens (+ stop)
+  question_constraint: choice     # choice = every not-yet-asked ordered pair as a full sentence (<= 380 strings); none = greedy + strict parser
+  final_constraint: choice        # choice = the 40 <recommend>TITLE</recommend> strings; none = greedy + strict parser
+  chat_template: model_default    # Llama-3.1 template rendered by the HF tokenizer (as in Job D / the evaluator)
+  add_generation_prompt: true
+
+rollout:
+  episodes_per_wave: 96           # one atomic part file per wave; turn-wise batching inside a wave.  96 x ~3.6k tokens fits the
+                                  # KV cache, so every later turn of the wave hits the prefix cache (a wave = a whole split would
+                                  # re-prefill ~3.5k tokens x 11 turns per episode).  The smoke benchmark reports both settings.
+
+diagnostics:                      # post-hoc reference-posterior EIG diagnostics (particle_eig_diagnostics.diagnose), never seen by the teacher
+  n_particles: 200000
+  seed: 0
+  tau: 0.1
+  workers: 32
+
+smoke:
+  bank: debug                     # episode_bank_debug: 10 train + 5 val + 5 synthetic_test = 20 episodes
+  splits: [train, val, synthetic_test]
+  wave_size: 20
+  bench_rows: 192                 # throughput benchmark on the first N main-train rows (outputs discarded, smoke/ only); 0 = skip
+  bench_wave_sizes: [96, 192]
+  max_invalid_rate: 0.0
+  max_repeat_rate: 0.0
+  assumed_prefill_tokens_per_s: 4500    # for the CPU time estimate only (70B BF16 TP=4 on A100, ~50 % MFU)
+  assumed_decode_tokens_per_s: 1800
+  report: teacher_70b/docs/stage2_movie_70b_teacher_smoke_report.md

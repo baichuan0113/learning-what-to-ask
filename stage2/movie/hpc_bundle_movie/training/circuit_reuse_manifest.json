@@ -1,0 +1,79 @@
+{
+ "created_utc": "2026-09-12T16:15:12+00:00",
+ "source_bundle": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle",
+ "note": "Copies of circuit Job-D1 training code into hpc_bundle_movie (plan section 4). docs/circuit_reuse_manifest.json is frozen by the running M-A job; merge these entries there afterwards.",
+ "files": [
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/assistant_masking.py",
+   "source_sha256": "2ec463be48cc0e04fb2108c0362eb7630d08681a9f5697121becd899689aff8b",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/assistant_masking.py",
+   "copy_sha256": "efb237d14af2d54ceb74d2e7f5e70bb155367ffeba7c0d96c3fe47534a5658bb",
+   "byte_identical": false,
+   "changes": "core unchanged (render / message_spans / build_input_and_labels / supervised_text); check_mask: <question>/<recommend> tags and the movie feedback strings replace <query>/<guess> and 0/1"
+  },
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/dataset.py",
+   "source_sha256": "bbd3ee7fa963576eb0274ba66a1b83a3009f9b426384ad54c297284f4ae3f3db",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/dataset.py",
+   "copy_sha256": "3b0300a89a278b86d81bb4b052aaa73e50c62c57f2a0577822c39f9a27d85215",
+   "byte_identical": false,
+   "changes": "SFT_SCHEMA/EXPECTED_MESSAGES imported from sft_format (movie_sft_v1 / 24); + titles_from_config_message helper"
+  },
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/train_sft.py",
+   "source_sha256": "a1a29d787d2de5a441915a2a8c8ad0387f4677b2f8ce14ee2b52bf6492534bb5",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/train_sft.py",
+   "copy_sha256": "fda42e34888659ea79f514721039d585b6dfa9660d0152ac18518a222b7b567d",
+   "byte_identical": false,
+   "changes": "identical recipe/launcher; verify_frozen also requires the train/val files to be listed; SFT rows' prompt hash must equal the frozen one; movie docstrings"
+  },
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/post_train_checks.py",
+   "source_sha256": "a6c62e4dbca565ca10b88f1b84161ae1df1c1db537034f4ced1dacfe3849844e",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/post_train_checks.py",
+   "copy_sha256": "a17e8b20dc0e1191263562b5c3ca21c414eb1f82216afe842a6549ab4607a843",
+   "byte_identical": false,
+   "changes": "movie prefixes (before Q1 / Q6 / recommendation), sft_format parsers as judges, max_new_tokens 48/32, forward loss on all smoke rows, recommendation agreement recorded"
+  },
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/write_training_report.py",
+   "source_sha256": "f3f11e5b22c05d54693fddb2b37fcc64b7b78df83cb3c7d665718370c6a7f3e8",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/write_training_report.py",
+   "copy_sha256": "1027c5cf2f1ccb79d1eba2ee726b96fc54336a34b27046963f13169e430884f8",
+   "byte_identical": false,
+   "changes": "teacher display names from master_trace_schema; smoke line with the three prefixes + agreement"
+  },
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/validate_training_setup.py",
+   "source_sha256": "fa4713ba2cf8ee250661f68a76132688400b3aeb81dd5172adf25d7900e7278d",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/validate_training_setup.py",
+   "copy_sha256": "e1b20af33136269dee74e75f84a8df3eff0f9c227f53bc61570e168c2e40dbde",
+   "byte_identical": false,
+   "changes": "+ frozen-list coverage, config diff vs the ELBO+EIG anchor, max_seq_length 4096 / global batch 16 / recipe constants, prompt-hash consistency, symlink + batch-partition checks; report training/<teacher>_preflight_report.md; verdict READY FOR SBATCH / NOT READY"
+  },
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/environment.txt",
+   "source_sha256": "f22cba5b7eb6697db77306c109e4193c8c4be3e0574a5305d43e654ceca19abd",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/environment.txt",
+   "copy_sha256": "f22cba5b7eb6697db77306c109e4193c8c4be3e0574a5305d43e654ceca19abd",
+   "byte_identical": true,
+   "changes": "byte-identical copy (same env mtp_circuit_train)"
+  },
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/hpc_bundle/training/configs/elbo_eig_llama31_8b_lora_seed0.yaml",
+   "source_sha256": "3176d20f969cfa63b1e93a80cb73e12afece07d84c9c22c004b7a5fd374c2df6",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/training/configs/elbo_eig_llama31_8b_lora_seed0.yaml",
+   "copy_sha256": "030ae501d17f82d3f03881b90f356664cfaf275dc74c6252570defe490426c7a",
+   "byte_identical": false,
+   "changes": "movie paths/names; max_seq_length 2048 -> 4096; post_training max_new_tokens split into question 48 / recommend 32"
+  },
+  {
+   "source": "/path/to/REPO_ROOT/stage2/circuit/scripts/stage2_circuit_train_elbo_eig_llama31_8b.sbatch",
+   "source_sha256": "f37bf1a6b479375de4c647fb663c4d83278289103604764f27e17874d07cc2d5",
+   "copy": "/path/to/REPO_ROOT/stage2/movie/hpc_bundle_movie/scripts/stage2_movie_train_elbo_eig_llama31_8b.sbatch",
+   "copy_sha256": "1f9695eed586f2f66a2fb64dfcd0530ed4a0b06140fa0b20459b6146aab88971",
+   "byte_identical": false,
+   "changes": "partition short/4h -> batch/8h; movie bundle paths; MTP_OFFLINE=1; + adapter_final_sha256.txt (as circuit S70)"
+  }
+ ]
+}
